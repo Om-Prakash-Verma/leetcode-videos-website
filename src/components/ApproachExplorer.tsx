@@ -32,10 +32,18 @@ export default function ApproachExplorer({
   const [activeApproachId, setActiveApproachId] = useState(approaches[0]?.id ?? '');
   const [lang, setLang] = useState<Language>('python');
   const [copied, setCopied] = useState(false);
+  const [activeLine, setActiveLine] = useState<number | null>(null);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY) as Language | null;
     if (saved && saved in LANG_LABELS) setLang(saved);
+
+    const onDryRunLine = (ev: Event) => {
+      const line = (ev as CustomEvent<{ line: number | null }>).detail?.line ?? null;
+      setActiveLine(line);
+    };
+    window.addEventListener('lc:dryrun-line', onDryRunLine);
+    return () => window.removeEventListener('lc:dryrun-line', onDryRunLine);
   }, []);
 
   const selectLang = (next: Language) => {
@@ -137,12 +145,15 @@ export default function ApproachExplorer({
           <>
             <pre className="code-shell">
               <code>
-                {lines.map((line, i) => (
-                  <span key={i} className="code-line">
-                    <span className="code-ln">{i + 1}</span>
-                    <span>{line || ' '}</span>
-                  </span>
-                ))}
+                {lines.map((line, i) => {
+                  const isActive = lang === 'python' && activeLine === i + 1;
+                  return (
+                    <span key={i} className={`code-line ${isActive ? 'active' : ''}`}>
+                      <span className="code-ln">{isActive ? '▶' : i + 1}</span>
+                      <span>{line || ' '}</span>
+                    </span>
+                  );
+                })}
               </code>
             </pre>
 
