@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeCustomPlayer from '../../components/YouTubeCustomPlayer';
+import ApproachExplorer from '../../components/ApproachExplorer';
+import DryRunVisualizer from '../../components/DryRunVisualizer';
+
+export async function getStaticPaths() {
+  const problems = await getCollection('problems');
+  return problems.map((problem) => ({
+    params: { slug: problem.id },
+    props: { problem },
+  }));
+}
+
+const { problem } = Astro.props;
+const { data } = problem;
+
+const chapters = data.approaches
+  .filter((a) => typeof a.videoStart === 'number')
+  .map((a) => ({
+    id: a.id,
+    label: a.name,
+    start: a.videoStart!,
+  }));
+---
+
+<BaseLayout title={`${data.number}. ${data.title} — LC Approaches`} description={data.summary}>
+  <div style="margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+    <a href="/" class="clay-pill">← All Problems</a>
+    <a
+      href={data.leetcodeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="clay-pill"
+      style="color: var(--blue);"
+    >
+      Open on LeetCode ↗
+    </a>
+  </div>
+
+  <header class="card" style="display: grid; gap: 0.65rem; margin-bottom: 1.35rem;">
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+      <h1 style="margin: 0; font-size: clamp(1.45rem, 2.5vw, 1.95rem);">
+        {data.number}. {data.title}
+      </h1>
+      <span class={`badge ${data.difficulty}`}>{data.difficulty}</span>
+      <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+        {data.topics.map((t) => (
+          <span class="badge">{t}</span>
+        ))}
+      </div>
+    </div>
+
+    <p style="margin: 0; color: var(--muted); max-width: 85ch;">
+      {data.summary}
+    </p>
+  </header>
+
+  <div class="workspace-grid">
+    <div class="workspace-col">
+      <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+      <DryRunVisualizer
+        client:visible
+        problemSlug={problem.id}
+        defaultNums={data.defaultInput.nums}
+        defaultTarget={data.defaultInput.target}
+      />
+    </div>
+
+    <div class="workspace-col workspace-sticky">
+      <ApproachExplorer client:load approaches={data.approaches} />
+    </div>
+  </div>
+</BaseLayout>

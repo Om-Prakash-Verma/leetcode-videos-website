@@ -1,0 +1,218 @@
+import { useEffect, useRef, useState } from 'react';
+
+interface Chapter {
+  id: string;
+  label: string;
+  start: number;
+}
+
+interface Props {
+  youtubeId: string;
+  chapters: Chapter[];
+}
+
+declare global {
+  interface Window {
+    YT?: {
+      Player: new (
+        el: HTMLElement,
+        opts: {
+          videoId: string;
+          playerVars?: Record<string, number | string>;
+          events?: {
+            onReady?: (e: { target: YTPlayer }) => void;
+            onStateChange?: (e: { data: number }) => void;
+          };
+        },
+      ) => YTPlayer;
+      PlayerState?: { PLAYING: number; PAUSED: number; ENDED: number };
+    };
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+interface YTPlayer {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  getCurrentTime: () => number;
+  getDuration: () => number;
+  setPlaybackRate: (rate: number) => void;
+  destroy: () => void;
+}
+
+function formatTime(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}:${rem.toString().padStart(2, '0')}`;
+}
+
+export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<YTPlayer | null>(null);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [rate, setRate] = useState(1);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const initPlayer = () => {
+      if (!mounted || !containerRef.current || !window.YT?.Player) return;
+      playerRef.current = new window.YT.Player(containerRef.current, {
+        videoId: youtubeId,
+        playerVars: {
+          controls: 0,
+          modestbranding: 1,
+          rel: 0,
+          playsinline: 1,
+        },
+        events: {
+          onReady: (e) => {
+            if (!mounted) return;
+            setReady(true);
+            setDuration(e.target.getDuration() || 0);
+          },
+          onStateChange: (e) => {
+            if (!mounted) return;
+            const playingState = window.YT?.PlayerState?.PLAYING ?? 1;
+            setPlaying(e.data === playingState);
+          },
+        },
+      });
+    };
+
+    if (window.YT?.Player) {
+      initPlayer();
+    } else {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        prev?.();
+        initPlayer();
+      };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    const onSeekEvent = (ev: Event) => {
+      const sec = (ev as CustomEvent<{ seconds: number }>).detail?.seconds ?? 0;
+      playerRef.current?.seekTo(sec, true);
+      playerRef.current?.playVideo();
+    };
+    window.addEventListener('lc:seek-video', onSeekEvent);
+
+    return () => {
+      mounted = false;
+      window.removeEventListener('lc:seek-video', onSeekEvent);
+      playerRef.current?.destroy();
+    };
+  }, [youtubeId]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const id = window.setInterval(() => {
+      if (!playerRef.current) return;
+      setCurrentTime(playerRef.current.getCurrentTime() || 0);
+      const d = playerRef.current.getDuration();
+      if (d > 0) setDuration(d);
+    }, 400);
+    return () => window.clearInterval(id);
+  }, [ready]);
+
+  const togglePlay = () => {
+    if (!playerRef.current) return;
+    if (playing) playerRef.current.pauseVideo();
+    else playerRef.current.playVideo();
+  };
+
+  const seekTo = (sec: number) => {
+    playerRef.current?.seekTo(sec, true);
+    setCurrentTime(sec);
+  };
+
+  const changeRate = (nextRate: number) => {
+    setRate(nextRate);
+    playerRef.current?.setPlaybackRate(nextRate);
+  };
+
+  return (
+    <div className="card" style={{ padding: '1rem', display: 'grid', gap: '0.85rem' }}>
+      <div
+        style={{
+          position: 'relative',
+          aspectRatio: '16 / 9',
+          background: '#151821',
+          borderRadius: '18px',
+          overflow: 'hidden',
+          boxShadow: 'var(--clay-inset)',
+        }}
+      >
+        <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
+      </div>
+
+      <div className="clay-well" style={{ display: 'grid', gap: '0.65rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button className="btn active" onClick={togglePlay} disabled={!ready}>
+            {playing ? 'Pause' : 'Play'}
+          </button>
+
+          <input
+            type="range"
+            min={0}
+            max={duration || 100}
+            value={Math.min(currentTime, duration || 100)}
+            onChange={(e) => seekTo(Number(e.target.value))}
+            disabled={!ready}
+            aria-label="Seek video"
+            style={{ flex: '1 1 160px', minWidth: 0, accentColor: 'var(--blue)' }}
+          />
+
+          <span style={{ fontSize: '0.82rem', color: 'var(--muted)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
+            {formatTime(currentTime)} / {formatTime(duration)}
+          </span>
+
+          <select
+            value={rate}
+            onChange={(e) => changeRate(Number(e.target.value))}
+            disabled={!ready}
+            aria-label="Playback speed"
+            className="clay-input"
+            style={{ minHeight: '40px', padding: '0.35rem 0.55rem', fontSize: '0.82rem', fontWeight: 600 }}
+          >
+            {[1, 1.25, 1.5, 2].map((r) => (
+              <option key={r} value={r}>
+                {r}x
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {chapters.length > 0 && (
+          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>Chapters:</span>
+            {chapters.map((c) => (
+              <button
+                key={c.id}
+                className="btn"
+                style={{ fontSize: '0.78rem', padding: '0.3rem 0.7rem' }}
+                disabled={!ready}
+                onClick={() => {
+                  seekTo(c.start);
+                  playerRef.current?.playVideo();
+                }}
+              >
+                {c.label} ({formatTime(c.start)})
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

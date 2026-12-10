@@ -1,0 +1,43 @@
+{
+  "number": 1,
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "topics": ["Array", "Hash Table"],
+  "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+  "summary": "Given an integer array nums and an integer target, return the indices of the two numbers such that they add up to target. Exactly one valid answer exists, and you may not use the same element twice.",
+  "youtubeId": "KLlXCFG5TnA",
+  "defaultInput": {
+    "nums": [2, 7, 11, 15],
+    "target": 9
+  },
+  "approaches": [
+    {
+      "id": "brute-force",
+      "name": "Brute Force",
+      "intuition": "Check every pair (i, j) with j > i and return when nums[i] + nums[j] === target. Simple and uses zero extra space, but quadratic time.",
+      "timeComplexity": "O(n²)",
+      "spaceComplexity": "O(1)",
+      "videoStart": 0,
+      "code": {
+        "python": "def twoSum(nums: list[int], target: int) -> list[int]:\n    n = len(nums)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []",
+        "c": "int* twoSum(int* nums, int numsSize, int target, int* returnSize) {\n    int* res = malloc(2 * sizeof(int));\n    for (int i = 0; i < numsSize; i++) {\n        for (int j = i + 1; j < numsSize; j++) {\n            if (nums[i] + nums[j] == target) {\n                res[0] = i;\n                res[1] = j;\n                *returnSize = 2;\n                return res;\n            }\n        }\n    }\n    *returnSize = 0;\n    return res;\n}",
+        "cpp": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        int n = nums.size();\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (nums[i] + nums[j] == target) {\n                    return {i, j};\n                }\n            }\n        }\n        return {};\n    }\n};",
+        "java": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] + nums[j] == target) {\n                    return new int[] { i, j };\n                }\n            }\n        }\n        return new int[] {};\n    }\n}"
+      }
+    },
+    {
+      "id": "hashmap",
+      "name": "One-Pass Hash Map",
+      "intuition": "As we scan left to right, we already know what complement (target - nums[i]) would complete the pair. Store each seen value's index in a hash map so complement lookup is O(1).",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(n)",
+      "videoStart": 120,
+      "code": {
+        "python": "def twoSum(nums: list[int], target: int) -> list[int]:\n    seen: dict[int, int] = {}\n    for i, num in enumerate(nums):\n        comp = target - num\n        if comp in seen:\n            return [seen[comp], i]\n        seen[num] = i\n    return []",
+        "c": "// C has no built-in hash map; open-addressing or uthash is used in practice.\n// Using a simple struct array or uthash:\ntypedef struct { int key; int idx; UT_hash_handle hh; } Entry;\n\nint* twoSum(int* nums, int numsSize, int target, int* returnSize) {\n    Entry* map = NULL;\n    int* res = malloc(2 * sizeof(int));\n    for (int i = 0; i < numsSize; i++) {\n        int comp = target - nums[i];\n        Entry* found = NULL;\n        HASH_FIND_INT(map, &comp, found);\n        if (found) {\n            res[0] = found->idx; res[1] = i;\n            *returnSize = 2;\n            return res;\n        }\n        Entry* e = malloc(sizeof(Entry));\n        e->key = nums[i]; e->idx = i;\n        HASH_ADD_INT(map, key, e);\n    }\n    *returnSize = 0;\n    return res;\n}",
+        "cpp": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        unordered_map<int, int> seen;\n        for (int i = 0; i < (int)nums.size(); i++) {\n            int comp = target - nums[i];\n            if (seen.count(comp)) {\n                return {seen[comp], i};\n            }\n            seen[nums[i]] = i;\n        }\n        return {};\n    }\n};",
+        "java": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int comp = target - nums[i];\n            if (seen.containsKey(comp)) {\n                return new int[] { seen.get(comp), i };\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[] {};\n    }\n}"
+      }
+    }
+  ]
+}

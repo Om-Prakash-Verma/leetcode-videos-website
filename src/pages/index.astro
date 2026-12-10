@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const problems = (await getCollection('problems')).sort((a, b) => a.data.number - b.data.number);
+---
+
+<BaseLayout title="LC Approaches — Multi-Method LeetCode Solutions">
+  <section style="margin-bottom: 1.5rem;">
+    <h1 style="margin: 0 0 0.45rem; font-size: clamp(1.65rem, 3vw, 2.35rem);">
+      LeetCode Solutions by Approach
+    </h1>
+    <p style="margin: 0; color: var(--muted); max-width: 64ch;">
+      Compare Brute Force, Better, and Optimal solutions in Python, C, C++, and Java—with video walkthroughs and step-by-step dry-runs.
+    </p>
+  </section>
+
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+    <input
+      id="search-input"
+      class="clay-input"
+      type="search"
+      placeholder="Search by title or topic..."
+      style="flex: 1; min-width: min(100%, 240px);"
+    />
+    <select id="difficulty-filter" class="clay-input" aria-label="Filter by difficulty">
+      <option value="">All Difficulties</option>
+      <option value="Easy">Easy</option>
+      <option value="Medium">Medium</option>
+      <option value="Hard">Hard</option>
+    </select>
+  </div>
+
+  <div id="problem-list" class="catalog-grid">
+    {problems.map((p) => (
+      <a
+        href={`/problems/${p.id}`}
+        class="card problem-row"
+        data-title={p.data.title.toLowerCase()}
+        data-topics={p.data.topics.join(' ').toLowerCase()}
+        data-difficulty={p.data.difficulty}
+        style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; color: inherit; text-decoration: none;"
+      >
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;">
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.12rem;">
+            {p.data.number}. {p.data.title}
+          </div>
+          <span class={`badge ${p.data.difficulty}`}>{p.data.difficulty}</span>
+        </div>
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+          {p.data.topics.map((t) => (
+            <span class="badge">{t}</span>
+          ))}
+          <span class="badge accent">
+            {p.data.approaches.length} approaches
+          </span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+    const diffFilter = document.getElementById('difficulty-filter') as HTMLSelectElement | null;
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('.problem-row'));
+
+    function filterProblems() {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      const diff = diffFilter?.value ?? '';
+      for (const row of rows) {
+        const matchesQuery =
+          !q ||
+          (row.dataset.title ?? '').includes(q) ||
+          (row.dataset.topics ?? '').includes(q);
+        const matchesDiff = !diff || row.dataset.difficulty === diff;
+        row.style.display = matchesQuery && matchesDiff ? 'flex' : 'none';
+      }
+    }
+
+    searchInput?.addEventListener('input', filterProblems);
+    diffFilter?.addEventListener('change', filterProblems);
+  </script>
+</BaseLayout>
