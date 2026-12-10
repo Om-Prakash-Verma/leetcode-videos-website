@@ -75,20 +75,26 @@ const optimal = data.approaches[data.approaches.length - 1];
     <!-- Balanced 2-Column Workspace: eliminates vertical gaps between rows -->
     <div class="workspace-grid">
       <div class="workspace-col">
-        <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
-        <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+        <div class="mob-order-1" style="min-width: 0;">
+          <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
+        </div>
+        <div class="mob-order-3" style="min-width: 0;">
+          <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+        </div>
       </div>
 
       <div class="workspace-col">
-        <DryRunVisualizer
-          client:visible
-          problemSlug={problem.id}
-          defaultNums={data.defaultInput.nums}
-          defaultTarget={data.defaultInput.target}
-        />
+        <div class="mob-order-2" style="min-width: 0;">
+          <DryRunVisualizer
+            client:visible
+            problemSlug={problem.id}
+            defaultNums={data.defaultInput.nums}
+            defaultTarget={data.defaultInput.target}
+          />
+        </div>
 
         <section
-          class="card"
+          class="card mob-order-4"
           style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
         >
           <h2 style="margin: 0; font-size: 1.05rem;">💡 Key Takeaways</h2>
@@ -105,7 +111,7 @@ const optimal = data.approaches[data.approaches.length - 1];
         </section>
 
         <section
-          class="card"
+          class="card mob-order-5"
           style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.65rem;"
         >
           <h2 style="margin: 0; font-size: 1.05rem;">⇄ Approaches at a Glance</h2>

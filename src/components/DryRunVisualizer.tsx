@@ -232,7 +232,7 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
               Match
             </span>
           </div>
-          <span>Click any cell or use ← → keys</span>
+          <span className="desktop-only-hint">Click any cell or use ← → keys</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>

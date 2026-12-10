@@ -650,6 +650,60 @@ a:hover {
   }
 }
 
+@media (max-width: 768px) {
+  .site-shell {
+    padding: 0.75rem 0.75rem 2.5rem;
+    gap: 0.9rem;
+  }
+
+  .home-topbar {
+    gap: 0.6rem;
+  }
+
+  .home-nav-pill {
+    border-radius: 22px;
+    padding: 0.75rem 0.85rem;
+    gap: 0.65rem;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .home-nav-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .home-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-search-inline {
+    width: 100% !important;
+  }
+
+  .home-search-inline input {
+    width: 100% !important;
+  }
+
+  .desktop-only-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .workspace-col {
+    display: contents;
+  }
+  .mob-order-1 { order: 1; }
+  .mob-order-2 { order: 2; }
+  .mob-order-3 { order: 3; }
+  .mob-order-4 { order: 4; }
+  .mob-order-5 { order: 5; }
+}
+
 @media (max-width: 640px) {
   .card,
   .hero-banner {
@@ -658,12 +712,13 @@ a:hover {
   }
 
   .btn {
-    min-height: 44px;
+    min-height: 40px;
+    padding: 0.4rem 0.72rem;
+    font-size: 0.8rem;
   }
 
   .code-shell {
     font-size: 0.78rem;
-    padding: 0.85rem;
     border-radius: 16px;
   }
 }
