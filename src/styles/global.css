@@ -84,11 +84,11 @@ a:hover {
 }
 
 .site-shell {
-  max-width: 1520px;
+  width: 100%;
   margin: 0 auto;
-  padding: 1rem clamp(0.85rem, 2.5vw, 2.25rem) 3.5rem;
+  padding: 0.85rem clamp(0.85rem, 1.5vw, 1.5rem) 2.5rem;
   display: grid;
-  gap: 1.35rem;
+  gap: 1.15rem;
 }
 
 .home-topbar {
