@@ -41,111 +41,33 @@ const chapters = data.approaches
     LeetCode ↗
   </a>
 
-  <section class="hero-banner" style="margin-bottom: 1.15rem;">
-    <div style="display: grid; gap: 0.65rem;">
-      <div>
-        <span class={`badge ${data.difficulty}`}>{data.difficulty}</span>
+  <div style="display: grid; gap: 1rem;">
+    <!-- Compact Problem Header Bar -->
+    <header
+      class="card"
+      style="padding: 0.95rem 1.25rem; background: linear-gradient(105deg, #fffaf0 0%, #fff4db 60%, #ebe6ff 100%); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;"
+    >
+      <div style="display: grid; gap: 0.35rem; min-width: 0; flex: 1 1 320px;">
+        <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+          <h1 style="margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.65rem);">
+            {data.number}. {data.title}
+          </h1>
+          <span class={`badge ${data.difficulty}`}>{data.difficulty}</span>
+          <span class="badge accent">{data.optimalComplexity}</span>
+        </div>
+        <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+          {data.summary}
+        </p>
       </div>
 
-      <h1 style="margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem);">
-        {data.number}. {data.title}
-      </h1>
-
-      <p style="margin: 0; color: var(--muted); max-width: 56ch; font-size: 0.95rem;">
-        {data.summary}
-      </p>
-
-      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.15rem;">
+      <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
         {data.topics.map((t) => (
           <span class="badge">{t}</span>
         ))}
-        <span class="badge accent">{data.optimalComplexity}</span>
       </div>
-    </div>
+    </header>
 
-    <div class="hero-visual">
-      <img
-        src="/images/hero-coder.jpg"
-        alt=""
-        class="hero-mascot"
-        width="148"
-        height="148"
-      />
-      <div class="hero-equation-card">
-        <div>nums = [{data.defaultInput.nums.join(', ')}]</div>
-        <div>target = {data.defaultInput.target}</div>
-        <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem;">
-          <span class="badge Medium" style="font-size: 0.84rem; padding: 0.35rem 0.8rem;">
-            ans = [{data.exampleOutput.join(', ')}]
-          </span>
-          <span class="badge Easy" style="width: 32px; height: 32px; justify-content: center; padding: 0;">
-            ✓
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div style="display: grid; gap: 1.25rem;">
-    <div class="workspace-grid">
-      <div class="workspace-col">
-        <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
-      </div>
-
-      <div class="workspace-col">
-        <section
-          class="card"
-          style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.85rem;"
-        >
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span>💡</span>
-            <h2 style="margin: 0; font-size: 1.05rem;">How It Works?</h2>
-          </div>
-
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.86rem;">
-              <div style="display: grid; gap: 0.25rem; text-align: center;">
-                <span class="badge" style="background: var(--blue-soft); color: var(--blue); padding: 0.4rem 0.75rem;">
-                  [ {data.defaultInput.nums.join(', ')} ]
-                </span>
-                <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Input Array</span>
-              </div>
-              <span style="color: var(--muted); font-weight: 700;">+</span>
-              <div style="display: grid; gap: 0.25rem; text-align: center;">
-                <span class="badge" style="background: var(--coral-soft); color: var(--coral); padding: 0.4rem 0.75rem;">
-                  {data.defaultInput.target}
-                </span>
-                <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Target</span>
-              </div>
-              <span style="color: var(--muted); font-weight: 700;">→</span>
-              <div style="display: grid; gap: 0.25rem; text-align: center;">
-                <span class="badge Easy" style="padding: 0.4rem 0.75rem;">
-                  [ {data.exampleOutput.join(', ')} ]
-                </span>
-                <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Answer</span>
-              </div>
-            </div>
-
-            <div class="sticky-note">
-              Find two numbers that add up to {data.defaultInput.target}!
-            </div>
-          </div>
-        </section>
-
-        <section
-          class="card"
-          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
-        >
-          <h2 style="margin: 0; font-size: 1.05rem;">Key Takeaways</h2>
-          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--ink); font-size: 0.9rem;">
-            {data.takeaways.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </div>
-
+    <!-- Primary Interactive Workspace: Code + Dry-Run Side by Side -->
     <div class="workspace-grid">
       <div class="workspace-col">
         <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
@@ -158,6 +80,48 @@ const chapters = data.approaches
           defaultNums={data.defaultInput.nums}
           defaultTarget={data.defaultInput.target}
         />
+      </div>
+    </div>
+
+    <!-- Video Explanation + Key Takeaways Side by Side -->
+    <div class="workspace-grid">
+      <div class="workspace-col">
+        <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+      </div>
+
+      <div class="workspace-col">
+        <section
+          class="card"
+          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.75rem;"
+        >
+          <h2 style="margin: 0; font-size: 1.08rem;">Key Takeaways</h2>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; color: var(--ink); font-size: 0.92rem;">
+            {data.takeaways.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section
+          class="card"
+          style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.65rem;"
+        >
+          <h2 style="margin: 0; font-size: 1.08rem;">Approaches at a Glance</h2>
+          <div style="display: grid; gap: 0.5rem;">
+            {data.approaches.map((a, idx) => (
+              <div
+                class="clay-well"
+                style="background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;"
+              >
+                <strong style="font-size: 0.88rem;">{idx + 1}. {a.name}</strong>
+                <div style="display: flex; gap: 0.35rem;">
+                  <span class="badge accent">Time: {a.timeComplexity}</span>
+                  <span class="badge">Space: {a.spaceComplexity}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   </div>
