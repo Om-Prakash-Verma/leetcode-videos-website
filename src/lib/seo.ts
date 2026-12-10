@@ -11,6 +11,7 @@ export const SITE = {
     'brute force to optimal',
     'coding interview prep',
   ],
+  logo: '/images/logo-mark.png',
   defaultImage: '/images/hero-coder.jpg',
   locale: 'en_US',
   language: 'en',
@@ -52,7 +53,7 @@ export function organizationSchema() {
     '@type': 'Organization',
     name: SITE.name,
     url: SITE.url,
-    logo: absoluteUrl(SITE.defaultImage),
+    logo: absoluteUrl(SITE.logo),
     description: SITE.description,
   };
 }
