@@ -44,8 +44,8 @@ Required schema (enforced by `src/content.config.ts`):
 ```
 
 ### Copy & Formatting Rules
+- **Always include 3 approaches — Brute Force → Better → Optimal**: Every problem must show the progression from **Brute Force** (simplest working idea), to **Better** (improved time or space), to **Optimal** (best time/space trade-off), in that exact order. The last item is automatically labeled `★ Best Choice` / `Optimal`.
 - **Beginner-friendly English**: Avoid raw code/CS jargon (`j > i`, `===`, `quadratic time`, `complement lookup is O(1)`) in `summary`, `intuition`, and `takeaways`. Keep Big-O notation in `timeComplexity`, `spaceComplexity`, and `optimalComplexity` badges.
-- **Order `approaches` from slowest to optimal**: The last item is automatically labeled `★ Best Choice` / `Optimal`.
 - **Keep `intuition` to 2–3 crisp sentences**: The Complexity tab splits `intuition` by sentence into bullet points.
 - **Provide all 4 languages**: `python`, `c`, `cpp`, and `java` are all required.
 - **`videoStart`**: Seconds into the YouTube video where that approach starts (powers the chapter buttons and `▶ Watch in Video`).
@@ -54,7 +54,7 @@ Required schema (enforced by `src/content.config.ts`):
 
 Register `<slug>` in `PROBLEM_TRACES` inside `src/lib/dryRunTraces.ts`:
 
-1. Match each `modes[].id` to the corresponding `approaches[].id` in `<slug>.json` so switching approaches in `ApproachExplorer` automatically switches the dry-run mode.
+1. Match each `modes[].id` to the corresponding `approaches[].id` in `<slug>.json` (covering **Brute Force**, **Better**, and **Optimal**) so switching approaches in `ApproachExplorer` automatically switches the dry-run mode.
 2. Provide 2–4 `presets` (with `label`, `primary`, and optional `secondary`).
 3. Return `DryRunStep[]` using one of the supported `kind` renderers:
    - `array` (array tiles + pointer badges + optional `mapEntries`)
