@@ -67,6 +67,30 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
     return () => window.clearTimeout(id);
   }, [playing, step, frames.length, speed]);
 
+  useEffect(() => {
+    const onKeyDown = (ev: KeyboardEvent) => {
+      const tag = (ev.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (ev.key === 'ArrowRight') {
+        setPlaying(false);
+        setStep((s) => Math.min(frames.length - 1, s + 1));
+      } else if (ev.key === 'ArrowLeft') {
+        setPlaying(false);
+        setStep((s) => Math.max(0, s - 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [frames.length]);
+
+  const jumpToIndex = (idx: number) => {
+    const targetStep = frames.findIndex((f) => f.pointers && idx in f.pointers);
+    if (targetStep >= 0) {
+      setPlaying(false);
+      setStep(targetStep);
+    }
+  };
+
   const applyPreset = (p: DryRunPreset) => {
     setPrimary(p.primary);
     if (p.secondary !== undefined) setSecondary(p.secondary);
@@ -184,70 +208,149 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
       {/* Visual Stage */}
       <div
         style={{
-          background: 'rgba(255, 255, 255, 0.72)',
-          borderRadius: '20px',
-          padding: '0.95rem',
+          background: 'rgba(255, 255, 255, 0.85)',
+          borderRadius: '22px',
+          padding: '1rem 1.1rem',
           boxShadow: 'var(--clay-inset)',
           display: 'grid',
-          gap: '0.75rem',
+          gap: '0.85rem',
         }}
       >
-        {(frame.kind === 'array' || frame.kind === 'string-window') && frame.items && (
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-            {frame.items.map((val, idx) => {
-              const isFound = frame.foundIndices?.includes(idx);
-              const ptrs = frame.pointers?.[idx] ?? [];
-              const inWindow =
-                frame.windowRange && idx >= frame.windowRange[0] && idx <= frame.windowRange[1];
-
-              return (
-                <div key={idx} style={{ display: 'grid', gap: '0.25rem', justifyItems: 'center' }}>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
-                    {idx}
-                  </span>
-                  <div
-                    style={{
-                      minWidth: '42px',
-                      height: '42px',
-                      padding: '0 0.55rem',
-                      borderRadius: '14px',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontFamily: 'var(--font-mono)',
-                      fontWeight: 700,
-                      fontSize: '0.95rem',
-                      background: isFound
-                        ? '#28c76f'
-                        : ptrs.length > 0
-                          ? '#635bff'
-                          : inWindow
-                            ? '#e0e7ff'
-                            : '#ffffff',
-                      color: isFound || ptrs.length > 0 ? '#ffffff' : 'var(--ink)',
-                      boxShadow: 'var(--clay-btn-shadow)',
-                      transform: isFound || ptrs.length > 0 ? 'translateY(-3px)' : 'none',
-                      transition: 'all 0.16s ease',
-                    }}
-                  >
-                    {val}
-                  </div>
-                  <span
-                    style={{
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      fontFamily: 'var(--font-mono)',
-                      color: isFound ? 'var(--mint)' : 'var(--indigo)',
-                      minHeight: '1em',
-                    }}
-                  >
-                    {ptrs.join(',')}
-                  </span>
-                </div>
-              );
-            })}
+        {/* Color Legend + Hint */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem', fontSize: '0.74rem', color: 'var(--muted)' }}>
+          <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 700 }}>
+              <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: '#635bff' }} />
+              i / L
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 700 }}>
+              <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: '#f97316' }} />
+              j / R / seen
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontWeight: 700 }}>
+              <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: '#22c55e' }} />
+              Match
+            </span>
           </div>
-        )}
+          <span>Click any cell or use ← → keys</span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+          {(frame.kind === 'array' || frame.kind === 'string-window') && frame.items && (
+            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+              {frame.items.map((val, idx) => {
+                const isFound = frame.foundIndices?.includes(idx);
+                const ptrs = frame.pointers?.[idx] ?? [];
+                const isSecondary =
+                  ptrs.includes('j') || ptrs.includes('R') || ptrs.includes('seen');
+                const isPrimary = ptrs.length > 0 && !isSecondary;
+                const inWindow =
+                  frame.windowRange && idx >= frame.windowRange[0] && idx <= frame.windowRange[1];
+
+                const cellBg = isFound
+                  ? 'linear-gradient(135deg, #32d57c, #16a36a)'
+                  : isPrimary
+                    ? 'linear-gradient(135deg, #7c6dff, #5b52f5)'
+                    : isSecondary
+                      ? 'linear-gradient(135deg, #fb923c, #ea580c)'
+                      : inWindow
+                        ? '#e0e7ff'
+                        : '#ffffff';
+
+                const ptrColor = isFound
+                  ? 'var(--mint)'
+                  : isSecondary
+                    ? '#ea580c'
+                    : 'var(--indigo)';
+
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => jumpToIndex(idx)}
+                    title={`Click to jump to index ${idx}`}
+                    style={{
+                      border: 'none',
+                      background: 'transparent',
+                      padding: 0,
+                      cursor: 'pointer',
+                      display: 'grid',
+                      gap: '0.25rem',
+                      justifyItems: 'center',
+                    }}
+                  >
+                    <span style={{ fontSize: '0.68rem', color: 'var(--muted)', fontFamily: 'var(--font-mono)' }}>
+                      {idx}
+                    </span>
+                    <div
+                      style={{
+                        minWidth: '48px',
+                        height: '48px',
+                        padding: '0 0.6rem',
+                        borderRadius: '16px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontFamily: 'var(--font-mono)',
+                        fontWeight: 700,
+                        fontSize: '1rem',
+                        background: cellBg,
+                        color: isFound || ptrs.length > 0 ? '#ffffff' : 'var(--ink)',
+                        boxShadow: 'var(--clay-btn-shadow)',
+                        transform: isFound || ptrs.length > 0 ? 'translateY(-3px)' : 'none',
+                        transition: 'all 0.16s ease',
+                      }}
+                    >
+                      {val}
+                    </div>
+                    <span
+                      style={{
+                        fontSize: '0.74rem',
+                        fontWeight: 800,
+                        fontFamily: 'var(--font-mono)',
+                        color: ptrColor,
+                        minHeight: '1.1em',
+                      }}
+                    >
+                      {ptrs.join(',')}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {frame.expression && (
+            <div
+              className="card"
+              style={{
+                padding: '0.7rem 0.95rem',
+                borderRadius: '18px',
+                background: frame.expression.ok ? 'var(--mint-soft)' : '#f5f6fc',
+                display: 'grid',
+                gap: '0.2rem',
+                minWidth: '175px',
+              }}
+            >
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                {frame.expression.label}
+              </span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.95rem', color: 'var(--ink)' }}>
+                {frame.expression.formula}
+              </span>
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontWeight: 700,
+                  fontSize: '0.82rem',
+                  color: frame.expression.ok ? 'var(--mint)' : '#ea580c',
+                }}
+              >
+                {frame.expression.outcome}
+              </span>
+            </div>
+          )}
+        </div>
 
         {frame.kind === 'number-split' && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>

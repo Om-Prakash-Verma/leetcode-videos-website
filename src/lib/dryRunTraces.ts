@@ -6,11 +6,19 @@ export interface DryRunPreset {
   secondary?: string;
 }
 
+export interface DryRunExpression {
+  label: string;
+  formula: string;
+  outcome: string;
+  ok?: boolean;
+}
+
 export interface DryRunStep {
   kind: VisualKind;
   note: string;
   activeLine?: number;
   status?: 'info' | 'match' | 'warn';
+  expression?: DryRunExpression;
   vars: Record<string, string | number>;
   // array / string-window
   items?: (string | number)[];
@@ -70,10 +78,16 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
           foundIndices: isMatch ? [i, j] : undefined,
           activeLine: isMatch ? 6 : 5,
           status: isMatch ? 'match' : 'info',
+          expression: {
+            label: 'Pair Sum Check',
+            formula: `${nums[i]} + ${nums[j]} = ${sum}`,
+            outcome: isMatch ? `== ${target} ✓` : `!= ${target}`,
+            ok: isMatch,
+          },
           vars: { i, j, 'nums[i]': nums[i], 'nums[j]': nums[j], sum, target },
           note: isMatch
-            ? `Match! nums[${i}] (${nums[i]}) + nums[${j}] (${nums[j]}) = ${sum} == ${target}. Return [${i}, ${j}].`
-            : `Compare (${i}, ${j}): ${nums[i]} + ${nums[j]} = ${sum} != ${target}.`,
+            ? `Found it! nums[${i}] (${nums[i]}) + nums[${j}] (${nums[j]}) equals ${target}. Return [${i}, ${j}].`
+            : `Try pairing ${nums[i]} (at i=${i}) + ${nums[j]} (at j=${j}) = ${sum}. Not ${target}, so move j forward.`,
         });
         if (isMatch) return frames;
       }
@@ -118,8 +132,14 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
         mapEntries: toEntries(comp),
         activeLine: 6,
         status: 'match',
+        expression: {
+          label: 'Complement Lookup',
+          formula: `${target} - ${num} = ${comp}`,
+          outcome: `In seen[${comp}] = ${seen[comp]} ✓`,
+          ok: true,
+        },
         vars: { i, num, comp, 'seen[comp]': seen[comp], target },
-        note: `i=${i} (num=${num}): complement ${comp} found in map at index ${seen[comp]}! Return [${seen[comp]}, ${i}].`,
+        note: `At i=${i} (${num}), we need ${comp}. It's already in seen at index ${seen[comp]}! Return [${seen[comp]}, ${i}].`,
       });
       return frames;
     }
@@ -130,8 +150,14 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
       pointers: { [i]: ['i'] },
       mapEntries: toEntries(),
       activeLine: 4,
+      expression: {
+        label: 'Complement Lookup',
+        formula: `${target} - ${num} = ${comp}`,
+        outcome: `Not in seen → store ${num}:${i}`,
+        ok: false,
+      },
       vars: { i, num, comp, target },
-      note: `i=${i} (num=${num}): need complement ${comp}, not in seen. Store ${num} → ${i}.`,
+      note: `At i=${i} (${num}), we need ${comp}, which isn't in seen yet. Save ${num} → ${i} and continue.`,
     });
     seen[num] = i;
   }
@@ -257,6 +283,12 @@ function buildSlidingWindow(rawStr: string): DryRunStep[] {
       })),
       activeLine: jumped ? 6 : 8,
       status: isNewBest ? 'match' : jumped ? 'warn' : 'info',
+      expression: {
+        label: 'Active Window',
+        formula: `"${s.slice(left, right + 1)}" (len ${len})`,
+        outcome: `best = ${best}`,
+        ok: isNewBest,
+      },
       vars: { left, right, ch, window: s.slice(left, right + 1), len, best },
       note: jumped
         ? `Duplicate '${ch}' inside window! Jump left → ${left}. Window "${s.slice(left, right + 1)}" (len=${len}).`
