@@ -1,28 +1,40 @@
 # Problem Page Setup Guide (Agent Instructions)
 
-Follow these exact steps whenever adding or updating a LeetCode problem page in this repo.
+Follow these exact steps whenever adding or updating a LeetCode problem page in this repo. Also check `SEO_INSTRUCTIONS.md` for full SEO rules.
 
 ## 1. Create the Problem JSON
 
-Add `src/content/problems/<slug>.json` (e.g., `two-sum.json`). The filename `<slug>` becomes the route `/problems/<slug>`.
+Add `src/content/problems/<slug>.json` (e.g., `two-sum.json`). The filename `<slug>` becomes the route `/problems/<slug>/` (trailing slash enforced).
 
-Required schema (enforced by `src/content.config.ts`):
+Required & SEO schema fields (enforced by `src/content.config.ts`):
 
 ```json
 {
   "number": 1,
   "title": "Two Sum",
   "difficulty": "Easy",
-  "topics": ["Array", "Hash Table"],
+  "topics": ["Array", "Two Pointers", "Hash Table"],
   "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
   "summary": "Plain-English 1-2 sentence explanation of the goal.",
+  "seoTitle": "Two Sum LeetCode Solution — Brute Force, Better & Optimal Explained",
+  "seoDescription": "140-160 char plain-English meta description covering approaches and languages.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
   "youtubeId": "KLlXCFG5TnA",
+  "videoTitle": "Two Sum — Step-by-Step Video Walkthrough",
   "optimalComplexity": "O(n)",
   "defaultInput": { "nums": [2, 7, 11, 15], "target": 9 },
   "exampleOutput": [0, 1],
   "takeaways": [
     "Beginner-friendly takeaway 1.",
     "Beginner-friendly takeaway 2."
+  ],
+  "relatedSlugs": ["add-two-numbers"],
+  "faqs": [
+    {
+      "question": "Beginner-friendly question?",
+      "answer": "Plain-English answer."
+    }
   ],
   "approaches": [
     {
@@ -67,7 +79,11 @@ Register `<slug>` in `PROBLEM_TRACES` inside `src/lib/dryRunTraces.ts`:
    - `expression` (optional): `{ label, formula, outcome, ok }` for the visual comparison card.
    - `vars`: Short, readable key/value pairs for the watch strip.
 
-## 3. Verify & Commit
+## 3. Register Any New Topics (SEO)
+
+If `topics` introduces a new topic slug not yet in `TOPICS_META` (`src/lib/dsaTaxonomy.ts`), add its `summary`, `whenToUse`, `keyPatterns`, and `relatedGuides` so `/topics/<slug>/` renders a complete hub page and is included in `sitemap-topics.xml`.
+
+## 4. Verify & Commit
 
 Run typecheck and static build before committing:
 
