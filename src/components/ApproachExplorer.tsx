@@ -69,11 +69,8 @@ export default function ApproachExplorer({
 
   const jumpVideo = () => {
     if (active.videoStart === undefined) return;
+    document.getElementById('video-explanation')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     window.dispatchEvent(new CustomEvent('lc:seek-video', { detail: { seconds: active.videoStart } }));
-  };
-
-  const scrollToDryRun = () => {
-    document.getElementById('interactive-dry-run')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   return (
@@ -95,9 +92,6 @@ export default function ApproachExplorer({
             onClick={() => setTab('solution')}
           >
             &lt;/&gt; Solution
-          </button>
-          <button className="btn" onClick={scrollToDryRun}>
-            ▶ Dry Run
           </button>
           <button
             className={`btn ${tab === 'complexity' ? 'active' : ''}`}

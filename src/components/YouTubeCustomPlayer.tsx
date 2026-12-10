@@ -157,7 +157,7 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
   };
 
   return (
-    <div className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
+    <div id="video-explanation" className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
       <div
         style={{
           background: 'linear-gradient(135deg, var(--indigo), var(--indigo-2))',

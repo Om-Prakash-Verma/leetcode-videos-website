@@ -30,7 +30,7 @@ const problems = (await getCollection('problems')).sort((a, b) => a.data.number 
             <input
               id="home-search-input"
               type="search"
-              placeholder="🔍  Search for a problem (e.g. Two Sum, Palindrome Number...)"
+              placeholder="🔍  Search problems (e.g. Two Sum, Palindrome...)"
               aria-label="Search for a problem"
               style="flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--font-sans); font-size: 0.94rem; color: var(--ink); outline: none; padding: 0.4rem 0.6rem;"
             />
@@ -159,7 +159,7 @@ const problems = (await getCollection('problems')).sort((a, b) => a.data.number 
               <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink);">
                 {p.data.title}
               </div>
-              <div style="font-size: 0.85rem; color: var(--muted); flex: 1;">
+              <div style="font-size: 0.85rem; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
                 {p.data.summary}
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">

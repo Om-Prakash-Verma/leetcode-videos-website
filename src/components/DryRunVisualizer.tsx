@@ -181,23 +181,23 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
           </div>
 
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <label style={{ display: 'grid', gap: '0.2rem', flex: '1 1 190px', fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
+            <label style={{ display: 'grid', gap: '0.2rem', flex: '1 1 190px', minWidth: 0, fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
               {config.primaryLabel}
               <input
                 className="clay-input"
                 value={primary}
                 onChange={(e) => setPrimary(e.target.value)}
-                style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem' }}
+                style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem', width: '100%', minWidth: 0 }}
               />
             </label>
             {config.secondaryLabel && (
-              <label style={{ display: 'grid', gap: '0.2rem', width: '96px', fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
+              <label style={{ display: 'grid', gap: '0.2rem', flex: '0 0 96px', minWidth: 0, fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
                 {config.secondaryLabel}
                 <input
                   className="clay-input"
                   value={secondary}
                   onChange={(e) => setSecondary(e.target.value)}
-                  style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem' }}
+                  style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem', width: '100%', minWidth: 0 }}
                 />
               </label>
             )}
