@@ -74,7 +74,7 @@ export default function ApproachExplorer({
   };
 
   return (
-    <section className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
+    <section className="card" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       <div
         style={{
           padding: '0.65rem 0.85rem',
@@ -119,7 +119,7 @@ export default function ApproachExplorer({
         </button>
       </div>
 
-      <div style={{ padding: '0.95rem 1rem 1.05rem', display: 'grid', gap: '0.8rem' }}>
+      <div style={{ padding: '0.95rem 1rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', flex: 1 }}>
         {tab === 'solution' && (
           <>
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>

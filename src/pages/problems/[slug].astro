@@ -63,19 +63,19 @@ const optimal = data.approaches[data.approaches.length - 1];
       </div>
     </header>
 
-    <!-- Balanced 2-Column Workspace: eliminates vertical gaps between rows -->
-    <div class="workspace-grid">
+    <!-- Single Giant Bento Workspace: columns & cards flex to compensate height -->
+    <div class="bento-board workspace-grid">
       <div class="workspace-col">
-        <div class="mob-order-1" style="min-width: 0;">
+        <div class="bento-slot mob-order-1">
           <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
         </div>
-        <div class="mob-order-3" style="min-width: 0;">
+        <div class="bento-slot fixed mob-order-3">
           <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
         </div>
       </div>
 
       <div class="workspace-col">
-        <div class="mob-order-2" style="min-width: 0;">
+        <div class="bento-slot mob-order-2">
           <DryRunVisualizer
             client:visible
             problemSlug={problem.id}
@@ -85,8 +85,8 @@ const optimal = data.approaches[data.approaches.length - 1];
         </div>
 
         <section
-          class="card mob-order-4"
-          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
+          class="card bento-slot mob-order-4"
+          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: flex; flex-direction: column; justify-content: center; gap: 0.65rem;"
         >
           <h2 style="margin: 0; font-size: 1.05rem;">💡 Key Takeaways</h2>
           <div style="display: grid; gap: 0.5rem;">
@@ -102,8 +102,8 @@ const optimal = data.approaches[data.approaches.length - 1];
         </section>
 
         <section
-          class="card mob-order-5"
-          style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.65rem;"
+          class="card bento-slot mob-order-5"
+          style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: flex; flex-direction: column; justify-content: center; gap: 0.65rem;"
         >
           <h2 style="margin: 0; font-size: 1.05rem;">⇄ Approaches at a Glance</h2>
           <div style="display: grid; gap: 0.5rem;">
