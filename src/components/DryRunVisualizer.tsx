@@ -16,7 +16,9 @@ interface Props {
 
 // shortcut: trace generator is hardcoded for two-sum; extract a registry when adding problem #2
 function buildTwoSumTrace(nums: number[], target: number, mode: 'brute-force' | 'hashmap'): StepFrame[] {
-  const frames: StepFrame[] = [];
+  const frames: StepFrame[] = [
+    { note: mode === 'brute-force' ? 'Start at i = 0, j = 1' : 'Start with empty map {}' },
+  ];
 
   if (mode === 'brute-force') {
     for (let i = 0; i < nums.length; i++) {
@@ -27,14 +29,14 @@ function buildTwoSumTrace(nums: number[], target: number, mode: 'brute-force' | 
             i,
             j,
             found: [i, j],
-            note: `nums[${i}] (${nums[i]}) + nums[${j}] (${nums[j]}) = ${sum} == ${target}. Return [${i}, ${j}]`,
+            note: `${nums[i]} + ${nums[j]} = ${target} → [${i}, ${j}]`,
           });
           return frames;
         }
         frames.push({
           i,
           j,
-          note: `Check (${i}, ${j}): ${nums[i]} + ${nums[j]} = ${sum} != ${target}`,
+          note: `(${i}, ${j}): ${nums[i]} + ${nums[j]} = ${sum} != ${target}`,
         });
       }
     }
@@ -50,14 +52,14 @@ function buildTwoSumTrace(nums: number[], target: number, mode: 'brute-force' | 
         i,
         map: { ...seen },
         found: [seen[comp], i],
-        note: `i=${i}: ${comp} in map at ${seen[comp]}. Return [${seen[comp]}, ${i}]`,
+        note: `Found ${comp} at ${seen[comp]} → [${seen[comp]}, ${i}]`,
       });
       return frames;
     }
     frames.push({
       i,
       map: { ...seen },
-      note: `i=${i} (val=${nums[i]}): need ${comp}, store ${nums[i]}→${i}`,
+      note: `i=${i}: need ${comp}, store ${nums[i]}→${i}`,
     });
     seen[nums[i]] = i;
   }

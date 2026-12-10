@@ -95,7 +95,7 @@ export default function ApproachExplorer({
             className={`btn ${tab === 'complexity' ? 'active' : ''}`}
             onClick={() => setTab('complexity')}
           >
-            lll Complexity
+            📊 Complexity
           </button>
         </div>
 
