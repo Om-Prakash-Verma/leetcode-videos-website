@@ -4,12 +4,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  activeNav?: 'home' | 'problems';
   leetcodeUrl?: string;
 }
 
 const {
   title,
   description = 'Understand LeetCode step by step — plain-English explanations, 3 solution levels, video walkthroughs, and visual dry-runs.',
+  activeNav = 'home',
   leetcodeUrl,
 } = Astro.props;
 ---
@@ -49,20 +51,30 @@ const {
                   LC ↗
                 </a>
               )}
-              <a href="/problems/two-sum" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
-                Two Sum →
+              <a href="/problems" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
+                Problems →
               </a>
             </div>
           </div>
 
           <nav class="home-nav-links" aria-label="Primary">
-            <a href="/" class={leetcodeUrl ? 'home-link' : 'clay-pill primary'}>Overview</a>
-            <a href="/#how-it-helps" class="home-link">How It Helps</a>
+            <a href="/" class={activeNav === 'home' && !leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Home</a>
+            <a href="/problems" class={activeNav === 'problems' || leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Problems</a>
             <a href="/#three-step-method" class="home-link">3-Step Method</a>
-            <a href="/problems/two-sum" class={leetcodeUrl?.includes('two-sum') ? 'clay-pill primary' : 'home-link'}>Two Sum</a>
-            <a href="/problems/add-two-numbers" class={leetcodeUrl?.includes('add-two-numbers') ? 'clay-pill primary' : 'home-link'}>Add Two Numbers</a>
             <a href="/#faq" class="home-link">FAQ</a>
           </nav>
+
+          <form action="/problems" method="get" class="home-search-inline" style="display: flex; align-items: center;">
+            <input
+              id="header-search-input"
+              name="q"
+              type="search"
+              placeholder="🔍 Search problems..."
+              aria-label="Search problems"
+              class="clay-input"
+              style="min-height: 36px; padding: 0.3rem 0.85rem; font-size: 0.84rem; width: 210px;"
+            />
+          </form>
         </div>
 
         <div class="desktop-header-actions">
@@ -77,7 +89,7 @@ const {
               LeetCode ↗
             </a>
           )}
-          <a href="/problems/two-sum" class="clay-pill primary">Try #1 Two Sum →</a>
+          <a href="/problems" class="clay-pill primary">All Problems →</a>
         </div>
       </header>
 
