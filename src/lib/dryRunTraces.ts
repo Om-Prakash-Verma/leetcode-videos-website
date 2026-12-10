@@ -103,6 +103,79 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
     return frames;
   }
 
+  if (mode === 'better-sort') {
+    const pairs = nums
+      .map((val, idx) => ({ val, idx }))
+      .sort((a, b) => a.val - b.val);
+    const sortedVals = pairs.map((p) => p.val);
+    let left = 0;
+    let right = pairs.length - 1;
+
+    frames.push({
+      kind: 'array',
+      items: sortedVals,
+      pointers: { [left]: ['L'], [right]: ['R'] },
+      activeLine: 3,
+      vars: { target, left: sortedVals[left], right: sortedVals[right] },
+      note: `First we sort the numbers (${sortedVals.join(', ')}) while remembering each one's original position. Place L at the smallest and R at the largest.`,
+    });
+
+    while (left < right) {
+      const total = pairs[left].val + pairs[right].val;
+      if (total === target) {
+        frames.push({
+          kind: 'array',
+          items: sortedVals,
+          pointers: { [left]: ['L'], [right]: ['R'] },
+          foundIndices: [left, right],
+          activeLine: 7,
+          status: 'match',
+          expression: {
+            label: 'Two-Pointer Sum',
+            formula: `${pairs[left].val} + ${pairs[right].val} = ${total}`,
+            outcome: `Matches ${target} ✓ (orig [${pairs[left].idx}, ${pairs[right].idx}])`,
+            ok: true,
+          },
+          vars: { L: pairs[left].val, R: pairs[right].val, answer: `[${pairs[left].idx}, ${pairs[right].idx}]` },
+          note: `Awesome! ${pairs[left].val} + ${pairs[right].val} equals ${target}. Their original positions are ${pairs[left].idx} and ${pairs[right].idx}!`,
+        });
+        return frames;
+      }
+
+      const tooSmall = total < target;
+      frames.push({
+        kind: 'array',
+        items: sortedVals,
+        pointers: { [left]: ['L'], [right]: ['R'] },
+        activeLine: tooSmall ? 9 : 11,
+        status: 'info',
+        expression: {
+          label: 'Two-Pointer Sum',
+          formula: `${pairs[left].val} + ${pairs[right].val} = ${total}`,
+          outcome: tooSmall ? `Too small (< ${target}) → move L right` : `Too big (> ${target}) → move R left`,
+          ok: false,
+        },
+        vars: { L: pairs[left].val, R: pairs[right].val, sum: total, target },
+        note: tooSmall
+          ? `${pairs[left].val} + ${pairs[right].val} = ${total}, which is smaller than ${target}. Move L right to get a bigger number.`
+          : `${pairs[left].val} + ${pairs[right].val} = ${total}, which is bigger than ${target}. Move R left to get a smaller number.`,
+      });
+
+      if (tooSmall) left++;
+      else right--;
+    }
+
+    frames.push({
+      kind: 'array',
+      items: sortedVals,
+      activeLine: 12,
+      status: 'warn',
+      vars: { target },
+      note: `The pointers met in the middle—no two numbers add up to ${target}.`,
+    });
+    return frames;
+  }
+
   const seen: Record<number, number> = {};
   const toEntries = (highlightKey?: number) =>
     Object.entries(seen).map(([k, v]) => ({
@@ -391,6 +464,7 @@ export const PROBLEM_TRACES: Record<string, ProblemTraceConfig> = {
   'two-sum': {
     modes: [
       { id: 'brute-force', label: 'Brute Force' },
+      { id: 'better-sort', label: 'Sort + 2 Pointers' },
       { id: 'hashmap', label: 'Hash Map' },
     ],
     primaryLabel: 'nums (comma-separated)',

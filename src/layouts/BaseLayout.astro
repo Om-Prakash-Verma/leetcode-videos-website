@@ -4,11 +4,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  leetcodeUrl?: string;
 }
 
 const {
   title,
   description = 'Understand LeetCode step by step — plain-English explanations, 3 solution levels, video walkthroughs, and visual dry-runs.',
+  leetcodeUrl,
 } = Astro.props;
 ---
 
@@ -36,23 +38,45 @@ const {
               <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
             </a>
             <div class="mobile-header-actions">
-              <a href="#how-it-helps" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
-                How It Helps ↓
+              {leetcodeUrl && (
+                <a
+                  href={leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="clay-pill"
+                  style="min-height: 34px; padding: 0.25rem 0.65rem; font-size: 0.78rem; color: var(--indigo);"
+                >
+                  LC ↗
+                </a>
+              )}
+              <a href="/problems/two-sum" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
+                Two Sum →
               </a>
             </div>
           </div>
 
           <nav class="home-nav-links" aria-label="Primary">
-            <a href="#what-it-is" class="clay-pill primary">Overview</a>
-            <a href="#how-it-helps" class="home-link">How It Helps</a>
-            <a href="#three-step-method" class="home-link">3-Step Method</a>
-            <a href="#who-its-for" class="home-link">Who It's For</a>
-            <a href="#faq" class="home-link">FAQ</a>
+            <a href="/" class={leetcodeUrl ? 'home-link' : 'clay-pill primary'}>Overview</a>
+            <a href="/#how-it-helps" class="home-link">How It Helps</a>
+            <a href="/#three-step-method" class="home-link">3-Step Method</a>
+            <a href="/problems/two-sum" class={leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Two Sum</a>
+            <a href="/#faq" class="home-link">FAQ</a>
           </nav>
         </div>
 
         <div class="desktop-header-actions">
-          <a href="#how-it-helps" class="clay-pill primary">See How It Helps ↓</a>
+          {leetcodeUrl && (
+            <a
+              href={leetcodeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="clay-pill"
+              style="color: var(--indigo);"
+            >
+              LeetCode ↗
+            </a>
+          )}
+          <a href="/problems/two-sum" class="clay-pill primary">Try #1 Two Sum →</a>
         </div>
       </header>
 
