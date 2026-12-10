@@ -193,9 +193,14 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
           <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
         </div>
 
-      <div className="clay-well" style={{ display: 'grid', gap: '0.65rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <button className="btn active" onClick={togglePlay} disabled={!ready}>
+      <div className="clay-well" style={{ display: 'grid', gap: '0.6rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'nowrap' }}>
+          <button
+            className="btn active"
+            onClick={togglePlay}
+            disabled={!ready}
+            style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem', flexShrink: 0 }}
+          >
             {playing ? 'Pause' : 'Play'}
           </button>
 
@@ -207,10 +212,10 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
             onChange={(e) => seekTo(Number(e.target.value))}
             disabled={!ready}
             aria-label="Seek video"
-            style={{ flex: '1 1 160px', minWidth: 0, accentColor: 'var(--blue)' }}
+            style={{ flex: 1, minWidth: 0, accentColor: 'var(--blue)' }}
           />
 
-          <span style={{ fontSize: '0.82rem', color: 'var(--muted)', fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
+          <span style={{ fontSize: '0.76rem', color: 'var(--muted)', fontVariantNumeric: 'tabular-nums', fontWeight: 600, whiteSpace: 'nowrap', flexShrink: 0 }}>
             {formatTime(currentTime)} / {formatTime(duration)}
           </span>
 
@@ -220,7 +225,7 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
             disabled={!ready}
             aria-label="Playback speed"
             className="clay-input"
-            style={{ minHeight: '40px', padding: '0.35rem 0.55rem', fontSize: '0.82rem', fontWeight: 600 }}
+            style={{ minHeight: '34px', padding: '0.2rem 0.45rem', fontSize: '0.78rem', fontWeight: 600, flexShrink: 0 }}
           >
             {[1, 1.25, 1.5, 2].map((r) => (
               <option key={r} value={r}>
@@ -231,13 +236,13 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
         </div>
 
         {chapters.length > 0 && (
-          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>Chapters:</span>
+          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'nowrap', overflowX: 'auto', alignItems: 'center', paddingBottom: '2px' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--muted)', fontWeight: 600, flexShrink: 0 }}>Chapters:</span>
             {chapters.map((c) => (
               <button
                 key={c.id}
                 className="btn"
-                style={{ fontSize: '0.78rem', padding: '0.3rem 0.7rem' }}
+                style={{ fontSize: '0.76rem', minHeight: '32px', padding: '0.25rem 0.6rem', whiteSpace: 'nowrap', flexShrink: 0 }}
                 disabled={!ready}
                 onClick={() => {
                   seekTo(c.start);

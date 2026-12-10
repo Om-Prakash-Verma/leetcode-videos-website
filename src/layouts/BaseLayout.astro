@@ -5,12 +5,14 @@ interface Props {
   title: string;
   description?: string;
   activeNav?: 'home' | 'problems' | 'solutions' | 'topics';
+  leetcodeUrl?: string;
 }
 
 const {
   title,
   description = 'Multi-approach LeetCode explanations with video walkthroughs and interactive dry-runs.',
   activeNav = 'problems',
+  leetcodeUrl,
 } = Astro.props;
 ---
 
@@ -32,10 +34,28 @@ const {
     <div class="site-shell">
       <header class="home-topbar">
         <div class="home-nav-pill">
-          <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
-            <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
-            <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
-          </a>
+          <div class="home-brand-row">
+            <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
+              <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
+              <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
+            </a>
+            <div class="mobile-header-actions">
+              {leetcodeUrl && (
+                <a
+                  href={leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="clay-pill"
+                  style="min-height: 34px; padding: 0.25rem 0.65rem; font-size: 0.78rem; color: var(--indigo);"
+                >
+                  LC ↗
+                </a>
+              )}
+              <a href="/#popular-problems" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
+                All →
+              </a>
+            </div>
+          </div>
 
           <nav class="home-nav-links" aria-label="Primary">
             <a href="/" class={activeNav === 'home' ? 'clay-pill primary' : 'home-link'}>Home</a>
@@ -58,8 +78,18 @@ const {
           )}
         </div>
 
-        <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
-          <slot name="topbar-actions" />
+        <div class="desktop-header-actions">
+          {leetcodeUrl && (
+            <a
+              href={leetcodeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="clay-pill"
+              style="color: var(--indigo);"
+            >
+              LeetCode ↗
+            </a>
+          )}
           <a href="/#popular-problems" class="clay-pill primary">All Problems →</a>
         </div>
       </header>

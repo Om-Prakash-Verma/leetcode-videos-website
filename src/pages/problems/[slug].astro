@@ -31,17 +31,8 @@ const optimal = data.approaches[data.approaches.length - 1];
   title={`#${data.number} · ${data.title} — LeetCodeLearn`}
   description={data.summary}
   activeNav="solutions"
+  leetcodeUrl={data.leetcodeUrl}
 >
-  <a
-    slot="topbar-actions"
-    href={data.leetcodeUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="clay-pill"
-    style="color: var(--indigo);"
-  >
-    LeetCode ↗
-  </a>
 
   <div style="display: grid; gap: 1.15rem;">
     <!-- Structured Clay Problem Header -->

@@ -127,6 +127,24 @@ a:hover {
   text-decoration: none;
 }
 
+.home-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mobile-header-actions {
+  display: none;
+}
+
+.desktop-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
 /* App Shell */
 .app-shell {
   display: grid;
@@ -658,6 +676,20 @@ a:hover {
 
   .home-topbar {
     gap: 0.6rem;
+  }
+
+  .home-brand-row {
+    width: 100%;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .desktop-header-actions {
+    display: none;
   }
 
   .home-nav-pill {

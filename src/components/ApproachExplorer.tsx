@@ -77,38 +77,45 @@ export default function ApproachExplorer({
     <section className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
       <div
         style={{
-          padding: '0.75rem 1rem',
+          padding: '0.65rem 0.85rem',
           background: 'linear-gradient(180deg, #faf9fe 0%, #f1effb 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '0.5rem',
+          gap: '0.4rem',
+          overflowX: 'auto',
         }}
       >
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'nowrap', flexShrink: 0 }}>
           <button
             className={`btn ${tab === 'solution' ? 'active' : ''}`}
             onClick={() => setTab('solution')}
+            style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
           >
             &lt;/&gt; Solution
           </button>
           <button
             className={`btn ${tab === 'complexity' ? 'active' : ''}`}
             onClick={() => setTab('complexity')}
+            style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
           >
             📊 Complexity
           </button>
           <button
             className={`btn ${tab === 'notes' ? 'active' : ''}`}
             onClick={() => setTab('notes')}
+            style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
           >
             📝 Notes
           </button>
         </div>
 
-        <button className="btn" onClick={copyCode} style={{ fontSize: '0.82rem' }}>
-          {copied ? 'Copied ✓' : 'Copy Code'}
+        <button
+          className="btn"
+          onClick={copyCode}
+          style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem', whiteSpace: 'nowrap', flexShrink: 0 }}
+        >
+          {copied ? 'Copied ✓' : 'Copy'}
         </button>
       </div>
 

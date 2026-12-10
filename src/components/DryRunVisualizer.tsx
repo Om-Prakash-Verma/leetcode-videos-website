@@ -115,52 +115,54 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
       }}
     >
       {/* Header & Mode Tabs */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '0.55rem',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '1.1rem' }}>⚡</span>
-          <h2 style={{ margin: 0, fontSize: '1.08rem', color: '#0f5132' }}>Interactive Dry-Run</h2>
-          {config && config.modes.length > 1 && (
-            <div style={{ display: 'flex', gap: '0.35rem', marginLeft: '0.25rem' }}>
-              {config.modes.map((m) => (
-                <button
-                  key={m.id}
-                  className={`btn ${mode === m.id ? 'active' : ''}`}
-                  onClick={() => setMode(m.id)}
-                  style={{ minHeight: '32px', padding: '0.25rem 0.65rem', fontSize: '0.78rem' }}
-                >
-                  {m.label}
-                </button>
+      <div style={{ display: 'grid', gap: '0.55rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.5rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+            <span style={{ fontSize: '1.05rem' }}>⚡</span>
+            <h2 style={{ margin: 0, fontSize: '1.04rem', color: '#0f5132' }}>Interactive Dry-Run</h2>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+            <select
+              aria-label="Dry-run speed"
+              value={speed}
+              onChange={(e) => setSpeed(Number(e.target.value))}
+              className="clay-input"
+              style={{ minHeight: '32px', padding: '0.15rem 0.45rem', fontSize: '0.76rem', fontWeight: 700 }}
+            >
+              {[0.5, 1, 1.5, 2].map((s) => (
+                <option key={s} value={s}>
+                  {s}x
+                </option>
               ))}
-            </div>
-          )}
+            </select>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1b5e3a', whiteSpace: 'nowrap' }}>
+              {step + 1} / {frames.length}
+            </span>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-          <select
-            aria-label="Dry-run speed"
-            value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
-            className="clay-input"
-            style={{ minHeight: '34px', padding: '0.2rem 0.55rem', fontSize: '0.78rem', fontWeight: 700 }}
-          >
-            {[0.5, 1, 1.5, 2].map((s) => (
-              <option key={s} value={s}>
-                {s}x
-              </option>
+        {config && config.modes.length > 1 && (
+          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+            {config.modes.map((m) => (
+              <button
+                key={m.id}
+                className={`btn ${mode === m.id ? 'active' : ''}`}
+                onClick={() => setMode(m.id)}
+                style={{ minHeight: '32px', padding: '0.25rem 0.65rem', fontSize: '0.78rem' }}
+              >
+                {m.label}
+              </button>
             ))}
-          </select>
-          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1b5e3a' }}>
-            Step {step + 1} / {frames.length}
-          </span>
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Presets & Custom Inputs */}
