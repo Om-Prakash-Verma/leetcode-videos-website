@@ -5,7 +5,12 @@
   "topics": ["Linked List", "Math", "Recursion"],
   "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/",
   "summary": "You're given two numbers stored backwards digit-by-digit in two lists (for example, 2 → 4 → 3 means 342). Add the two numbers together and return the answer in the same backwards list format.",
+  "seoTitle": "Add Two Numbers LeetCode Solution — Brute Force, Recursive & Optimal",
+  "seoDescription": "Understand LeetCode #2 Add Two Numbers in plain English: Convert & Add, Recursive, and Iterative Loop solutions in Python, C, C++, and Java with interactive dry-run.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
   "youtubeId": "wgFPrzTjm7s",
+  "videoTitle": "Add Two Numbers — Step-by-Step Video Walkthrough",
   "optimalComplexity": "O(max(m, n))",
   "defaultInput": {
     "nums": [2, 4, 3],
@@ -16,6 +21,21 @@
     "Because the digits are stored backwards, the ones place comes first—just like adding on paper from right to left!",
     "Keep track of a carry (0 or 1) whenever two digits add up to 10 or more.",
     "Remember to add one final node at the end if there is still a leftover carry of 1."
+  ],
+  "relatedSlugs": ["two-sum"],
+  "faqs": [
+    {
+      "question": "Why are the digits stored in reverse order in Add Two Numbers?",
+      "answer": "Storing the ones place at the head of the list lets you add digit by digit from the very first node and pass carries forward without reversing the lists first."
+    },
+    {
+      "question": "What happens when one list is longer than the other?",
+      "answer": "Once a shorter list reaches the end, treat its missing digits as 0 and keep adding the remaining digits from the longer list along with any carry."
+    },
+    {
+      "question": "Why does the loop condition include carry > 0?",
+      "answer": "If the last two digits sum to 10 or more (for example, 99 + 1 = 100), both input lists are finished but a leftover carry of 1 still needs one final node."
+    }
   ],
   "approaches": [
     {

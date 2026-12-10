@@ -4,16 +4,23 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTubeCustomPlayer from '../../components/YouTubeCustomPlayer';
 import ApproachExplorer from '../../components/ApproachExplorer';
 import DryRunVisualizer from '../../components/DryRunVisualizer';
+import { LANGUAGES_META } from '../../lib/dsaTaxonomy';
+import {
+  breadcrumbSchema,
+  slugify,
+  techArticleSchema,
+  videoObjectSchema,
+} from '../../lib/seo';
 
 export async function getStaticPaths() {
   const problems = await getCollection('problems');
   return problems.map((problem) => ({
     params: { slug: problem.id },
-    props: { problem },
+    props: { problem, allProblems: problems },
   }));
 }
 
-const { problem } = Astro.props;
+const { problem, allProblems } = Astro.props;
 const { data } = problem;
 
 const chapters = data.approaches
@@ -25,14 +32,75 @@ const chapters = data.approaches
   }));
 
 const optimal = data.approaches[data.approaches.length - 1];
+const pagePath = `/problems/${problem.id}/`;
+const primaryTopic = data.topics[0] ?? 'Algorithms';
+
+const seoTitle =
+  data.seoTitle ?? `${data.title} LeetCode Solution — Brute Force, Better & Optimal | LeetCodeLearn`;
+const seoDescription =
+  data.seoDescription ??
+  `${data.summary} Compare Brute Force, Better, and Optimal approaches in Python, C, C++, and Java with interactive dry-runs.`;
+
+const relatedProblems = allProblems.filter(
+  (p) => p.id !== problem.id && (data.relatedSlugs?.includes(p.id) || p.data.topics.some((t) => data.topics.includes(t))),
+);
+
+const schemas: Record<string, unknown>[] = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Problems', path: '/problems/' },
+    { name: primaryTopic, path: `/topics/${slugify(primaryTopic)}/` },
+    { name: `#${data.number} ${data.title}`, path: pagePath },
+  ]),
+  techArticleSchema({
+    headline: seoTitle,
+    description: seoDescription,
+    path: pagePath,
+    datePublished: data.publishedAt,
+    dateModified: data.updatedAt ?? data.publishedAt,
+    proficiencyLevel: data.difficulty === 'Easy' ? 'Beginner' : data.difficulty === 'Medium' ? 'Intermediate' : 'Advanced',
+    keywords: [
+      `${data.title} LeetCode solution`,
+      `${data.title} brute force`,
+      `${data.title} optimal solution`,
+      `${data.title} Python`,
+      `${data.title} C++`,
+      `${data.title} Java`,
+      `${data.title} time complexity`,
+      ...data.topics,
+    ],
+    aboutTopics: data.topics,
+  }),
+];
+
+if (data.youtubeId) {
+  schemas.push(
+    videoObjectSchema({
+      name: data.videoTitle ?? `${data.title} — Step-by-Step Video Explanation`,
+      description: seoDescription,
+      youtubeId: data.youtubeId,
+      uploadDate: data.publishedAt,
+      embedPath: pagePath,
+    }),
+  );
+}
 ---
 
 <BaseLayout
-  title={`#${data.number} · ${data.title} — LeetCodeLearn`}
-  description={data.summary}
+  title={seoTitle}
+  description={seoDescription}
+  activeNav="problems"
   leetcodeUrl={data.leetcodeUrl}
+  canonicalPath={pagePath}
+  ogType="article"
+  schemas={schemas}
 >
   <div style="display: grid; gap: 1.15rem;">
+    <nav aria-label="Breadcrumb" style="font-size: 0.84rem; color: var(--muted);">
+      <a href="/">Home</a> / <a href="/problems/">Problems</a> /{' '}
+      <a href={`/topics/${slugify(primaryTopic)}/`}>{primaryTopic}</a> / <span>#{data.number} {data.title}</span>
+    </nav>
+
     <!-- Structured Clay Problem Header -->
     <header
       class="card"
@@ -56,7 +124,9 @@ const optimal = data.approaches[data.approaches.length - 1];
 
       <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.1rem;">
         {data.topics.map((t) => (
-          <span class="badge">{t}</span>
+          <a href={`/topics/${slugify(t)}/`} class="badge" style="color: var(--ink); text-decoration: none;">
+            {t}
+          </a>
         ))}
       </div>
     </header>
@@ -126,6 +196,94 @@ const optimal = data.approaches[data.approaches.length - 1];
           </div>
         </section>
       </div>
+    </div>
+
+    <!-- Static Crawlable Step-by-Step Reference (all approaches & languages in HTML without JS) -->
+    <section class="card" style="display: grid; gap: 1rem;">
+      <div>
+        <h2 style="margin: 0; font-size: 1.2rem;">How to Solve {data.title}: Step-by-Step Guide</h2>
+        <p style="margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem;">
+          Full static breakdown of all {data.approaches.length} approaches with complexity analysis and language notes.
+        </p>
+      </div>
+
+      <div style="display: grid; gap: 0.85rem;">
+        {data.approaches.map((approach, idx) => {
+          const tier = idx === data.approaches.length - 1 ? 'Optimal' : idx === 0 ? 'Brute Force' : 'Better';
+          return (
+            <article class="clay-well" style="display: grid; gap: 0.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <h3 style="margin: 0; font-size: 1.04rem;">
+                  {idx + 1}. {approach.name} ({tier})
+                </h3>
+                <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                  <span class="badge accent">Time: {approach.timeComplexity}</span>
+                  <span class="badge">Space: {approach.spaceComplexity}</span>
+                </div>
+              </div>
+              <p style="margin: 0; color: var(--ink); font-size: 0.92rem;">{approach.intuition}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- FAQs & Contextual Internal Links -->
+    <div class="workspace-grid">
+      {data.faqs && data.faqs.length > 0 && (
+        <section class="card" style="display: grid; gap: 0.75rem; align-content: start;">
+          <h2 style="margin: 0; font-size: 1.15rem;">Frequently Asked Questions</h2>
+          {data.faqs.map((faq) => (
+            <div class="clay-well" style="display: grid; gap: 0.25rem;">
+              <h3 style="margin: 0; font-size: 0.95rem;">{faq.question}</h3>
+              <p style="margin: 0; color: var(--muted); font-size: 0.88rem;">{faq.answer}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section class="card" style="display: grid; gap: 0.85rem; align-content: start;">
+        <h2 style="margin: 0; font-size: 1.15rem;">Related Topics, Languages &amp; Guides</h2>
+
+        {relatedProblems.length > 0 && (
+          <div style="display: grid; gap: 0.45rem;">
+            <strong style="font-size: 0.85rem; color: var(--muted);">Related Problems</strong>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              {relatedProblems.map((rel) => (
+                <a href={`/problems/${rel.id}/`} class="clay-pill">
+                  #{rel.data.number} · {rel.data.title} →
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div style="display: grid; gap: 0.45rem;">
+          <strong style="font-size: 0.85rem; color: var(--muted);">Topics &amp; Guides</strong>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            {data.topics.map((t) => (
+              <a href={`/topics/${slugify(t)}/`} class="clay-pill">{t} Hub →</a>
+            ))}
+            <a href="/guides/time-complexity/" class="clay-pill">Time Complexity Guide →</a>
+            <a href="/guides/space-complexity/" class="clay-pill">Space Complexity Guide →</a>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 0.45rem;">
+          <strong style="font-size: 0.85rem; color: var(--muted);">Available Languages</strong>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            {Object.values(LANGUAGES_META).map((lang) => (
+              <a href={`/languages/${lang.slug}/`} class="clay-pill">{lang.name} Solutions →</a>
+            ))}
+          </div>
+        </div>
+
+        {data.updatedAt && (
+          <p style="margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--muted);">
+            Published by <a href="/about/">LeetCodeLearn</a> · Last reviewed: {data.updatedAt}
+          </p>
+        )}
+      </section>
     </div>
   </div>
 </BaseLayout>

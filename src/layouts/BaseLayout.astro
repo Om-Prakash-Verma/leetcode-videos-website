@@ -1,34 +1,45 @@
 ---
 import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import { SITE } from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
   activeNav?: 'home' | 'problems';
   leetcodeUrl?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  schemas?: Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'Understand LeetCode step by step — plain-English explanations, 3 solution levels, video walkthroughs, and visual dry-runs.',
+  description = SITE.description,
   activeNav = 'home',
   leetcodeUrl,
+  canonicalPath,
+  noindex = false,
+  ogType = 'website',
+  ogImage,
+  schemas = [],
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet"
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      noindex={noindex}
+      ogType={ogType}
+      ogImage={ogImage}
+      schemas={schemas}
     />
-    <title>{title}</title>
   </head>
   <body>
     <div class="site-shell">
@@ -51,7 +62,7 @@ const {
                   LC ↗
                 </a>
               )}
-              <a href="/problems" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
+              <a href="/problems/" class="clay-pill primary" style="min-height: 34px; padding: 0.25rem 0.75rem; font-size: 0.78rem;">
                 Problems →
               </a>
             </div>
@@ -59,12 +70,13 @@ const {
 
           <nav class="home-nav-links" aria-label="Primary">
             <a href="/" class={activeNav === 'home' && !leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Home</a>
-            <a href="/problems" class={activeNav === 'problems' || leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Problems</a>
-            <a href="/#three-step-method" class="home-link">3-Step Method</a>
-            <a href="/#faq" class="home-link">FAQ</a>
+            <a href="/problems/" class={activeNav === 'problems' || leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Problems</a>
+            <a href="/topics/" class="home-link">Topics</a>
+            <a href="/languages/" class="home-link">Languages</a>
+            <a href="/guides/time-complexity/" class="home-link">Guides</a>
           </nav>
 
-          <form action="/problems" method="get" class="home-search-inline" style="display: flex; align-items: center;">
+          <form action="/problems/" method="get" class="home-search-inline" style="display: flex; align-items: center;">
             <input
               id="header-search-input"
               name="q"
@@ -89,13 +101,31 @@ const {
               LeetCode ↗
             </a>
           )}
-          <a href="/problems" class="clay-pill primary">All Problems →</a>
+          <a href="/problems/" class="clay-pill primary">All Problems →</a>
         </div>
       </header>
 
       <main style="min-width: 0;">
         <slot />
       </main>
+
+      <footer
+        class="card"
+        style="margin-top: 0.75rem; padding: 1.1rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem; font-size: 0.85rem; color: var(--muted);"
+      >
+        <div>
+          <strong style="color: var(--ink);">LeetCodeLearn</strong> · Understand DSA step by step in Python, C, C++, and Java.
+        </div>
+        <nav aria-label="Footer" style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+          <a href="/problems/">Problems</a>
+          <a href="/topics/">Topics</a>
+          <a href="/languages/">Languages</a>
+          <a href="/guides/time-complexity/">Time Complexity</a>
+          <a href="/guides/space-complexity/">Space Complexity</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </footer>
     </div>
   </body>
 </html>

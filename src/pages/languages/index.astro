@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LANGUAGES_META } from '../../lib/dsaTaxonomy';
+import { breadcrumbSchema, collectionPageSchema } from '../../lib/seo';
+
+const problems = await getCollection('problems');
+const languages = Object.values(LANGUAGES_META);
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Languages', path: '/languages/' },
+  ]),
+  collectionPageSchema({
+    name: 'Programming Languages — LeetCodeLearn',
+    description: 'Browse LeetCode solutions in Python, C, C++, and Java with plain-English explanations.',
+    path: '/languages/',
+    items: languages.map((l) => ({ name: l.name, path: `/languages/${l.slug}/` })),
+  }),
+];
+---
+
+<BaseLayout
+  title="Programming Languages (Python, C, C++, Java) — LeetCodeLearn"
+  description="Study LeetCode solutions in Python, C, C++, and Java with Brute Force, Better, and Optimal approaches."
+  canonicalPath="/languages/"
+  schemas={schemas}
+>
+  <div style="display: grid; gap: 1.25rem;">
+    <section class="card" style="background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 60%, #fff6e5 100%); display: grid; gap: 0.4rem;">
+      <h1 style="margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem);">Solutions by Language</h1>
+      <p style="margin: 0; color: var(--muted); max-width: 70ch;">
+        Every problem on LeetCodeLearn includes clean, readable code in Python, C, C++, and Java ({problems.length} problems currently available).
+      </p>
+    </section>
+
+    <div class="catalog-grid">
+      {languages.map((lang) => (
+        <a
+          href={`/languages/${lang.slug}/`}
+          class="card problem-row"
+          style="display: grid; gap: 0.6rem; color: inherit; text-decoration: none; align-content: start;"
+        >
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="margin: 0; font-size: 1.2rem;">{lang.name}</h2>
+            <span class="badge accent">{problems.length} problems</span>
+          </div>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">{lang.summary}</p>
+          <span style="color: var(--indigo); font-weight: 700; font-size: 0.85rem;">View {lang.name} solutions →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Contact & Feedback — LeetCodeLearn"
+  description="Report an issue, suggest a LeetCode problem breakdown, or share feedback with LeetCodeLearn."
+  canonicalPath="/contact/"
+  schemas={schemas}
+>
+  <section class="card" style="display: grid; gap: 0.85rem; max-width: 760px;">
+    <h1 style="margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem);">Contact &amp; Feedback</h1>
+    <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+      Spotted a bug in a dry-run, a typo in an explanation, or want to suggest a problem to cover next?
+    </p>
+    <div class="clay-well" style="display: grid; gap: 0.35rem; font-size: 0.92rem;">
+      <strong>Open Source &amp; Issues</strong>
+      <span style="color: var(--muted);">
+        You can submit problem requests, corrections, or improvements directly through the project repository issue tracker.
+      </span>
+    </div>
+    <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+      <a href="/problems/" class="clay-pill">Browse Problems →</a>
+      <a href="/about/" class="clay-pill">About LeetCodeLearn →</a>
+    </div>
+  </section>
+</BaseLayout>

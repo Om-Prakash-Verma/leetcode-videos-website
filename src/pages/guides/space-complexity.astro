@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, techArticleSchema } from '../../lib/seo';
+
+const path = '/guides/space-complexity/';
+const title = 'Space Complexity Explained in Plain English — LeetCodeLearn';
+const description =
+  'Understand O(1) vs O(n) memory in plain English—learn what extra memory means, how recursion uses stack space, and why Hash Maps trade memory for speed.';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Space Complexity Guide', path },
+  ]),
+  techArticleSchema({
+    headline: 'Space Complexity Explained in Plain English',
+    description,
+    path,
+    datePublished: '2026-12-10',
+    dateModified: '2026-12-10',
+    proficiencyLevel: 'Beginner',
+    aboutTopics: ['Space Complexity', 'Memory', 'Big O Notation'],
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} ogType="article" schemas={schemas}>
+  <article style="display: grid; gap: 1.25rem;">
+    <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--muted);">
+      <a href="/">Home</a> / <span>Space Complexity Guide</span>
+    </nav>
+
+    <header class="card" style="background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 60%, #fff6e5 100%); display: grid; gap: 0.55rem;">
+      <span class="badge accent" style="width: fit-content;">Complexity Guide</span>
+      <h1 style="margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.15rem);">Space Complexity in Plain English</h1>
+      <p style="margin: 0; color: var(--muted); max-width: 75ch;">
+        Space complexity measures <strong>how much extra scratchpad memory</strong> your solution creates while it runs (not counting the input itself).
+      </p>
+    </header>
+
+    <div class="workspace-grid">
+      <section class="card" style="display: grid; gap: 0.65rem; align-content: start;">
+        <span class="badge Easy" style="width: fit-content; font-family: var(--font-mono);">O(1) Extra Space</span>
+        <h2 style="margin: 0; font-size: 1.12rem;">Constant Memory</h2>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+          You only keep a few fixed variables (like counters, pointers, or a single <code>carry</code> digit). Even if the input has a million items, your extra memory stays tiny and fixed.
+        </p>
+      </section>
+
+      <section class="card" style="display: grid; gap: 0.65rem; align-content: start;">
+        <span class="badge accent" style="width: fit-content; font-family: var(--font-mono);">O(n) Extra Space</span>
+        <h2 style="margin: 0; font-size: 1.12rem;">Growing Memory (Notebook or Stack)</h2>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+          You create a Hash Map notebook that grows with the input size—or use recursion, where each nested call waits on the call stack until the base case finishes.
+        </p>
+      </section>
+    </div>
+
+    <section class="card" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+      <strong style="font-size: 0.92rem;">Keep Learning:</strong>
+      <a href="/guides/time-complexity/" class="clay-pill">Time Complexity Guide →</a>
+      <a href="/problems/add-two-numbers/" class="clay-pill">See Recursive vs Loop Space in Add Two Numbers →</a>
+    </section>
+  </article>
+</BaseLayout>

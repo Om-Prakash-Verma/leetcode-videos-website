@@ -1,15 +1,34 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, collectionPageSchema } from '../../lib/seo';
 
 const problems = (await getCollection('problems')).sort((a, b) => a.data.number - b.data.number);
 const allTopics = Array.from(new Set(problems.flatMap((p) => p.data.topics))).sort();
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'All Problems', path: '/problems/' },
+  ]),
+  collectionPageSchema({
+    name: 'All LeetCode Problems — LeetCodeLearn',
+    description: 'Browse all LeetCode problems with Brute Force, Better, and Optimal solutions in Python, C, C++, and Java.',
+    path: '/problems/',
+    items: problems.map((p) => ({
+      name: `#${p.data.number} ${p.data.title}`,
+      path: `/problems/${p.id}/`,
+    })),
+  }),
+];
 ---
 
 <BaseLayout
-  title="All Problems — LeetCodeLearn"
-  description="Browse all LeetCode problems with Brute Force, Better, and Optimal solutions in plain English."
+  title="All LeetCode Problems — Brute Force to Optimal | LeetCodeLearn"
+  description="Browse all LeetCode problems with plain-English Brute Force, Better, and Optimal solutions in Python, C, C++, and Java."
   activeNav="problems"
+  canonicalPath="/problems/"
+  schemas={schemas}
 >
   <div style="display: grid; gap: 1.25rem;">
     <section
@@ -46,7 +65,7 @@ const allTopics = Array.from(new Set(problems.flatMap((p) => p.data.topics))).so
     <div id="problem-list" class="catalog-grid">
       {problems.map((p) => (
         <a
-          href={`/problems/${p.id}`}
+          href={`/problems/${p.id}/`}
           class="card problem-row"
           data-title={p.data.title.toLowerCase()}
           data-number={String(p.data.number)}

@@ -5,7 +5,12 @@
   "topics": ["Array", "Two Pointers", "Hash Table"],
   "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
   "summary": "Find two numbers in a list that add up to a target number, and return their positions. There is always one exact answer, and you can't use the same item twice.",
+  "seoTitle": "Two Sum LeetCode Solution — Brute Force, Better & Optimal Explained",
+  "seoDescription": "Learn how to solve LeetCode #1 Two Sum step by step: Try Every Pair O(n²), Sort + Two Pointers O(n log n), and Hash Map O(n) in Python, C, C++, and Java.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
   "youtubeId": "KLlXCFG5TnA",
+  "videoTitle": "Two Sum — Step-by-Step Video Walkthrough",
   "optimalComplexity": "O(n)",
   "defaultInput": {
     "nums": [2, 7, 11, 15],
@@ -16,6 +21,21 @@
     "Trying every pair works right away, though it gets slow on large lists.",
     "Sorting the list first lets two pointers squeeze inward from both ends—much faster than checking every pair.",
     "Keeping a quick notebook (Hash Map) of numbers you've already seen finds the matching partner in a single pass."
+  ],
+  "relatedSlugs": ["add-two-numbers"],
+  "faqs": [
+    {
+      "question": "Why is the Hash Map approach faster than checking every pair?",
+      "answer": "Checking every pair compares almost every number against every other number (O(n²)). With a Hash Map notebook, you check if the missing partner exists in one instant lookup, solving the problem in a single pass (O(n))."
+    },
+    {
+      "question": "Can I use Sorting + Two Pointers if I need the original positions?",
+      "answer": "Yes—as long as you pair each value with its original index before sorting, you can move two pointers inward and still return the original positions."
+    },
+    {
+      "question": "Why check the notebook before saving the current number?",
+      "answer": "Checking first guarantees you never accidentally match an element with itself (for example, when the target is 6 and the current number is 3)."
+    }
   ],
   "approaches": [
     {

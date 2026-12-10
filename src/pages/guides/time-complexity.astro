@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbSchema, techArticleSchema } from '../../lib/seo';
+
+const path = '/guides/time-complexity/';
+const title = 'Time Complexity Explained in Plain English — LeetCodeLearn';
+const description =
+  'Understand O(1), O(log n), O(n), O(n log n), and O(n²) without heavy math—learn how to spot fast vs. slow coding solutions.';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Time Complexity Guide', path },
+  ]),
+  techArticleSchema({
+    headline: 'Time Complexity Explained in Plain English',
+    description,
+    path,
+    datePublished: '2026-12-10',
+    dateModified: '2026-12-10',
+    proficiencyLevel: 'Beginner',
+    aboutTopics: ['Time Complexity', 'Big O Notation', 'Algorithms'],
+  }),
+];
+
+const tiers = [
+  {
+    bigO: 'O(1)',
+    label: 'Instant',
+    meaning: 'Takes the exact same tiny amount of time whether your list has 10 items or 10 million.',
+    example: 'Looking up a value in a Hash Map notebook or reading nums[0].',
+  },
+  {
+    bigO: 'O(log n)',
+    label: 'Cuts Work in Half',
+    meaning: 'Every step cuts the remaining work in half—even 1 billion items takes only ~30 steps.',
+    example: 'Flipping digits of a number or binary search on a sorted list.',
+  },
+  {
+    bigO: 'O(n)',
+    label: 'One Pass',
+    meaning: 'Visits each item roughly once. If the list doubles in size, the work doubles.',
+    example: 'Two Sum with a Hash Map or Add Two Numbers digit by digit.',
+  },
+  {
+    bigO: 'O(n log n)',
+    label: 'Fast Sorting Speed',
+    meaning: 'Slightly slower than a single pass, usually because we sorted the list first.',
+    example: 'Two Sum using Sort + Two Pointers.',
+  },
+  {
+    bigO: 'O(n²)',
+    label: 'Gets Slow on Big Lists',
+    meaning: 'Compares almost every item with every other item (a loop inside a loop).',
+    example: 'Two Sum Brute Force (Try Every Pair).',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} ogType="article" schemas={schemas}>
+  <article style="display: grid; gap: 1.25rem;">
+    <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--muted);">
+      <a href="/">Home</a> / <span>Time Complexity Guide</span>
+    </nav>
+
+    <header class="card" style="background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 60%, #fff6e5 100%); display: grid; gap: 0.55rem;">
+      <span class="badge accent" style="width: fit-content;">Complexity Guide</span>
+      <h1 style="margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.15rem);">Time Complexity in Plain English</h1>
+      <p style="margin: 0; color: var(--muted); max-width: 75ch;">
+        Time complexity doesn't measure seconds on a stopwatch—it measures <strong>how fast the number of steps grows</strong> when the input gets bigger.
+      </p>
+    </header>
+
+    <section class="card" style="display: grid; gap: 0.75rem;">
+      <h2 style="margin: 0; font-size: 1.15rem;">The 5 Speeds You See Most Often</h2>
+      {tiers.map((tier) => (
+        <div class="clay-well" style="display: grid; gap: 0.3rem;">
+          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <span class="badge accent" style="font-family: var(--font-mono);">{tier.bigO}</span>
+            <strong>{tier.label}</strong>
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--ink);">{tier.meaning}</p>
+          <p style="margin: 0; font-size: 0.84rem; color: var(--muted);">
+            <strong>Example:</strong> {tier.example}
+          </p>
+        </div>
+      ))}
+    </section>
+
+    <section class="card" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+      <strong style="font-size: 0.92rem;">Keep Learning:</strong>
+      <a href="/guides/space-complexity/" class="clay-pill">Space Complexity Guide →</a>
+      <a href="/problems/two-sum/" class="clay-pill">See O(n²) vs O(n) in Two Sum →</a>
+    </section>
+  </article>
+</BaseLayout>

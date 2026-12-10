@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbSchema } from '../lib/seo';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="About LeetCodeLearn — Our Teaching Philosophy"
+  description="Learn why LeetCodeLearn exists: teaching Data Structures and Algorithms through plain-English progressions from Brute Force to Optimal."
+  canonicalPath="/about/"
+  schemas={schemas}
+>
+  <article style="display: grid; gap: 1.25rem; max-width: 920px;">
+    <section class="card" style="background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 60%, #fff6e5 100%); display: grid; gap: 0.6rem;">
+      <h1 style="margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem);">About LeetCodeLearn</h1>
+      <p style="margin: 0; color: var(--muted); font-size: 1rem;">
+        LeetCodeLearn is an educational platform focused on helping learners genuinely understand Data Structures and Algorithms—instead of memorizing final optimal code snippets.
+      </p>
+    </section>
+
+    <section class="card" style="display: grid; gap: 0.75rem;">
+      <h2 style="margin: 0; font-size: 1.15rem;">How We Structure Every Solution</h2>
+      <div class="clay-well" style="font-size: 0.92rem;">
+        <strong>1. Start With Clarity:</strong> Every problem begins with a plain-English summary and the simplest working idea (Brute Force).
+      </div>
+      <div class="clay-well" style="font-size: 0.92rem;">
+        <strong>2. Show the Progression:</strong> We explain why the starter approach slows down, introduce a Better approach, and arrive at the Optimal solution.
+      </div>
+      <div class="clay-well" style="font-size: 0.92rem;">
+        <strong>3. Interactive + Multi-Language:</strong> Solutions are provided in Python, C, C++, and Java alongside step-by-step client-side dry-runs and video walkthroughs.
+      </div>
+    </section>
+
+    <section class="card" style="display: grid; gap: 0.5rem;">
+      <h2 style="margin: 0; font-size: 1.15rem;">Editorial Standards</h2>
+      <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+        Each problem page states its time and space complexity clearly and links back to the original problem statement. Explanations are written to avoid unnecessary jargon and focus on why each step works.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

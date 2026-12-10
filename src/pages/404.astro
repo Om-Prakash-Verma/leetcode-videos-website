@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found (404) — LeetCodeLearn"
+  description="The page you requested could not be found. Browse our LeetCode problems, topics, and complexity guides."
+  noindex={true}
+>
+  <section class="card" style="display: grid; gap: 0.85rem; max-width: 680px;">
+    <span class="badge Hard" style="width: fit-content;">404 · Page Not Found</span>
+    <h1 style="margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem);">We couldn't find that page</h1>
+    <p style="margin: 0; color: var(--muted);">
+      The link may have moved or the problem slug might be misspelled. Use the links below to jump back in.
+    </p>
+    <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.25rem;">
+      <a href="/problems/" class="btn active" style="display: inline-flex; align-items: center; text-decoration: none;">
+        Browse All Problems →
+      </a>
+      <a href="/topics/" class="clay-pill">Explore Topics</a>
+      <a href="/" class="clay-pill">Go Home</a>
+    </div>
+  </section>
+</BaseLayout>
