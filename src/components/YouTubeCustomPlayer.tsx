@@ -59,16 +59,24 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
 
   useEffect(() => {
     let mounted = true;
+    let rafId = 0;
 
     const initPlayer = () => {
       if (!mounted || !containerRef.current || !window.YT?.Player) return;
-      playerRef.current = new window.YT.Player(containerRef.current, {
+      const mountNode = document.createElement('div');
+      mountNode.style.width = '100%';
+      mountNode.style.height = '100%';
+      containerRef.current.replaceChildren(mountNode);
+
+      playerRef.current = new window.YT.Player(mountNode, {
         videoId: youtubeId,
         playerVars: {
           controls: 0,
           modestbranding: 1,
           rel: 0,
           playsinline: 1,
+          enablejsapi: 1,
+          origin: window.location.origin,
         },
         events: {
           onReady: (e) => {
@@ -85,13 +93,17 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
       });
     };
 
+    const scheduleInit = () => {
+      rafId = window.requestAnimationFrame(initPlayer);
+    };
+
     if (window.YT?.Player) {
-      initPlayer();
+      scheduleInit();
     } else {
       const prev = window.onYouTubeIframeAPIReady;
       window.onYouTubeIframeAPIReady = () => {
         prev?.();
-        initPlayer();
+        scheduleInit();
       };
       if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
         const tag = document.createElement('script');
@@ -109,8 +121,11 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
 
     return () => {
       mounted = false;
+      window.cancelAnimationFrame(rafId);
       window.removeEventListener('lc:seek-video', onSeekEvent);
+      setReady(false);
       playerRef.current?.destroy();
+      playerRef.current = null;
     };
   }, [youtubeId]);
 
