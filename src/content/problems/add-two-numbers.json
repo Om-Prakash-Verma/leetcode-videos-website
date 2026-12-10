@@ -6,7 +6,7 @@
   "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/",
   "summary": "You're given two numbers stored backwards digit-by-digit in two lists (for example, 2 → 4 → 3 means 342). Add the two numbers together and return the answer in the same backwards list format.",
   "seoTitle": "Add Two Numbers LeetCode Solution — Brute Force, Recursive & Optimal",
-  "seoDescription": "Understand LeetCode #2 Add Two Numbers in plain English: Convert & Add, Recursive, and Iterative Loop solutions in Python, C, C++, and Java with interactive dry-run.",
+  "seoDescription": "Understand Add Two Numbers step by step in simple English: learn how to add two backwards digit lists with interactive dry-runs, video, and 4-language code.",
   "publishedAt": "2026-12-10",
   "updatedAt": "2026-12-10",
   "youtubeId": "wgFPrzTjm7s",

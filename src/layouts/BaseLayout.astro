@@ -6,6 +6,7 @@ import { SITE } from '../lib/seo';
 interface Props {
   title: string;
   description?: string;
+  keywords?: string[];
   activeNav?: 'home' | 'problems';
   leetcodeUrl?: string;
   canonicalPath?: string;
@@ -18,6 +19,7 @@ interface Props {
 const {
   title,
   description = SITE.description,
+  keywords,
   activeNav = 'home',
   leetcodeUrl,
   canonicalPath,
@@ -34,6 +36,7 @@ const {
     <SeoHead
       title={title}
       description={description}
+      keywords={keywords}
       canonicalPath={canonicalPath}
       noindex={noindex}
       ogType={ogType}

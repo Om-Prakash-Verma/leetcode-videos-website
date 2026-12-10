@@ -3,7 +3,14 @@ export const SITE = {
   tagline: 'Understand Coding Problems Step by Step',
   url: (import.meta.env.PUBLIC_SITE_URL || 'https://leetcodelearn.example').replace(/\/+$/, ''),
   description:
-    'Understand LeetCode step by step — plain-English explanations, Brute Force to Optimal approaches in Python, C, C++, and Java, plus interactive dry-runs.',
+    'Understand LeetCode problems in simple English—step from a basic starter idea to the fastest solution with interactive dry-runs, videos, and 4-language code.',
+  defaultKeywords: [
+    'LeetCodeLearn',
+    'LeetCode solutions explained',
+    'DSA step by step',
+    'brute force to optimal',
+    'coding interview prep',
+  ],
   defaultImage: '/images/hero-coder.jpg',
   locale: 'en_US',
   language: 'en',

@@ -45,6 +45,18 @@ const relatedProblems = allProblems.filter(
   (p) => p.id !== problem.id && (data.relatedSlugs?.includes(p.id) || p.data.topics.some((t) => data.topics.includes(t))),
 );
 
+const pageKeywords = [
+  `${data.title} LeetCode solution`,
+  `how to solve ${data.title}`,
+  `${data.title} brute force`,
+  `${data.title} optimal solution`,
+  `${data.title} Python`,
+  `${data.title} C++`,
+  `${data.title} Java`,
+  `${data.title} time complexity`,
+  ...data.topics,
+];
+
 const schemas: Record<string, unknown>[] = [
   breadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -59,16 +71,7 @@ const schemas: Record<string, unknown>[] = [
     datePublished: data.publishedAt,
     dateModified: data.updatedAt ?? data.publishedAt,
     proficiencyLevel: data.difficulty === 'Easy' ? 'Beginner' : data.difficulty === 'Medium' ? 'Intermediate' : 'Advanced',
-    keywords: [
-      `${data.title} LeetCode solution`,
-      `${data.title} brute force`,
-      `${data.title} optimal solution`,
-      `${data.title} Python`,
-      `${data.title} C++`,
-      `${data.title} Java`,
-      `${data.title} time complexity`,
-      ...data.topics,
-    ],
+    keywords: pageKeywords,
     aboutTopics: data.topics,
   }),
 ];
@@ -89,6 +92,7 @@ if (data.youtubeId) {
 <BaseLayout
   title={seoTitle}
   description={seoDescription}
+  keywords={pageKeywords}
   activeNav="problems"
   leetcodeUrl={data.leetcodeUrl}
   canonicalPath={pagePath}

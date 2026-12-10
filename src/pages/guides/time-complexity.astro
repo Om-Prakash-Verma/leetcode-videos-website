@@ -57,7 +57,14 @@ const tiers = [
 ];
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={path} ogType="article" schemas={schemas}>
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['time complexity explained', 'Big O notation plain English', 'O(n) vs O(n^2)', 'LeetCodeLearn']}
+  canonicalPath={path}
+  ogType="article"
+  schemas={schemas}
+>
   <article style="display: grid; gap: 1.25rem;">
     <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--muted);">
       <a href="/">Home</a> / <span>Time Complexity Guide</span>

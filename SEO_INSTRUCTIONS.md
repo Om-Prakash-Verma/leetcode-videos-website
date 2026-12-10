@@ -8,7 +8,8 @@ Read this file alongside `PROBLEM_SETUP.md` before adding new problems, topic hu
   - `SITE`, `slugify()`, `normalizePath()`, `canonicalUrl()`, `absoluteUrl()`
   - JSON-LD builders: `organizationSchema()`, `websiteSchema()`, `breadcrumbSchema()`, `collectionPageSchema()`, `techArticleSchema()`, `videoObjectSchema()`
 - **Head Component**: `src/components/SeoHead.astro` (wired into `src/layouts/BaseLayout.astro`)
-  - Renders `<title>`, `<meta name="description">`, `<link rel="canonical">`, `robots` directives, Open Graph, Twitter/X Cards, optional verification meta tags (`PUBLIC_GSC_VERIFICATION`, `PUBLIC_BING_VERIFICATION`), optional GA4 (`PUBLIC_GA4_ID`), and JSON-LD `<script type="application/ld+json">`.
+  - Renders `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<meta name="author">`, `<meta name="publisher">`, `<link rel="canonical">`, `robots` directives, Open Graph, Twitter/X Cards, optional verification meta tags (`PUBLIC_GSC_VERIFICATION`, `PUBLIC_BING_VERIFICATION`), optional GA4 (`PUBLIC_GA4_ID`), and JSON-LD `<script type="application/ld+json">`.
+- **HTTP `X-Robots-Tag` Headers**: Configured in `astro.config.mjs` (`server.headers` for dev/preview), `public/_headers` (Cloudflare Pages / Netlify), and `vercel.json` (Vercel) — emitting `index, follow...` globally and `noindex, follow` on `/404.html`.
 - **URL & Trailing-Slash Policy**: `astro.config.mjs` enforces `trailingSlash: 'always'`. Always use trailing slashes on internal links (e.g. `/problems/two-sum/`, `/topics/array/`, `/guides/time-complexity/`).
 - **Dynamic Sitemaps & Robots**:
   - `src/pages/sitemap-index.xml.ts` → indexes `sitemap-static.xml`, `sitemap-problems.xml`, `sitemap-topics.xml`, `sitemap-languages.xml`, `sitemap-guides.xml`.
@@ -20,7 +21,8 @@ Read this file alongside `PROBLEM_SETUP.md` before adding new problems, topic hu
 
 1. **Populate SEO fields in `src/content/problems/<slug>.json`** (validated by `src/content.config.ts`):
    - `seoTitle`: Unique search-focused title (e.g., `"Two Sum LeetCode Solution — Brute Force, Better & Optimal Explained"`).
-   - `seoDescription`: Compelling 140–160 char plain-English summary mentioning Brute Force, Better, Optimal, and languages.
+   - `seoDescription`: Compelling 140–160 char description in **the simplest plain English** (no Big-O math jargon) explaining what the user gets (starter idea → fastest solution, dry-runs, video, 4-language code).
+   - Pass targeted `keywords` to `BaseLayout` on every new route (automatically derived from `title`, `topics`, and languages on `/problems/[slug]/`).
    - `publishedAt` / `updatedAt`: ISO dates (`"YYYY-MM-DD"`) — drives `TechArticle` schema and `<lastmod>` in `sitemap-problems.xml`.
    - `videoTitle`: Descriptive title for `VideoObject` schema (only emitted when `youtubeId` is non-empty).
    - `relatedSlugs`: 1–3 genuinely related problem slugs for contextual internal links.

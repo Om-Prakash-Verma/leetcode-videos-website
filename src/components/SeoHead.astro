@@ -4,6 +4,7 @@ import { SITE, absoluteUrl, canonicalUrl } from '../lib/seo';
 interface Props {
   title: string;
   description?: string;
+  keywords?: string[];
   canonicalPath?: string;
   noindex?: boolean;
   ogType?: 'website' | 'article';
@@ -14,6 +15,7 @@ interface Props {
 const {
   title,
   description = SITE.description,
+  keywords = [...SITE.defaultKeywords],
   canonicalPath = Astro.url.pathname,
   noindex = false,
   ogType = 'website',
@@ -36,6 +38,9 @@ const ga4Id = import.meta.env.PUBLIC_GA4_ID;
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="keywords" content={keywords.join(', ')} />
+<meta name="author" content={SITE.name} />
+<meta name="publisher" content={SITE.name} />
 <meta name="robots" content={robotsContent} />
 <link rel="canonical" href={canonical} />
 

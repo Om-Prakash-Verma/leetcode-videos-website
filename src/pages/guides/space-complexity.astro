@@ -24,7 +24,14 @@ const schemas = [
 ];
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={path} ogType="article" schemas={schemas}>
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={['space complexity explained', 'O(1) vs O(n) memory', 'recursion stack space', 'LeetCodeLearn']}
+  canonicalPath={path}
+  ogType="article"
+  schemas={schemas}
+>
   <article style="display: grid; gap: 1.25rem;">
     <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: var(--muted);">
       <a href="/">Home</a> / <span>Space Complexity Guide</span>

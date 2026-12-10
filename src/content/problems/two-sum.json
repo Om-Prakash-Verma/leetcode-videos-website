@@ -6,7 +6,7 @@
   "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
   "summary": "Find two numbers in a list that add up to a target number, and return their positions. There is always one exact answer, and you can't use the same item twice.",
   "seoTitle": "Two Sum LeetCode Solution — Brute Force, Better & Optimal Explained",
-  "seoDescription": "Learn how to solve LeetCode #1 Two Sum step by step: Try Every Pair O(n²), Sort + Two Pointers O(n log n), and Hash Map O(n) in Python, C, C++, and Java.",
+  "seoDescription": "Understand Two Sum step by step in simple English: start with a basic idea, level up, and master the fastest solution with dry-runs, video, and code.",
   "publishedAt": "2026-12-10",
   "updatedAt": "2026-12-10",
   "youtubeId": "KLlXCFG5TnA",
