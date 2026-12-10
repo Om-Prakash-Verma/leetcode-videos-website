@@ -1,41 +1,42 @@
 :root {
-  --bg: #f3f4fa;
+  --bg: linear-gradient(135deg, #f7f4fc 0%, #f1ecfb 48%, #fdf7ee 100%);
   --surface: #ffffff;
-  --surface-tint: #eef0f8;
+  --surface-tint: #f0eff7;
   --ink: #1e2230;
-  --muted: #5c6478;
+  --muted: #5d6478;
 
   --indigo: #635bff;
-  --indigo-2: #7c6dff;
-  --indigo-soft: #edeaff;
-  --blue: #3b7bff;
-  --blue-soft: #e6efff;
-  --mint: #159960;
-  --mint-soft: #dff8eb;
+  --indigo-2: #8174ff;
+  --indigo-soft: #ebe8ff;
+  --blue: #4678ff;
+  --blue-soft: #e6ecff;
+  --mint: #169c5e;
+  --mint-bright: #28c76f;
+  --mint-soft: #d7f7e4;
   --amber: #d97706;
-  --amber-soft: #fff0cc;
+  --amber-soft: #ffefc2;
   --coral: #e14848;
-  --coral-soft: #ffe4e4;
+  --coral-soft: #ffe2de;
 
   --clay-shadow:
-    0 14px 30px -12px rgba(34, 41, 78, 0.14),
-    0 4px 10px -2px rgba(34, 41, 78, 0.05),
-    inset 4px 4px 10px rgba(255, 255, 255, 0.95),
-    inset -4px -4px 10px rgba(34, 41, 78, 0.05);
+    0 16px 32px -12px rgba(49, 41, 102, 0.14),
+    0 4px 10px -2px rgba(49, 41, 102, 0.05),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.96),
+    inset -3px -3px 8px rgba(49, 41, 102, 0.05);
 
   --clay-btn-shadow:
-    0 6px 14px -4px rgba(34, 41, 78, 0.12),
-    inset 2px 2px 6px rgba(255, 255, 255, 0.92),
-    inset -2px -2px 6px rgba(34, 41, 78, 0.06);
+    0 6px 14px -4px rgba(49, 41, 102, 0.14),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.94),
+    inset -2px -2px 6px rgba(49, 41, 102, 0.07);
 
   --clay-btn-active:
-    0 8px 18px -4px rgba(99, 91, 255, 0.38),
-    inset 2px 2px 6px rgba(255, 255, 255, 0.35),
-    inset -3px -3px 8px rgba(45, 38, 160, 0.28);
+    0 8px 18px -4px rgba(99, 91, 255, 0.42),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.38),
+    inset -3px -3px 8px rgba(40, 32, 148, 0.32);
 
   --clay-inset:
-    inset 3px 3px 8px rgba(34, 41, 78, 0.08),
-    inset -3px -3px 8px rgba(255, 255, 255, 0.9);
+    inset 3px 3px 8px rgba(49, 41, 102, 0.08),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.92);
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -50,10 +51,11 @@ html,
 body {
   margin: 0;
   padding: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -75,7 +77,7 @@ a:hover {
   text-decoration: underline;
 }
 
-/* App Shell: Sidebar + Main */
+/* App Shell */
 .app-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -83,9 +85,13 @@ a:hover {
 }
 
 .sidebar {
-  background: var(--surface);
-  padding: 0.85rem 1rem;
-  box-shadow: var(--clay-shadow);
+  background: linear-gradient(180deg, #4b429e 0%, #372f78 100%);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  box-shadow:
+    0 16px 32px -10px rgba(44, 36, 102, 0.45),
+    inset 2px 2px 8px rgba(255, 255, 255, 0.2),
+    inset -3px -3px 10px rgba(20, 15, 58, 0.45);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -97,7 +103,7 @@ a:hover {
 
 .sidebar-nav {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.35rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -112,10 +118,10 @@ a:hover {
 
 .main-area {
   min-width: 0;
-  padding: 1rem clamp(0.85rem, 2.2vw, 2rem) 3rem;
+  padding: 0.9rem clamp(0.85rem, 2vw, 1.5rem) 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1rem;
 }
 
 .topbar-search {
@@ -128,23 +134,24 @@ a:hover {
 
 .search-form {
   flex: 1;
-  min-width: min(100%, 240px);
-  max-width: 440px;
+  min-width: min(100%, 220px);
+  max-width: 400px;
+  position: relative;
 }
 
 @media (min-width: 1024px) {
   .app-shell {
-    grid-template-columns: 235px minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 1rem 1.25rem 1.5rem;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 1.15rem;
+    padding: 0.9rem 1.15rem 1.25rem;
   }
 
   .sidebar {
     position: sticky;
-    top: 1rem;
-    height: calc(100vh - 2rem);
-    border-radius: 28px;
-    padding: 1.25rem 1rem;
+    top: 0.9rem;
+    height: calc(100vh - 1.8rem);
+    border-radius: 26px;
+    padding: 1.15rem 0.75rem;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
@@ -153,18 +160,22 @@ a:hover {
 
   .sidebar-nav {
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
   .sidebar-bot-card {
     display: grid;
-    gap: 0.45rem;
+    gap: 0.35rem;
     margin-top: auto;
-    padding: 1rem 0.85rem 0.65rem;
-    border-radius: 22px;
-    background: linear-gradient(160deg, #f3f0ff 0%, #e4ddff 100%);
-    box-shadow: var(--clay-shadow);
+    padding: 0.9rem 0.65rem 0.55rem;
+    border-radius: 20px;
+    background: linear-gradient(165deg, #8a7dff 0%, #6c5ce7 100%);
+    box-shadow:
+      0 10px 20px -6px rgba(24, 18, 72, 0.45),
+      inset 2px 2px 6px rgba(255, 255, 255, 0.32),
+      inset -2px -2px 6px rgba(42, 30, 120, 0.35);
     text-align: center;
+    color: #fff;
   }
 
   .main-area {
@@ -174,13 +185,22 @@ a:hover {
 
 .brand {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.12rem;
-  color: var(--ink);
+  font-size: 1rem;
+  color: #ffffff;
   white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.25rem 0;
+  }
 }
 
 .brand:hover {
@@ -188,54 +208,58 @@ a:hover {
 }
 
 .brand-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--indigo), var(--indigo-2));
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffb23f, #ff8f1f);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
-  font-weight: 700;
-  box-shadow: var(--clay-btn-active);
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.25),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.45);
 }
 
 .nav-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 16px;
-  color: var(--muted);
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.78);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   white-space: nowrap;
-  transition: transform 0.14s ease, background 0.14s ease;
+  transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
 .nav-item:hover {
   text-decoration: none;
-  background: var(--surface-tint);
-  color: var(--ink);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, var(--indigo), var(--indigo-2));
-  color: #fff;
-  box-shadow: var(--clay-btn-active);
+  background: linear-gradient(135deg, #7f71ff, #635bff);
+  color: #ffffff;
+  box-shadow:
+    0 8px 16px -4px rgba(17, 12, 56, 0.5),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.35);
 }
 
 .clay-pill {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   min-height: 38px;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   box-shadow: var(--clay-btn-shadow);
   transition: transform 0.14s ease;
@@ -246,23 +270,31 @@ a:hover {
   transform: translateY(-1px);
 }
 
+.clay-pill.primary {
+  background: linear-gradient(135deg, #7c6dff, #5f54f6);
+  color: #ffffff;
+  box-shadow: var(--clay-btn-active);
+}
+
 .card {
   background: var(--surface);
-  border-radius: 26px;
-  padding: 1.35rem;
+  border-radius: 24px;
+  padding: 1.15rem;
   box-shadow: var(--clay-shadow);
   min-width: 0;
 }
 
-/* Problem Hero Banner */
+/* Problem Hero Banner matching mockup */
 .hero-banner {
-  background: linear-gradient(135deg, #fff8e6 0%, #ffebc2 100%);
-  border-radius: 28px;
-  padding: 1.35rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(105deg, #fffaf0 0%, #fff2d6 55%, #e5dcff 100%);
+  border-radius: 24px;
+  padding: 1.25rem 1.5rem;
   box-shadow: var(--clay-shadow);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  gap: 1.1rem;
   align-items: center;
 }
 
@@ -272,51 +304,64 @@ a:hover {
   justify-content: center;
   gap: 0.85rem;
   flex-wrap: wrap;
+  position: relative;
 }
 
 .hero-mascot {
-  width: 118px;
-  height: 118px;
+  width: 132px;
+  height: 132px;
   object-fit: cover;
   border-radius: 22px;
   box-shadow: var(--clay-btn-shadow);
 }
 
+.hero-equation-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 0.85rem 1.05rem;
+  box-shadow: var(--clay-shadow);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  display: grid;
+  gap: 0.45rem;
+  transform: rotate(-1.5deg);
+}
+
 @media (min-width: 900px) {
   .hero-banner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    padding: 1.4rem 1.75rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    padding: 1.25rem 1.65rem;
   }
 
   .hero-mascot {
-    width: 136px;
-    height: 136px;
+    width: 148px;
+    height: 148px;
   }
 }
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1.1rem;
 }
 
 .workspace-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
+  gap: 1.1rem;
   align-items: start;
 }
 
 .workspace-col {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.1rem;
   min-width: 0;
 }
 
 @media (min-width: 1024px) {
   .workspace-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    gap: 1.35rem;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 1.15rem;
   }
 }
 
@@ -331,15 +376,14 @@ a:hover {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.24rem 0.7rem;
+  gap: 0.35rem;
+  padding: 0.24rem 0.72rem;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  background: var(--surface-tint);
-  color: var(--muted);
-  box-shadow:
-    inset 2px 2px 4px rgba(255, 255, 255, 0.75),
-    inset -2px -2px 4px rgba(38, 44, 68, 0.08);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--clay-btn-shadow);
 }
 
 .badge.Easy {
@@ -367,10 +411,10 @@ a:hover {
   color: var(--ink);
   border: none;
   border-radius: 14px;
-  min-height: 40px;
-  padding: 0.45rem 0.9rem;
+  min-height: 38px;
+  padding: 0.4rem 0.85rem;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--clay-btn-shadow);
@@ -387,9 +431,17 @@ a:hover {
 }
 
 .btn.active {
-  background: linear-gradient(135deg, var(--indigo), var(--indigo-2));
+  background: linear-gradient(135deg, #7c6dff, #5f54f6);
   color: #ffffff;
   box-shadow: var(--clay-btn-active);
+}
+
+.btn.mint {
+  background: linear-gradient(135deg, #32d57c, #1db964);
+  color: #ffffff;
+  box-shadow:
+    0 8px 16px -4px rgba(29, 185, 100, 0.4),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.35);
 }
 
 .btn:disabled {
@@ -398,14 +450,14 @@ a:hover {
 }
 
 .clay-input {
-  min-height: 44px;
-  padding: 0.55rem 0.9rem;
+  min-height: 42px;
+  padding: 0.5rem 0.9rem;
   border: none;
-  border-radius: 16px;
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   box-shadow: var(--clay-inset);
   outline: none;
 }
@@ -419,21 +471,21 @@ a:hover {
 .clay-well {
   background: var(--surface-tint);
   border-radius: 18px;
-  padding: 0.8rem 1rem;
+  padding: 0.75rem 0.95rem;
   box-shadow: var(--clay-inset);
   min-width: 0;
 }
 
 .code-shell {
   margin: 0;
-  padding: 1rem 1.1rem;
-  border-radius: 20px;
+  padding: 0.95rem 1.05rem;
+  border-radius: 18px;
   overflow-x: auto;
   max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  background: #1a1f2e;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  background: #1b1e2e;
   color: #eef2ff;
   box-shadow:
     inset 4px 4px 12px rgba(0, 0, 0, 0.35),
@@ -442,8 +494,8 @@ a:hover {
 
 .code-line {
   display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  gap: 0.6rem;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.65rem;
 }
 
 .code-ln {
@@ -452,16 +504,28 @@ a:hover {
   text-align: right;
 }
 
+.sticky-note {
+  background: linear-gradient(135deg, #fff3b0, #ffe680);
+  color: #4a3b00;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--clay-btn-shadow);
+  transform: rotate(-2deg);
+  max-width: 175px;
+  text-align: center;
+}
+
 @media (max-width: 640px) {
   .card,
   .hero-banner {
     border-radius: 20px;
-    padding: 1rem;
+    padding: 0.95rem;
   }
 
   .btn {
     min-height: 44px;
-    padding: 0.45rem 0.8rem;
   }
 
   .code-shell {

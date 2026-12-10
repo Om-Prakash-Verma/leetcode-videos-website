@@ -21,7 +21,14 @@ const LANG_LABELS: Record<Language, string> = {
 
 const STORAGE_KEY = 'lc-preferred-lang';
 
-export default function ApproachExplorer({ approaches }: { approaches: Approach[] }) {
+export default function ApproachExplorer({
+  approaches,
+  takeaways = [],
+}: {
+  approaches: Approach[];
+  takeaways?: string[];
+}) {
+  const [tab, setTab] = useState<'solution' | 'complexity'>('solution');
   const [activeApproachId, setActiveApproachId] = useState(approaches[0]?.id ?? '');
   const [lang, setLang] = useState<Language>('python');
   const [copied, setCopied] = useState(false);
@@ -57,78 +64,146 @@ export default function ApproachExplorer({ approaches }: { approaches: Approach[
     window.dispatchEvent(new CustomEvent('lc:seek-video', { detail: { seconds: active.videoStart } }));
   };
 
+  const scrollToDryRun = () => {
+    document.getElementById('interactive-dry-run')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
   return (
-    <section className="card" style={{ display: 'grid', gap: '1rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.65rem' }}>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          {approaches.map((a, idx) => (
-            <button
-              key={a.id}
-              className={`btn ${a.id === active.id ? 'active' : ''}`}
-              onClick={() => selectApproach(a.id)}
-            >
-              {idx + 1}. {a.name}
-            </button>
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-          {(Object.keys(LANG_LABELS) as Language[]).map((l) => (
-            <button
-              key={l}
-              className={`btn ${l === lang ? 'active' : ''}`}
-              onClick={() => selectLang(l)}
-              style={{ padding: '0.35rem 0.65rem', fontSize: '0.82rem' }}
-            >
-              {LANG_LABELS[l]}
-            </button>
-          ))}
-        </div>
-      </div>
-
+    <section className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
       <div
-        className="clay-well"
         style={{
+          padding: '0.75rem 1rem',
+          background: 'linear-gradient(180deg, #faf9fe 0%, #f1effb 100%)',
           display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'center',
+          justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: '0.75rem',
+          gap: '0.5rem',
         }}
       >
-        <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.9rem' }}>
-          <span>
-            <strong style={{ color: 'var(--muted)' }}>Time:</strong> {active.timeComplexity}
-          </span>
-          <span>
-            <strong style={{ color: 'var(--muted)' }}>Space:</strong> {active.spaceComplexity}
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          {active.videoStart !== undefined && (
-            <button className="btn" onClick={jumpVideo} style={{ fontSize: '0.8rem' }}>
-              Watch in Video
-            </button>
-          )}
-          <button className="btn" onClick={copyCode} style={{ fontSize: '0.8rem' }}>
-            {copied ? 'Copied' : 'Copy Code'}
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <button
+            className={`btn ${tab === 'solution' ? 'active' : ''}`}
+            onClick={() => setTab('solution')}
+          >
+            &lt;/&gt; Solution
+          </button>
+          <button className="btn" onClick={scrollToDryRun}>
+            ▶ Dry Run
+          </button>
+          <button
+            className={`btn ${tab === 'complexity' ? 'active' : ''}`}
+            onClick={() => setTab('complexity')}
+          >
+            lll Complexity
           </button>
         </div>
+
+        <button className="btn" onClick={copyCode} style={{ fontSize: '0.82rem' }}>
+          {copied ? 'Copied ✓' : 'Copy Code'}
+        </button>
       </div>
 
-      <p style={{ margin: 0, color: 'var(--ink)' }}>{active.intuition}</p>
+      <div style={{ padding: '0.95rem 1rem 1.05rem', display: 'grid', gap: '0.8rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            {approaches.map((a, idx) => (
+              <button
+                key={a.id}
+                className={`btn ${a.id === active.id ? 'active' : ''}`}
+                onClick={() => selectApproach(a.id)}
+                style={{ minHeight: '34px', padding: '0.3rem 0.75rem', fontSize: '0.8rem' }}
+              >
+                {idx + 1}. {a.name}
+              </button>
+            ))}
+          </div>
 
-      <pre className="code-shell">
-        <code>
-          {lines.map((line, i) => (
-            <span key={i} className="code-line">
-              <span className="code-ln">{i + 1}</span>
-              <span>{line || ' '}</span>
-            </span>
-          ))}
-        </code>
-      </pre>
+          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+            {(Object.keys(LANG_LABELS) as Language[]).map((l) => (
+              <button
+                key={l}
+                className={`btn ${l === lang ? 'active' : ''}`}
+                onClick={() => selectLang(l)}
+                style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem' }}
+              >
+                {LANG_LABELS[l]}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {tab === 'solution' ? (
+          <>
+            <pre className="code-shell">
+              <code>
+                {lines.map((line, i) => (
+                  <span key={i} className="code-line">
+                    <span className="code-ln">{i + 1}</span>
+                    <span>{line || ' '}</span>
+                  </span>
+                ))}
+              </code>
+            </pre>
+
+            <div
+              className="clay-well"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+                fontSize: '0.86rem',
+              }}
+            >
+              <span style={{ color: 'var(--ink)' }}>{active.intuition}</span>
+              <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <span className="badge accent">Time: {active.timeComplexity}</span>
+                <span className="badge">Space: {active.spaceComplexity}</span>
+                {active.videoStart !== undefined && (
+                  <button
+                    className="btn"
+                    onClick={jumpVideo}
+                    style={{ minHeight: '32px', padding: '0.25rem 0.65rem', fontSize: '0.78rem' }}
+                  >
+                    Watch in Video
+                  </button>
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div style={{ display: 'grid', gap: '0.75rem' }}>
+            {approaches.map((a, idx) => (
+              <div
+                key={a.id}
+                className="clay-well"
+                style={{ display: 'grid', gap: '0.35rem' }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <strong>{idx + 1}. {a.name}</strong>
+                  <div style={{ display: 'flex', gap: '0.4rem' }}>
+                    <span className="badge accent">Time: {a.timeComplexity}</span>
+                    <span className="badge">Space: {a.spaceComplexity}</span>
+                  </div>
+                </div>
+                <div style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>{a.intuition}</div>
+              </div>
+            ))}
+            {takeaways.length > 0 && (
+              <div className="clay-well" style={{ background: 'var(--indigo-soft)' }}>
+                <strong style={{ fontSize: '0.9rem' }}>Key Takeaways</strong>
+                <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.15rem', fontSize: '0.86rem', display: 'grid', gap: '0.25rem' }}>
+                  {takeaways.map((t, i) => (
+                    <li key={i}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

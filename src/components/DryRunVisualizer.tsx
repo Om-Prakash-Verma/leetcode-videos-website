@@ -27,14 +27,14 @@ function buildTwoSumTrace(nums: number[], target: number, mode: 'brute-force' | 
             i,
             j,
             found: [i, j],
-            note: `nums[${i}] (${nums[i]}) + nums[${j}] (${nums[j]}) = ${sum} == target (${target}). Return [${i}, ${j}].`,
+            note: `nums[${i}] (${nums[i]}) + nums[${j}] (${nums[j]}) = ${sum} == ${target}. Return [${i}, ${j}]`,
           });
           return frames;
         }
         frames.push({
           i,
           j,
-          note: `Check (${i}, ${j}): ${nums[i]} + ${nums[j]} = ${sum} != ${target}.`,
+          note: `Check (${i}, ${j}): ${nums[i]} + ${nums[j]} = ${sum} != ${target}`,
         });
       }
     }
@@ -50,14 +50,14 @@ function buildTwoSumTrace(nums: number[], target: number, mode: 'brute-force' | 
         i,
         map: { ...seen },
         found: [seen[comp], i],
-        note: `i=${i} (val=${nums[i]}): complement ${comp} is in map at index ${seen[comp]}. Return [${seen[comp]}, ${i}].`,
+        note: `i=${i}: ${comp} in map at ${seen[comp]}. Return [${seen[comp]}, ${i}]`,
       });
       return frames;
     }
     frames.push({
       i,
       map: { ...seen },
-      note: `i=${i} (val=${nums[i]}): complement ${comp} not in map. Store ${nums[i]} -> ${i}.`,
+      note: `i=${i} (val=${nums[i]}): need ${comp}, store ${nums[i]}→${i}`,
     });
     seen[nums[i]] = i;
   }
@@ -66,11 +66,20 @@ function buildTwoSumTrace(nums: number[], target: number, mode: 'brute-force' | 
 }
 
 export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarget }: Props) {
-  const [mode, setMode] = useState<'brute-force' | 'hashmap'>('hashmap');
+  const [mode, setMode] = useState<'brute-force' | 'hashmap'>('brute-force');
   const [numsInput, setNumsInput] = useState(defaultNums.join(', '));
   const [targetInput, setTargetInput] = useState(String(defaultTarget));
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const onApproachChange = (ev: Event) => {
+      const id = (ev as CustomEvent<{ id: string }>).detail?.id;
+      if (id === 'brute-force' || id === 'hashmap') setMode(id);
+    };
+    window.addEventListener('lc:approach-change', onApproachChange);
+    return () => window.removeEventListener('lc:approach-change', onApproachChange);
+  }, []);
 
   const parsed = useMemo(() => {
     const nums = numsInput
@@ -91,15 +100,6 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
   }, [problemSlug, parsed, mode]);
 
   useEffect(() => {
-    const onApproachChange = (ev: Event) => {
-      const id = (ev as CustomEvent<{ id: string }>).detail?.id;
-      if (id === 'brute-force' || id === 'hashmap') setMode(id);
-    };
-    window.addEventListener('lc:approach-change', onApproachChange);
-    return () => window.removeEventListener('lc:approach-change', onApproachChange);
-  }, []);
-
-  useEffect(() => {
     setStep(0);
     setPlaying(false);
   }, [mode, numsInput, targetInput]);
@@ -117,136 +117,175 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
   const frame = frames[step] ?? frames[0];
 
   return (
-    <section className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
+    <section
+      id="interactive-dry-run"
+      className="card"
+      style={{
+        background: 'linear-gradient(135deg, #dcfce7 0%, #c6f6d5 100%)',
+        display: 'grid',
+        gap: '0.85rem',
+      }}
+    >
       <div
         style={{
-          background: 'linear-gradient(135deg, #e7fbf0 0%, #d4f5e4 100%)',
-          padding: '0.8rem 1.15rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '0.65rem',
+          gap: '0.55rem',
         }}
       >
-        <h2 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--mint)' }}>
-          ⚡ Interactive Dry-Run
-        </h2>
-        <div style={{ display: 'flex', gap: '0.45rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <span>⚡</span>
+          <h2 style={{ margin: 0, fontSize: '1.05rem', color: '#0f5132' }}>Interactive Dry-Run</h2>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 600, color: '#1b5e3a', marginRight: '0.2rem' }}>
+            Step {step + 1} / {frames.length}
+          </span>
+          <button
+            className="btn"
+            aria-label="Previous step"
+            onClick={() => setStep((s) => Math.max(0, s - 1))}
+            disabled={step === 0}
+            style={{ width: '34px', height: '34px', minHeight: '34px', padding: 0, borderRadius: '999px' }}
+          >
+            ‹
+          </button>
+          <button
+            className="btn"
+            aria-label="Next step"
+            onClick={() => setStep((s) => Math.min(frames.length - 1, s + 1))}
+            disabled={step >= frames.length - 1}
+            style={{ width: '34px', height: '34px', minHeight: '34px', padding: 0, borderRadius: '999px' }}
+          >
+            ›
+          </button>
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#1b5e3a' }}>nums:</span>
+          {parsed.nums.map((val, idx) => {
+            const isFound = frame.found?.includes(idx);
+            const isActive = frame.i === idx || frame.j === idx;
+            return (
+              <span
+                key={idx}
+                style={{
+                  minWidth: '38px',
+                  height: '38px',
+                  padding: '0 0.55rem',
+                  borderRadius: '12px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontFamily: 'var(--font-mono)',
+                  fontWeight: 700,
+                  fontSize: '0.9rem',
+                  background: isFound ? '#28c76f' : isActive ? '#635bff' : '#e6e8ff',
+                  color: isFound || isActive ? '#ffffff' : 'var(--ink)',
+                  boxShadow: 'var(--clay-btn-shadow)',
+                  transition: 'all 0.16s ease',
+                }}
+              >
+                {val}
+              </span>
+            );
+          })}
+
+          <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#1b5e3a', marginLeft: '0.35rem' }}>
+            target:
+          </span>
+          <span
+            style={{
+              minWidth: '38px',
+              height: '38px',
+              padding: '0 0.65rem',
+              borderRadius: '12px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: 'var(--font-mono)',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              background: '#e6e8ff',
+              color: 'var(--ink)',
+              boxShadow: 'var(--clay-btn-shadow)',
+            }}
+          >
+            {parsed.target}
+          </span>
+        </div>
+
+        <button
+          className="btn mint"
+          onClick={() => {
+            if (step >= frames.length - 1) setStep(0);
+            setPlaying((p) => !p);
+          }}
+          style={{ borderRadius: '999px', padding: '0.45rem 1.05rem', fontSize: '0.84rem' }}
+        >
+          {playing ? '⏸ ' : '▶ '}
+          {frame.note}
+        </button>
+      </div>
+
+      <details style={{ fontSize: '0.8rem', color: '#1b5e3a' }}>
+        <summary style={{ cursor: 'pointer', fontWeight: 600 }}>
+          Customize input / switch mode ({mode === 'hashmap' ? 'Hash Map' : 'Brute Force'})
+        </summary>
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', marginTop: '0.6rem', alignItems: 'center' }}>
+          <input
+            aria-label="nums"
+            className="clay-input"
+            value={numsInput}
+            onChange={(e) => setNumsInput(e.target.value)}
+            style={{ flex: '1 1 180px', fontFamily: 'var(--font-mono)', minHeight: '36px' }}
+          />
+          <input
+            aria-label="target"
+            className="clay-input"
+            value={targetInput}
+            onChange={(e) => setTargetInput(e.target.value)}
+            style={{ width: '80px', fontFamily: 'var(--font-mono)', minHeight: '36px' }}
+          />
           <button
             className={`btn ${mode === 'brute-force' ? 'active' : ''}`}
             onClick={() => setMode('brute-force')}
+            style={{ minHeight: '36px' }}
           >
             Brute Force
           </button>
           <button
             className={`btn ${mode === 'hashmap' ? 'active' : ''}`}
             onClick={() => setMode('hashmap')}
+            style={{ minHeight: '36px' }}
           >
             Hash Map
           </button>
+          {mode === 'hashmap' && (
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
+              seen:{' '}
+              {frame.map && Object.keys(frame.map).length > 0
+                ? `{${Object.entries(frame.map)
+                    .map(([k, v]) => `${k}:${v}`)
+                    .join(', ')}}`
+                : '{}'}
+            </span>
+          )}
         </div>
-      </div>
-
-      <div style={{ padding: '1.1rem', display: 'grid', gap: '0.95rem' }}>
-
-      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-        <label style={{ display: 'grid', gap: '0.3rem', flex: '1 1 200px', minWidth: 0, fontSize: '0.82rem', fontWeight: 600, color: 'var(--muted)' }}>
-          nums (max 12, comma-separated)
-          <input
-            className="clay-input"
-            value={numsInput}
-            onChange={(e) => setNumsInput(e.target.value)}
-            style={{ fontFamily: 'var(--font-mono)', width: '100%' }}
-          />
-        </label>
-        <label style={{ display: 'grid', gap: '0.3rem', flex: '0 1 120px', minWidth: '90px', fontSize: '0.82rem', fontWeight: 600, color: 'var(--muted)' }}>
-          target
-          <input
-            className="clay-input"
-            value={targetInput}
-            onChange={(e) => setTargetInput(e.target.value)}
-            style={{ fontFamily: 'var(--font-mono)', width: '100%' }}
-          />
-        </label>
-      </div>
-
-      <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap', padding: '0.4rem 0' }}>
-        {parsed.nums.map((val, idx) => {
-          const isFound = frame.found?.includes(idx);
-          const isI = frame.i === idx;
-          const isJ = frame.j === idx;
-          const bg = isFound
-            ? 'var(--mint-soft)'
-            : isI || isJ
-              ? 'var(--blue-soft)'
-              : 'var(--surface)';
-          const pointerColor = isFound ? 'var(--mint)' : 'var(--blue)';
-
-          return (
-            <div
-              key={idx}
-              style={{
-                minWidth: '64px',
-                padding: '0.6rem 0.75rem',
-                borderRadius: '18px',
-                background: bg,
-                boxShadow: 'var(--clay-btn-shadow)',
-                textAlign: 'center',
-                fontFamily: 'var(--font-mono)',
-                transition: 'background 0.18s ease, transform 0.18s ease',
-                transform: isFound || isI || isJ ? 'translateY(-3px)' : 'none',
-              }}
-            >
-              <div style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>[{idx}]</div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--ink)' }}>{val}</div>
-              <div style={{ fontSize: '0.74rem', fontWeight: 700, color: pointerColor, minHeight: '1.1em' }}>
-                {[isI ? 'i' : '', isJ ? 'j' : ''].filter(Boolean).join(',')}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {mode === 'hashmap' && (
-        <div style={{ fontSize: '0.88rem', fontFamily: 'var(--font-mono)', color: 'var(--muted)' }}>
-          seen map:{' '}
-          <span style={{ color: 'var(--ink)', fontWeight: 600 }}>
-            {frame.map && Object.keys(frame.map).length > 0
-              ? `{ ${Object.entries(frame.map)
-                  .map(([k, v]) => `${k}: ${v}`)
-                  .join(', ')} }`
-              : '{}'}
-          </span>
-        </div>
-      )}
-
-      <div className="clay-well" style={{ fontSize: '0.94rem', color: 'var(--ink)', fontWeight: 500 }}>
-        {frame.note}
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <button className="btn" onClick={() => setStep(0)} disabled={step === 0}>
-          Reset
-        </button>
-        <button className="btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-          Prev
-        </button>
-        <button className="btn active" onClick={() => setPlaying((p) => !p)}>
-          {playing ? 'Pause' : 'Play'}
-        </button>
-        <button
-          className="btn"
-          onClick={() => setStep((s) => Math.min(frames.length - 1, s + 1))}
-          disabled={step >= frames.length - 1}
-        >
-          Next
-        </button>
-        <span style={{ marginLeft: 'auto', fontSize: '0.84rem', color: 'var(--muted)' }}>
-          Step {step + 1} / {frames.length}
-        </span>
-      </div>
-      </div>
+      </details>
     </section>
   );
 }
