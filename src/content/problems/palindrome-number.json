@@ -1,0 +1,32 @@
+{
+  "number": 9,
+  "title": "Palindrome Number",
+  "difficulty": "Easy",
+  "topics": ["Math"],
+  "leetcodeUrl": "https://leetcode.com/problems/palindrome-number/",
+  "summary": "Check if an integer x reads the same backward as forward without converting it to a string.",
+  "youtubeId": "yubRKwixN-U",
+  "optimalComplexity": "O(log n)",
+  "defaultInput": { "nums": [1, 2, 1], "target": 121 },
+  "exampleOutput": [1],
+  "takeaways": [
+    "Negative numbers and multiples of 10 (except 0) are never palindromes.",
+    "Reversing only half the digits avoids integer overflow."
+  ],
+  "approaches": [
+    {
+      "id": "reverse-half",
+      "name": "Reverse Half",
+      "intuition": "Reverse digits of the second half until reversed >= x, then compare x == reversed or x == reversed // 10.",
+      "timeComplexity": "O(log10 n)",
+      "spaceComplexity": "O(1)",
+      "videoStart": 0,
+      "code": {
+        "python": "def isPalindrome(x: int) -> bool:\n    if x < 0 or (x % 10 == 0 and x != 0):\n        return False\n    rev = 0\n    while x > rev:\n        rev = rev * 10 + x % 10\n        x //= 10\n    return x == rev or x == rev // 10",
+        "c": "bool isPalindrome(int x) {\n    if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n    int rev = 0;\n    while (x > rev) {\n        rev = rev * 10 + x % 10;\n        x /= 10;\n    }\n    return x == rev || x == rev / 10;\n}",
+        "cpp": "class Solution {\npublic:\n    bool isPalindrome(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n        int rev = 0;\n        while (x > rev) {\n            rev = rev * 10 + x % 10;\n            x /= 10;\n        }\n        return x == rev || x == rev / 10;\n    }\n};",
+        "java": "class Solution {\n    public boolean isPalindrome(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n        int rev = 0;\n        while (x > rev) {\n            rev = rev * 10 + x % 10;\n            x /= 10;\n        }\n        return x == rev || x == rev / 10;\n    }\n}"
+      }
+    }
+  ]
+}

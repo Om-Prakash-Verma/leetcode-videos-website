@@ -1,0 +1,32 @@
+{
+  "number": 3,
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "topics": ["String", "Sliding Window", "Hash Table"],
+  "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "summary": "Find the length of the longest substring without duplicate characters.",
+  "youtubeId": "wiGpQwVHdE0",
+  "optimalComplexity": "O(n)",
+  "defaultInput": { "nums": [1, 2, 3, 1], "target": 3 },
+  "exampleOutput": [3],
+  "takeaways": [
+    "Maintain a sliding window [left, right] with a set or last-seen index map.",
+    "Advance left past the previous occurrence whenever a duplicate appears."
+  ],
+  "approaches": [
+    {
+      "id": "sliding-window",
+      "name": "Sliding Window",
+      "intuition": "Track the last index of each character; jump left to max(left, seen[ch] + 1) on repeats.",
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(min(n, m))",
+      "videoStart": 0,
+      "code": {
+        "python": "def lengthOfLongestSubstring(s: str) -> int:\n    seen = {}\n    left = best = 0\n    for right, ch in enumerate(s):\n        if ch in seen and seen[ch] >= left:\n            left = seen[ch] + 1\n        seen[ch] = right\n        best = max(best, right - left + 1)\n    return best",
+        "c": "int lengthOfLongestSubstring(char* s) {\n    int seen[256];\n    for (int i = 0; i < 256; i++) seen[i] = -1;\n    int left = 0, best = 0;\n    for (int r = 0; s[r]; r++) {\n        unsigned char c = s[r];\n        if (seen[c] >= left) left = seen[c] + 1;\n        seen[c] = r;\n        int len = r - left + 1;\n        if (len > best) best = len;\n    }\n    return best;\n}",
+        "cpp": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        vector<int> seen(256, -1);\n        int left = 0, best = 0;\n        for (int r = 0; r < (int)s.size(); r++) {\n            unsigned char c = s[r];\n            if (seen[c] >= left) left = seen[c] + 1;\n            seen[c] = r;\n            best = max(best, r - left + 1);\n        }\n        return best;\n    }\n};",
+        "java": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        int[] seen = new int[256];\n        Arrays.fill(seen, -1);\n        int left = 0, best = 0;\n        for (int r = 0; r < s.length(); r++) {\n            char c = s.charAt(r);\n            if (seen[c] >= left) left = seen[c] + 1;\n            seen[c] = r;\n            best = Math.max(best, r - left + 1);\n        }\n        return best;\n    }\n}"
+      }
+    }
+  ]
+}

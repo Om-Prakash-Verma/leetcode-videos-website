@@ -1,101 +1,467 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/global.css';
 
 const problems = (await getCollection('problems')).sort((a, b) => a.data.number - b.data.number);
 ---
 
-<BaseLayout title="LC Approaches — Multi-Method LeetCode Solutions">
-  <section class="hero-banner" style="margin-bottom: 1.35rem;">
-    <div>
-      <span class="badge accent" style="margin-bottom: 0.55rem;">Multi-Approach Learning</span>
-      <h1 style="margin: 0 0 0.45rem; font-size: clamp(1.65rem, 3vw, 2.25rem);">
-        LeetCode Solutions by Approach
-      </h1>
-      <p style="margin: 0; color: var(--muted); max-width: 58ch;">
-        Compare Brute Force, Better, and Optimal solutions in Python, C, C++, and Java—with video walkthroughs and interactive dry-runs.
-      </p>
-    </div>
-    <div class="hero-visual">
-      <img
-        src="/images/hero-coder.jpg"
-        alt=""
-        class="hero-mascot"
-        width="136"
-        height="136"
-      />
-    </div>
-  </section>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Master LeetCode one problem at a time — easy-to-understand explanations, visual solutions, and clean code."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>LeetCodeLearn — Master LeetCode One Problem at a Time</title>
+  </head>
+  <body>
+    <div class="home-shell">
+      <header class="home-topbar">
+        <div class="home-nav-pill">
+          <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
+            <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
+            <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
+          </a>
 
-  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center;">
-    <select id="difficulty-filter" class="clay-input" aria-label="Filter by difficulty">
-      <option value="">All Difficulties</option>
-      <option value="Easy">Easy</option>
-      <option value="Medium">Medium</option>
-      <option value="Hard">Hard</option>
-    </select>
-    <span id="result-count" style="font-size: 0.86rem; color: var(--muted); font-weight: 600;">
-      {problems.length} problem{problems.length === 1 ? '' : 's'}
-    </span>
-  </div>
+          <nav class="home-nav-links" aria-label="Homepage">
+            <a href="/" class="clay-pill primary">Home</a>
+            <a href="#popular-problems" class="home-link">Problems</a>
+            <a href="/problems/two-sum" class="home-link">Solutions</a>
+            <a href="#features" class="home-link">Topics</a>
+          </nav>
+        </div>
 
-  <div id="problem-list" class="catalog-grid">
-    {problems.map((p) => (
-      <a
-        href={`/problems/${p.id}`}
-        class="card problem-row"
-        data-title={p.data.title.toLowerCase()}
-        data-topics={p.data.topics.join(' ').toLowerCase()}
-        data-difficulty={p.data.difficulty}
-        style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; color: inherit; text-decoration: none;"
-      >
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;">
-          <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.12rem;">
-            {p.data.number}. {p.data.title}
+        <a href="#popular-problems" class="clay-pill primary">Explore Problems →</a>
+      </header>
+
+      <section class="home-hero">
+        <div class="home-hero-copy">
+          <h1 class="home-h1">
+            Master <span style="color: var(--indigo);">LeetCode</span><br />
+            One Problem at a Time
+          </h1>
+          <p style="margin: 0; color: var(--muted); font-size: 1.04rem; max-width: 50ch;">
+            Easy-to-understand explanations, visual solutions and clean code — all in one place!
+          </p>
+
+          <form
+            id="home-search-form"
+            class="home-search-bar"
+            onsubmit="event.preventDefault();"
+          >
+            <input
+              id="home-search-input"
+              type="search"
+              placeholder="🔍  Search for a problem (e.g. Two Sum, Palindrome Number...)"
+              aria-label="Search for a problem"
+              style="flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--font-sans); font-size: 0.94rem; color: var(--ink); outline: none; padding: 0.4rem 0.6rem;"
+            />
+            <button type="submit" class="btn active" style="border-radius: 999px; padding: 0.5rem 1.15rem;">
+              Search →
+            </button>
+          </form>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted);">
+            <span>🔥 <strong>Trending:</strong></span>
+            <a href="/problems/two-sum" style="color: var(--ink); font-weight: 600;">Two Sum</a>
+            <span>·</span>
+            <a href="/problems/palindrome-number" style="color: var(--ink); font-weight: 600;">Palindrome Number</a>
+            <span>·</span>
+            <a href="/problems/longest-substring-without-repeating-characters" style="color: var(--ink); font-weight: 600;">
+              Longest Substring Without Repeating Characters
+            </a>
           </div>
-          <span class={`badge ${p.data.difficulty}`}>{p.data.difficulty}</span>
         </div>
-        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
-          {p.data.topics.map((t) => (
-            <span class="badge">{t}</span>
+
+        <div class="home-hero-art">
+          <div class="home-clay-scene">
+            <div class="scene-code-card">
+              <div style="display:flex;gap:5px;margin-bottom:6px;">
+                <span style="width:8px;height:8px;border-radius:999px;background:#ff5f56;"></span>
+                <span style="width:8px;height:8px;border-radius:999px;background:#ffbd2e;"></span>
+                <span style="width:8px;height:8px;border-radius:999px;background:#27c93f;"></span>
+              </div>
+              <div>def solve(nums):</div>
+              <div style="color:#a5b4fc;">  seen = &#123;&#125;</div>
+              <div style="color:#34d399;">  return [i, j]</div>
+            </div>
+
+            <img
+              src="/images/hero-coder.jpg"
+              alt="Developer learning LeetCode"
+              class="scene-coder-img"
+              width="210"
+              height="210"
+            />
+
+            <div class="scene-right-stack">
+              <div class="scene-checklist">
+                <div class="check-row"><span class="check-dot">✓</span> Understand</div>
+                <div class="check-row"><span class="check-dot">✓</span> Visualize</div>
+                <div class="check-row"><span class="check-dot">✓</span> Solve</div>
+              </div>
+              <img
+                src="/images/trophy.jpg"
+                alt=""
+                class="scene-trophy-img"
+                width="92"
+                height="92"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="home-features">
+        <a href="/problems/two-sum" class="card home-feature-card">
+          <span class="feat-icon" style="background: linear-gradient(135deg, #7c6dff, #635bff); color: #fff;">▶</span>
+          <div>
+            <div class="feat-title">Video Explanations</div>
+            <div class="feat-sub">Step-by-step problem walkthroughs with clear visuals.</div>
+          </div>
+          <span style="color: var(--indigo); font-weight: 700;">→</span>
+        </a>
+
+        <a href="/problems/two-sum" class="card home-feature-card">
+          <span class="feat-icon" style="background: var(--mint-soft); color: var(--mint);">&lt;/&gt;</span>
+          <div>
+            <div class="feat-title">Clean Solutions</div>
+            <div class="feat-sub">Optimized code in Python, C, C++, and Java.</div>
+          </div>
+          <span style="color: var(--indigo); font-weight: 700;">→</span>
+        </a>
+
+        <a href="/problems/two-sum#interactive-dry-run" class="card home-feature-card">
+          <span class="feat-icon" style="background: var(--amber-soft); color: var(--amber);">lll</span>
+          <div>
+            <div class="feat-title">Interactive Visualizer</div>
+            <div class="feat-sub">See how the solution works with step-by-step execution.</div>
+          </div>
+          <span style="color: var(--indigo); font-weight: 700;">→</span>
+        </a>
+
+        <a href="#popular-problems" class="card home-feature-card">
+          <span class="feat-icon" style="background: var(--coral-soft); color: var(--coral);">🏆</span>
+          <div>
+            <div class="feat-title">Multiple Approaches</div>
+            <div class="feat-sub">Compare Brute Force to Optimal side by side.</div>
+          </div>
+          <span style="color: var(--indigo); font-weight: 700;">→</span>
+        </a>
+      </section>
+
+      <section id="popular-problems" style="display: grid; gap: 1rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+          <div>
+            <h2 style="margin: 0; font-size: 1.45rem; display: flex; align-items: center; gap: 0.45rem;">
+              <span style="color: var(--indigo);">★</span> Popular Problems
+            </h2>
+            <p style="margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem;">
+              Start with these frequently asked LeetCode problems
+            </p>
+          </div>
+          <button id="show-all-btn" class="clay-pill" type="button" style="border: none; cursor: pointer;">
+            View All Problems →
+          </button>
+        </div>
+
+        <div id="problem-list" class="home-problems-grid">
+          {problems.map((p) => (
+            <a
+              href={`/problems/${p.id}`}
+              class="card problem-row home-problem-card"
+              data-title={p.data.title.toLowerCase()}
+              data-topics={p.data.topics.join(' ').toLowerCase()}
+              data-difficulty={p.data.difficulty}
+            >
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+                <span class={`badge ${p.data.difficulty}`}>{p.data.difficulty}</span>
+                <span class="badge accent">{p.data.optimalComplexity}</span>
+              </div>
+              <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink);">
+                {p.data.title}
+              </div>
+              <div style="font-size: 0.85rem; color: var(--muted); flex: 1;">
+                {p.data.summary}
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">
+                <span style="font-size: 0.78rem; font-weight: 600; color: var(--muted);">
+                  {p.data.approaches.length} approach{p.data.approaches.length === 1 ? '' : 'es'}
+                </span>
+                <span style="color: var(--indigo); font-weight: 700;">→</span>
+              </div>
+            </a>
           ))}
-          <span class="badge accent">
-            {p.data.approaches.length} approaches
-          </span>
         </div>
-      </a>
-    ))}
-  </div>
+      </section>
+    </div>
 
-  <script>
-    const searchInput = document.getElementById('global-search-input') as HTMLInputElement | null;
-    const diffFilter = document.getElementById('difficulty-filter') as HTMLSelectElement | null;
-    const countEl = document.getElementById('result-count');
-    const rows = Array.from(document.querySelectorAll<HTMLElement>('.problem-row'));
-
-    const params = new URLSearchParams(window.location.search);
-    if (searchInput && params.get('q')) searchInput.value = params.get('q') ?? '';
-    if (diffFilter && params.get('difficulty')) diffFilter.value = params.get('difficulty') ?? '';
-
-    function filterProblems() {
-      const q = (searchInput?.value ?? '').trim().toLowerCase();
-      const diff = diffFilter?.value ?? '';
-      let visible = 0;
-      for (const row of rows) {
-        const matchesQuery =
-          !q ||
-          (row.dataset.title ?? '').includes(q) ||
-          (row.dataset.topics ?? '').includes(q);
-        const matchesDiff = !diff || row.dataset.difficulty === diff;
-        const show = matchesQuery && matchesDiff;
-        row.style.display = show ? 'flex' : 'none';
-        if (show) visible++;
+    <style>
+      .home-shell {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 1rem clamp(0.85rem, 2.5vw, 2.25rem) 3.5rem;
+        display: grid;
+        gap: 1.65rem;
       }
-      if (countEl) countEl.textContent = `${visible} problem${visible === 1 ? '' : 's'}`;
-    }
 
-    filterProblems();
-    searchInput?.addEventListener('input', filterProblems);
-    diffFilter?.addEventListener('change', filterProblems);
-  </script>
-</BaseLayout>
+      .home-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+      }
+
+      .home-nav-pill {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        background: var(--surface);
+        padding: 0.5rem 0.9rem;
+        border-radius: 999px;
+        box-shadow: var(--clay-shadow);
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+
+      .home-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .home-link {
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+
+      .home-link:hover {
+        background: var(--surface-tint);
+        text-decoration: none;
+      }
+
+      .home-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      @media (min-width: 960px) {
+        .home-hero {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        }
+      }
+
+      .home-hero-copy {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .home-h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.15rem);
+        line-height: 1.1;
+      }
+
+      .home-search-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--surface);
+        padding: 0.4rem 0.45rem 0.4rem 0.85rem;
+        border-radius: 999px;
+        box-shadow: var(--clay-shadow);
+        max-width: 560px;
+      }
+
+      .home-hero-art {
+        display: flex;
+        justify-content: center;
+      }
+
+      .home-clay-scene {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        flex-wrap: wrap;
+        padding: 1.25rem;
+        border-radius: 30px;
+        background: linear-gradient(145deg, #ede7ff 0%, #fff4dc 100%);
+        box-shadow: var(--clay-shadow);
+      }
+
+      .scene-coder-img {
+        width: 190px;
+        height: 190px;
+        border-radius: 26px;
+        object-fit: cover;
+        box-shadow: var(--clay-shadow);
+      }
+
+      .scene-code-card {
+        background: #1b1e2e;
+        color: #eef2ff;
+        padding: 0.8rem 0.95rem;
+        border-radius: 18px;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        line-height: 1.5;
+        box-shadow: var(--clay-shadow);
+        transform: rotate(-3deg);
+      }
+
+      .scene-right-stack {
+        display: grid;
+        gap: 0.75rem;
+        justify-items: center;
+      }
+
+      .scene-checklist {
+        background: #ffffff;
+        padding: 0.7rem 0.9rem;
+        border-radius: 18px;
+        box-shadow: var(--clay-shadow);
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+        transform: rotate(2deg);
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .check-dot {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: var(--mint-bright);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+      }
+
+      .scene-trophy-img {
+        width: 86px;
+        height: 86px;
+        border-radius: 20px;
+        object-fit: cover;
+        box-shadow: var(--clay-shadow);
+      }
+
+      .home-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 1rem;
+      }
+
+      .home-feature-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        color: inherit;
+        text-decoration: none;
+        padding: 1rem 1.1rem;
+      }
+
+      .home-feature-card:hover {
+        text-decoration: none;
+        transform: translateY(-2px);
+      }
+
+      .feat-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.95rem;
+        box-shadow: var(--clay-btn-shadow);
+      }
+
+      .feat-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.98rem;
+      }
+
+      .feat-sub {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .home-problems-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+        gap: 1rem;
+      }
+
+      .home-problem-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .home-problem-card:hover {
+        text-decoration: none;
+      }
+    </style>
+
+    <script>
+      const input = document.getElementById('home-search-input') as HTMLInputElement | null;
+      const showAllBtn = document.getElementById('show-all-btn');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.home-problem-card'));
+
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q') ?? '';
+      const initialDiff = params.get('difficulty') ?? '';
+      if (input && initialQ) input.value = initialQ;
+
+      function applyFilter(diffFilter = initialDiff) {
+        const q = (input?.value ?? '').trim().toLowerCase();
+        for (const card of cards) {
+          const matchesQ =
+            !q ||
+            (card.dataset.title ?? '').includes(q) ||
+            (card.dataset.topics ?? '').includes(q);
+          const matchesD = !diffFilter || card.dataset.difficulty === diffFilter;
+          card.style.display = matchesQ && matchesD ? 'flex' : 'none';
+        }
+      }
+
+      applyFilter();
+      input?.addEventListener('input', () => applyFilter(''));
+      showAllBtn?.addEventListener('click', () => {
+        if (input) input.value = '';
+        applyFilter('');
+      });
+    </script>
+  </body>
+</html>
