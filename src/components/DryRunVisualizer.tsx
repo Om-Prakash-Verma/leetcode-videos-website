@@ -91,6 +91,11 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
     }
   };
 
+  const activePresetLabel =
+    config?.presets.find(
+      (p) => p.primary === primary && (p.secondary === undefined || p.secondary === secondary),
+    )?.label ?? 'custom';
+
   const applyPreset = (p: DryRunPreset) => {
     setPrimary(p.primary);
     if (p.secondary !== undefined) setSecondary(p.secondary);
@@ -114,8 +119,8 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
         gap: '0.9rem',
       }}
     >
-      {/* Header & Mode Tabs */}
-      <div style={{ display: 'grid', gap: '0.55rem' }}>
+      {/* Redesigned Header + Unified Toolbar */}
+      <div style={{ display: 'grid', gap: '0.65rem' }}>
         <div
           style={{
             display: 'flex',
@@ -126,7 +131,7 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <span style={{ fontSize: '1.05rem' }}>⚡</span>
-            <h2 style={{ margin: 0, fontSize: '1.04rem', color: '#0f5132' }}>Interactive Dry-Run</h2>
+            <h2 style={{ margin: 0, fontSize: '1.05rem', color: '#0f5132' }}>Interactive Dry-Run</h2>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
@@ -135,7 +140,7 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
               className="clay-input"
-              style={{ minHeight: '32px', padding: '0.15rem 0.45rem', fontSize: '0.76rem', fontWeight: 700 }}
+              style={{ minHeight: '32px', padding: '0.15rem 0.5rem', fontSize: '0.76rem', fontWeight: 700 }}
             >
               {[0.5, 1, 1.5, 2].map((s) => (
                 <option key={s} value={s}>
@@ -143,67 +148,95 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
                 </option>
               ))}
             </select>
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1b5e3a', whiteSpace: 'nowrap' }}>
-              {step + 1} / {frames.length}
+            <span
+              className="badge"
+              style={{ background: '#ffffff', color: '#0f5132', fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+            >
+              Step {step + 1} / {frames.length}
             </span>
           </div>
         </div>
 
-        {config && config.modes.length > 1 && (
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-            {config.modes.map((m) => (
-              <button
-                key={m.id}
-                className={`btn ${mode === m.id ? 'active' : ''}`}
-                onClick={() => setMode(m.id)}
-                style={{ minHeight: '32px', padding: '0.25rem 0.65rem', fontSize: '0.78rem' }}
+        {config && (
+          <div
+            className="clay-well"
+            style={{
+              background: 'rgba(255, 255, 255, 0.55)',
+              padding: '0.45rem 0.6rem',
+              borderRadius: '16px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '0.5rem',
+            }}
+          >
+            {config.modes.length > 1 ? (
+              <div style={{ display: 'inline-flex', gap: '0.3rem', flexWrap: 'wrap' }}>
+                {config.modes.map((m) => (
+                  <button
+                    key={m.id}
+                    className={`btn ${mode === m.id ? 'active' : ''}`}
+                    onClick={() => setMode(m.id)}
+                    style={{ minHeight: '32px', padding: '0.25rem 0.7rem', fontSize: '0.78rem', borderRadius: '11px' }}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#1b5e3a', paddingLeft: '0.25rem' }}>
+                {config.modes[0]?.label}
+              </span>
+            )}
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginLeft: 'auto' }}>
+              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1b5e3a' }}>Test case:</span>
+              <select
+                aria-label="Test case preset"
+                value={activePresetLabel}
+                onChange={(e) => {
+                  const found = config.presets.find((p) => p.label === e.target.value);
+                  if (found) applyPreset(found);
+                }}
+                className="clay-input"
+                style={{ minHeight: '32px', padding: '0.15rem 0.6rem', fontSize: '0.78rem', fontWeight: 600 }}
               >
-                {m.label}
-              </button>
-            ))}
+                {config.presets.map((p) => (
+                  <option key={p.label} value={p.label}>
+                    {p.label}
+                  </option>
+                ))}
+                {activePresetLabel === 'custom' && <option value="custom">Custom</option>}
+              </select>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Presets & Custom Inputs */}
+      {/* Custom Inputs */}
       {config && (
-        <div style={{ display: 'grid', gap: '0.55rem' }}>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#1b5e3a' }}>Presets:</span>
-            {config.presets.map((p) => (
-              <button
-                key={p.label}
-                className="btn"
-                onClick={() => applyPreset(p)}
-                style={{ minHeight: '30px', padding: '0.2rem 0.6rem', fontSize: '0.76rem' }}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <label style={{ display: 'grid', gap: '0.2rem', flex: '1 1 190px', minWidth: 0, fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
-              {config.primaryLabel}
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <label style={{ display: 'grid', gap: '0.2rem', flex: '1 1 190px', minWidth: 0, fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
+            {config.primaryLabel}
+            <input
+              className="clay-input"
+              value={primary}
+              onChange={(e) => setPrimary(e.target.value)}
+              style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem', width: '100%', minWidth: 0 }}
+            />
+          </label>
+          {config.secondaryLabel && (
+            <label style={{ display: 'grid', gap: '0.2rem', flex: '0 0 96px', minWidth: 0, fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
+              {config.secondaryLabel}
               <input
                 className="clay-input"
-                value={primary}
-                onChange={(e) => setPrimary(e.target.value)}
+                value={secondary}
+                onChange={(e) => setSecondary(e.target.value)}
                 style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem', width: '100%', minWidth: 0 }}
               />
             </label>
-            {config.secondaryLabel && (
-              <label style={{ display: 'grid', gap: '0.2rem', flex: '0 0 96px', minWidth: 0, fontSize: '0.75rem', fontWeight: 700, color: '#1b5e3a' }}>
-                {config.secondaryLabel}
-                <input
-                  className="clay-input"
-                  value={secondary}
-                  onChange={(e) => setSecondary(e.target.value)}
-                  style={{ fontFamily: 'var(--font-mono)', minHeight: '38px', fontSize: '0.84rem', width: '100%', minWidth: 0 }}
-                />
-              </label>
-            )}
-          </div>
+          )}
         </div>
       )}
 
