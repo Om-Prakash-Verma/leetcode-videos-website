@@ -1,14 +1,15 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { TwoSumVideo } from './TwoSumVideo';
+import manifest from './audioManifest.json';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
       id="TwoSum"
       component={TwoSumVideo}
-      durationInFrames={1440}
-      fps={30}
+      durationInFrames={manifest.totalFrames}
+      fps={manifest.fps}
       width={1920}
       height={1080}
     />
