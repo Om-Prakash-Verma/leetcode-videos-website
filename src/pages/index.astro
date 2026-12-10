@@ -1,46 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const problems = (await getCollection('problems')).sort((a, b) => a.data.number - b.data.number);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Master LeetCode one problem at a time — easy-to-understand explanations, visual solutions, and clean code."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>LeetCodeLearn — Master LeetCode One Problem at a Time</title>
-  </head>
-  <body>
-    <div class="home-shell">
-      <header class="home-topbar">
-        <div class="home-nav-pill">
-          <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
-            <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
-            <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
-          </a>
-
-          <nav class="home-nav-links" aria-label="Homepage">
-            <a href="/" class="clay-pill primary">Home</a>
-            <a href="#popular-problems" class="home-link">Problems</a>
-            <a href="/problems/two-sum" class="home-link">Solutions</a>
-            <a href="#features" class="home-link">Topics</a>
-          </nav>
-        </div>
-
-        <a href="#popular-problems" class="clay-pill primary">Explore Problems →</a>
-      </header>
+<BaseLayout
+  title="LeetCodeLearn — Master LeetCode One Problem at a Time"
+  description="Master LeetCode one problem at a time — easy-to-understand explanations, visual solutions, and clean code."
+  activeNav="home"
+>
+  <div style="display: grid; gap: 1.65rem;">
 
       <section class="home-hero">
         <div class="home-hero-copy">
@@ -463,5 +433,4 @@ const problems = (await getCollection('problems')).sort((a, b) => a.data.number 
         applyFilter('');
       });
     </script>
-  </body>
-</html>
+</BaseLayout>

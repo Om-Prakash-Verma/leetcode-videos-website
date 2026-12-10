@@ -4,13 +4,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'home' | 'problems' | 'Easy' | 'Medium' | 'Hard';
+  activeNav?: 'home' | 'problems' | 'solutions' | 'topics';
 }
 
 const {
   title,
   description = 'Multi-approach LeetCode explanations with video walkthroughs and interactive dry-runs.',
-  activeNav = 'home',
+  activeNav = 'problems',
 } = Astro.props;
 ---
 
@@ -29,61 +29,31 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a href="/" class="brand">
-          <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
-          <span>LC Hub</span>
-        </a>
+    <div class="site-shell">
+      <header class="home-topbar">
+        <div class="home-nav-pill">
+          <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
+            <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
+            <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
+          </a>
 
-        <nav class="sidebar-nav" aria-label="Primary">
-          <a href="/" class={`nav-item ${activeNav === 'home' ? 'active' : ''}`}>Home</a>
-          <a href="/" class={`nav-item ${activeNav === 'problems' ? 'active' : ''}`}>Problems</a>
-          <a href="/?difficulty=Easy" class={`nav-item ${activeNav === 'Easy' ? 'active' : ''}`}>Easy</a>
-          <a href="/?difficulty=Medium" class={`nav-item ${activeNav === 'Medium' ? 'active' : ''}`}>Medium</a>
-          <a href="/?difficulty=Hard" class={`nav-item ${activeNav === 'Hard' ? 'active' : ''}`}>Hard</a>
-        </nav>
-
-        <div class="sidebar-bot-card">
-          <div style="font-size: 1.05rem;">👑</div>
-          <div style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;line-height:1.15;">
-            Keep<br />Coding!
-          </div>
-          <div style="font-size:0.74rem;opacity:0.9;">
-            You're doing great!
-          </div>
-          <img
-            src="/images/trophy.jpg"
-            alt=""
-            width="92"
-            height="92"
-            style="width:88px;height:88px;object-fit:cover;border-radius:16px;margin:0.2rem auto 0;"
-          />
-        </div>
-      </aside>
-
-      <div class="main-area">
-        <div class="topbar-search">
-          <form action="/" method="get" class="search-form">
-            <input
-              id="global-search-input"
-              name="q"
-              class="clay-input"
-              type="search"
-              placeholder="🔍  Search problems..."
-              style="width:100%;"
-            />
-          </form>
-          <div style="display:flex;align-items:center;gap:0.55rem;">
-            <slot name="topbar-actions" />
-            <a href="/" class="clay-pill primary">All Problems</a>
-          </div>
+          <nav class="home-nav-links" aria-label="Primary">
+            <a href="/" class={activeNav === 'home' ? 'clay-pill primary' : 'home-link'}>Home</a>
+            <a href="/#popular-problems" class={activeNav === 'problems' ? 'clay-pill primary' : 'home-link'}>Problems</a>
+            <a href="/problems/two-sum" class={activeNav === 'solutions' ? 'clay-pill primary' : 'home-link'}>Solutions</a>
+            <a href="/#features" class={activeNav === 'topics' ? 'clay-pill primary' : 'home-link'}>Topics</a>
+          </nav>
         </div>
 
-        <main style="min-width:0;">
-          <slot />
-        </main>
-      </div>
+        <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+          <slot name="topbar-actions" />
+          <a href="/#popular-problems" class="clay-pill primary">All Problems →</a>
+        </div>
+      </header>
+
+      <main style="min-width: 0;">
+        <slot />
+      </main>
     </div>
   </body>
 </html>
