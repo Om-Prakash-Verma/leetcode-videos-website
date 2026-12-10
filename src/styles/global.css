@@ -453,18 +453,9 @@ a:hover {
   flex: 0 0 auto;
 }
 
-.bento-slot > *,
-.bento-slot > astro-island {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .bento-slot > .card,
 .bento-slot > astro-island > .card {
   flex: 1 1 auto;
-  height: 100%;
 }
 
 @media (min-width: 1024px) {
