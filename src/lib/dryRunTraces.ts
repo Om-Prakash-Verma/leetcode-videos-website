@@ -460,7 +460,128 @@ function buildMergeKLists(rawLists: string): DryRunStep[] {
   return frames;
 }
 
+function buildAddTwoNumbers(rawLists: string, mode: string): DryRunStep[] {
+  const parts = rawLists.split('|').map((part) =>
+    part
+      .split(',')
+      .map((n) => Number(n.trim()))
+      .filter((n) => Number.isFinite(n) && n >= 0 && n <= 9)
+      .slice(0, 8),
+  );
+  const l1 = parts[0]?.length ? parts[0] : [2, 4, 3];
+  const l2 = parts[1]?.length ? parts[1] : [5, 6, 4];
+
+  const toNumber = (arr: number[]) =>
+    arr.reduce((acc, d, idx) => acc + d * Math.pow(10, idx), 0);
+
+  if (mode === 'brute-force') {
+    const n1 = toNumber(l1);
+    const n2 = toNumber(l2);
+    const total = n1 + n2;
+    const resultDigits = String(total)
+      .split('')
+      .reverse()
+      .map((c) => Number(c));
+
+    return [
+      {
+        kind: 'lists',
+        lists: [l1, l2],
+        activeLine: 2,
+        vars: { firstNumber: n1, secondNumber: n2 },
+        note: `Read both backwards lists as normal numbers: [${l1.join(' → ')}] is ${n1}, and [${l2.join(' → ')}] is ${n2}.`,
+      },
+      {
+        kind: 'lists',
+        lists: [l1, l2],
+        merged: resultDigits,
+        activeLine: 9,
+        status: 'match',
+        expression: {
+          label: 'Convert & Add',
+          formula: `${n1} + ${n2} = ${total}`,
+          outcome: `Backwards list: [${resultDigits.join(' → ')}] ✓`,
+          ok: true,
+        },
+        vars: { sum: total, answer: `[${resultDigits.join(' → ')}]` },
+        note: `Add ${n1} + ${n2} = ${total}, then store the digits backwards: [${resultDigits.join(' → ')}].`,
+      },
+    ];
+  }
+
+  const frames: DryRunStep[] = [
+    {
+      kind: 'lists',
+      lists: [l1, l2],
+      merged: [],
+      activeLine: mode === 'better-recursive' ? 2 : 3,
+      vars: { carry: 0 },
+      note: `Start at the front of both lists (the ones place) with carry = 0.`,
+    },
+  ];
+
+  const result: number[] = [];
+  let carry = 0;
+  const maxLen = Math.max(l1.length, l2.length);
+
+  for (let idx = 0; idx < maxLen || carry > 0; idx++) {
+    const v1 = idx < l1.length ? l1[idx] : 0;
+    const v2 = idx < l2.length ? l2[idx] : 0;
+    const sum = v1 + v2 + carry;
+    const digit = sum % 10;
+    const nextCarry = Math.floor(sum / 10);
+    result.push(digit);
+
+    frames.push({
+      kind: 'lists',
+      lists: [l1, l2],
+      merged: [...result],
+      pairIndices: [0, 1],
+      activeLine: mode === 'better-recursive' ? 4 : 7,
+      status: nextCarry > 0 ? 'warn' : 'info',
+      expression: {
+        label: `Position ${idx + 1}`,
+        formula: `${v1} + ${v2} + carry(${carry}) = ${sum}`,
+        outcome: `Write ${digit}, carry ${nextCarry}`,
+        ok: nextCarry === 0,
+      },
+      vars: { d1: v1, d2: v2, sum, writeDigit: digit, nextCarry },
+      note:
+        nextCarry > 0
+          ? `Add ${v1} + ${v2} + carry ${carry} = ${sum}. Write down ${digit} and carry ${nextCarry} to the next step.`
+          : `Add ${v1} + ${v2} + carry ${carry} = ${sum}. Write down ${digit} with no carry left over.`,
+    });
+    carry = nextCarry;
+  }
+
+  frames.push({
+    kind: 'lists',
+    lists: [l1, l2],
+    merged: [...result],
+    activeLine: mode === 'better-recursive' ? 10 : 13,
+    status: 'match',
+    vars: { answer: `[${result.join(' → ')}]` },
+    note: `All digits and carries are done! Final answer list: [${result.join(' → ')}].`,
+  });
+
+  return frames;
+}
+
 export const PROBLEM_TRACES: Record<string, ProblemTraceConfig> = {
+  'add-two-numbers': {
+    modes: [
+      { id: 'brute-force', label: 'Convert & Add' },
+      { id: 'better-recursive', label: 'Recursive' },
+      { id: 'optimal-iterative', label: 'Loop (Optimal)' },
+    ],
+    primaryLabel: 'two lists (separate with |)',
+    presets: [
+      { label: '342 + 465', primary: '2, 4, 3 | 5, 6, 4' },
+      { label: 'Carry Chain', primary: '9, 9, 9 | 9, 9' },
+      { label: '0 + 0', primary: '0 | 0' },
+    ],
+    build: (p, _s, mode) => buildAddTwoNumbers(p, mode),
+  },
   'two-sum': {
     modes: [
       { id: 'brute-force', label: 'Brute Force' },

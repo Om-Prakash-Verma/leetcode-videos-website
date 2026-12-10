@@ -59,7 +59,8 @@ const {
             <a href="/" class={leetcodeUrl ? 'home-link' : 'clay-pill primary'}>Overview</a>
             <a href="/#how-it-helps" class="home-link">How It Helps</a>
             <a href="/#three-step-method" class="home-link">3-Step Method</a>
-            <a href="/problems/two-sum" class={leetcodeUrl ? 'clay-pill primary' : 'home-link'}>Two Sum</a>
+            <a href="/problems/two-sum" class={leetcodeUrl?.includes('two-sum') ? 'clay-pill primary' : 'home-link'}>Two Sum</a>
+            <a href="/problems/add-two-numbers" class={leetcodeUrl?.includes('add-two-numbers') ? 'clay-pill primary' : 'home-link'}>Add Two Numbers</a>
             <a href="/#faq" class="home-link">FAQ</a>
           </nav>
         </div>

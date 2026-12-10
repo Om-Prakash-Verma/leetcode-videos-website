@@ -1,0 +1,64 @@
+{
+  "number": 2,
+  "title": "Add Two Numbers",
+  "difficulty": "Medium",
+  "topics": ["Linked List", "Math", "Recursion"],
+  "leetcodeUrl": "https://leetcode.com/problems/add-two-numbers/",
+  "summary": "You're given two numbers stored backwards digit-by-digit in two lists (for example, 2 → 4 → 3 means 342). Add the two numbers together and return the answer in the same backwards list format.",
+  "youtubeId": "wgFPrzTjm7s",
+  "optimalComplexity": "O(max(m, n))",
+  "defaultInput": {
+    "nums": [2, 4, 3],
+    "target": 807
+  },
+  "exampleOutput": [7, 0, 8],
+  "takeaways": [
+    "Because the digits are stored backwards, the ones place comes first—just like adding on paper from right to left!",
+    "Keep track of a carry (0 or 1) whenever two digits add up to 10 or more.",
+    "Remember to add one final node at the end if there is still a leftover carry of 1."
+  ],
+  "approaches": [
+    {
+      "id": "brute-force",
+      "name": "Convert & Add",
+      "intuition": "Turn each list back into a normal whole number, add the two numbers together, and split the answer back into a list. Easy to picture, though very long lists can outgrow standard number limits in C, C++, or Java.",
+      "timeComplexity": "O(max(m, n))",
+      "spaceComplexity": "O(max(m, n))",
+      "videoStart": 0,
+      "code": {
+        "python": "def addTwoNumbers(l1, l2):\n    def to_num(node):\n        num, place = 0, 1\n        while node:\n            num += node.val * place\n            place *= 10\n            node = node.next\n        return num\n    total = to_num(l1) + to_num(l2)\n    dummy = cur = ListNode(0)\n    if total == 0:\n        return ListNode(0)\n    while total > 0:\n        cur.next = ListNode(total % 10)\n        cur = cur.next\n        total //= 10\n    return dummy.next",
+        "c": "struct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {\n    unsigned long long a = 0, b = 0, p = 1;\n    while (l1) { a += l1->val * p; p *= 10; l1 = l1->next; }\n    p = 1;\n    while (l2) { b += l2->val * p; p *= 10; l2 = l2->next; }\n    unsigned long long sum = a + b;\n    struct ListNode dummy = {0, NULL}, *cur = &dummy;\n    do {\n        cur->next = malloc(sizeof(struct ListNode));\n        cur = cur->next;\n        cur->val = sum % 10;\n        cur->next = NULL;\n        sum /= 10;\n    } while (sum > 0);\n    return dummy.next;\n}",
+        "cpp": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        unsigned long long a = 0, b = 0, p = 1;\n        while (l1) { a += l1->val * p; p *= 10; l1 = l1->next; }\n        p = 1;\n        while (l2) { b += l2->val * p; p *= 10; l2 = l2->next; }\n        unsigned long long sum = a + b;\n        ListNode dummy(0), *cur = &dummy;\n        do {\n            cur->next = new ListNode(sum % 10);\n            cur = cur->next;\n            sum /= 10;\n        } while (sum > 0);\n        return dummy.next;\n    }\n};",
+        "java": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        long a = 0, b = 0, p = 1;\n        while (l1 != null) { a += l1.val * p; p *= 10; l1 = l1.next; }\n        p = 1;\n        while (l2 != null) { b += l2.val * p; p *= 10; l2 = l2.next; }\n        long sum = a + b;\n        ListNode dummy = new ListNode(0), cur = dummy;\n        do {\n            cur.next = new ListNode((int)(sum % 10));\n            cur = cur.next;\n            sum /= 10;\n        } while (sum > 0);\n        return dummy.next;\n    }\n}"
+      }
+    },
+    {
+      "id": "better-recursive",
+      "name": "Digit by Digit (Recursive)",
+      "intuition": "Add the two front digits plus any carry, create one answer node for the ones digit, and let the function repeat on the remaining nodes. Clean and works for any number length, though it uses extra call-stack memory.",
+      "timeComplexity": "O(max(m, n))",
+      "spaceComplexity": "O(max(m, n))",
+      "videoStart": 120,
+      "code": {
+        "python": "def addTwoNumbers(l1, l2, carry=0):\n    if not l1 and not l2 and carry == 0:\n        return None\n    total = (l1.val if l1 else 0) + (l2.val if l2 else 0) + carry\n    node = ListNode(total % 10)\n    node.next = addTwoNumbers(\n        l1.next if l1 else None,\n        l2.next if l2 else None,\n        total // 10,\n    )\n    return node",
+        "c": "struct ListNode* addHelper(struct ListNode* l1, struct ListNode* l2, int carry) {\n    if (!l1 && !l2 && carry == 0) return NULL;\n    int sum = (l1 ? l1->val : 0) + (l2 ? l2->val : 0) + carry;\n    struct ListNode* node = malloc(sizeof(struct ListNode));\n    node->val = sum % 10;\n    node->next = addHelper(l1 ? l1->next : NULL, l2 ? l2->next : NULL, sum / 10);\n    return node;\n}\nstruct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {\n    return addHelper(l1, l2, 0);\n}",
+        "cpp": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2, int carry = 0) {\n        if (!l1 && !l2 && carry == 0) return nullptr;\n        int sum = (l1 ? l1->val : 0) + (l2 ? l2->val : 0) + carry;\n        ListNode* node = new ListNode(sum % 10);\n        node->next = addTwoNumbers(l1 ? l1->next : nullptr, l2 ? l2->next : nullptr, sum / 10);\n        return node;\n    }\n};",
+        "java": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        return add(l1, l2, 0);\n    }\n    private ListNode add(ListNode l1, ListNode l2, int carry) {\n        if (l1 == null && l2 == null && carry == 0) return null;\n        int sum = (l1 != null ? l1.val : 0) + (l2 != null ? l2.val : 0) + carry;\n        ListNode node = new ListNode(sum % 10);\n        node.next = add(l1 != null ? l1.next : null, l2 != null ? l2.next : null, sum / 10);\n        return node;\n    }\n}"
+      }
+    },
+    {
+      "id": "optimal-iterative",
+      "name": "Digit by Digit (Loop)",
+      "intuition": "Walk through both lists once from start to finish, adding the two current digits plus any carry from the previous step. Uses a simple loop with no extra memory beyond the answer list itself.",
+      "timeComplexity": "O(max(m, n))",
+      "spaceComplexity": "O(1)",
+      "videoStart": 240,
+      "code": {
+        "python": "def addTwoNumbers(l1, l2):\n    dummy = cur = ListNode(0)\n    carry = 0\n    while l1 or l2 or carry:\n        v1 = l1.val if l1 else 0\n        v2 = l2.val if l2 else 0\n        total = v1 + v2 + carry\n        carry = total // 10\n        cur.next = ListNode(total % 10)\n        cur = cur.next\n        l1 = l1.next if l1 else None\n        l2 = l2.next if l2 else None\n    return dummy.next",
+        "c": "struct ListNode* addTwoNumbers(struct ListNode* l1, struct ListNode* l2) {\n    struct ListNode dummy = {0, NULL}, *cur = &dummy;\n    int carry = 0;\n    while (l1 || l2 || carry) {\n        int sum = (l1 ? l1->val : 0) + (l2 ? l2->val : 0) + carry;\n        carry = sum / 10;\n        cur->next = malloc(sizeof(struct ListNode));\n        cur = cur->next;\n        cur->val = sum % 10;\n        cur->next = NULL;\n        if (l1) l1 = l1->next;\n        if (l2) l2 = l2->next;\n    }\n    return dummy.next;\n}",
+        "cpp": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        ListNode dummy(0), *cur = &dummy;\n        int carry = 0;\n        while (l1 || l2 || carry) {\n            int sum = (l1 ? l1->val : 0) + (l2 ? l2->val : 0) + carry;\n            carry = sum / 10;\n            cur->next = new ListNode(sum % 10);\n            cur = cur->next;\n            if (l1) l1 = l1->next;\n            if (l2) l2 = l2->next;\n        }\n        return dummy.next;\n    }\n};",
+        "java": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(0), cur = dummy;\n        int carry = 0;\n        while (l1 != null || l2 != null || carry != 0) {\n            int sum = (l1 != null ? l1.val : 0) + (l2 != null ? l2.val : 0) + carry;\n            carry = sum / 10;\n            cur.next = new ListNode(sum % 10);\n            cur = cur.next;\n            if (l1 != null) l1 = l1.next;\n            if (l2 != null) l2 = l2.next;\n        }\n        return dummy.next;\n    }\n}"
+      }
+    }
+  ]
+}
