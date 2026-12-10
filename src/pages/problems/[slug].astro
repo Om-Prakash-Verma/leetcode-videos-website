@@ -73,10 +73,11 @@ const optimal = data.approaches[data.approaches.length - 1];
       </div>
     </header>
 
-    <!-- Primary Interactive Workspace: Code + Dry-Run Side by Side -->
+    <!-- Balanced 2-Column Workspace: eliminates vertical gaps between rows -->
     <div class="workspace-grid">
       <div class="workspace-col">
         <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
+        <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
       </div>
 
       <div class="workspace-col">
@@ -86,16 +87,7 @@ const optimal = data.approaches[data.approaches.length - 1];
           defaultNums={data.defaultInput.nums}
           defaultTarget={data.defaultInput.target}
         />
-      </div>
-    </div>
 
-    <!-- Video Explanation + Key Takeaways & Approaches Side by Side -->
-    <div class="workspace-grid">
-      <div class="workspace-col">
-        <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
-      </div>
-
-      <div class="workspace-col">
         <section
           class="card"
           style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
