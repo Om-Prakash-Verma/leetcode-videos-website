@@ -1,436 +1,274 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const problems = (await getCollection('problems')).sort((a, b) => a.data.number - b.data.number);
 ---
 
-<BaseLayout
-  title="LeetCodeLearn — Master LeetCode One Problem at a Time"
-  description="Master LeetCode one problem at a time — easy-to-understand explanations, visual solutions, and clean code."
-  activeNav="home"
->
-  <div style="display: grid; gap: 1.65rem;">
+<BaseLayout title="LeetCodeLearn — Understand Coding Problems Step by Step">
+  <div style="display: grid; gap: 1.5rem;">
+    <!-- 1. Hero: What This Website Is About -->
+    <section id="what-it-is" class="hero-card">
+      <div style="display: grid; gap: 1rem;">
+        <div>
+          <span class="badge accent">Plain-English Coding Prep</span>
+        </div>
 
-      <section class="home-hero">
-        <div class="home-hero-copy">
-          <h1 class="home-h1">
-            Master <span style="color: var(--indigo);">LeetCode</span><br />
-            One Problem at a Time
-          </h1>
-          <p style="margin: 0; color: var(--muted); font-size: 1.04rem; max-width: 50ch;">
-            Easy-to-understand explanations, visual solutions and clean code — all in one place!
+        <h1 style="margin: 0; font-size: clamp(1.95rem, 3.8vw, 3.1rem); line-height: 1.12;">
+          Understand <span style="color: var(--indigo);">LeetCode</span>,<br />
+          Don't Just Memorize It
+        </h1>
+
+        <p style="margin: 0; color: var(--muted); font-size: 1.05rem; max-width: 58ch;">
+          Most coding sites throw a single complex solution at you with zero explanation.
+          <strong>LeetCodeLearn</strong> walks you through every problem in simple English—showing how to go from a
+          basic first idea to the fastest answer, with video walkthroughs and step-by-step visual dry-runs.
+        </p>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-top: 0.25rem;">
+          <a href="#how-it-helps" class="btn active" style="display: inline-flex; align-items: center; text-decoration: none;">
+            See How It Helps ↓
+          </a>
+          <a href="#three-step-method" class="clay-pill" style="text-decoration: none;">
+            Explore the 3-Step Method →
+          </a>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.25rem;">
+          <span class="badge Easy">✓ Beginner-Friendly English</span>
+          <span class="badge">Python · C · C++ · Java</span>
+          <span class="badge Medium">Brute Force → Better → Optimal</span>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-visual-inner">
+          <img
+            src="/images/hero-coder.jpg"
+            alt="Student learning coding solutions step by step"
+            class="hero-avatar"
+            width="180"
+            height="180"
+          />
+          <div style="display: grid; gap: 0.6rem; flex: 1; min-width: 210px;">
+            <div class="clay-well" style="background: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+              <span class="badge accent">1</span>
+              <span style="font-weight: 700; font-size: 0.88rem;">Plain-English Idea First</span>
+            </div>
+            <div class="clay-well" style="background: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+              <span class="badge Medium">2</span>
+              <span style="font-weight: 700; font-size: 0.88rem;">Watch Every Step Visually</span>
+            </div>
+            <div class="clay-well" style="background: #ffffff; display: flex; align-items: center; gap: 0.6rem;">
+              <span class="badge Easy">3</span>
+              <span style="font-weight: 700; font-size: 0.88rem;">Clean Code in 4 Languages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How It Helps You -->
+    <section id="how-it-helps" style="display: grid; gap: 1rem;">
+      <div>
+        <h2 style="margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.75rem);">How This Website Helps You</h2>
+        <p style="margin: 0.25rem 0 0; color: var(--muted);">
+          Everything on one screen—designed so you actually understand what the code is doing and why.
+        </p>
+      </div>
+
+      <div class="info-grid-4">
+        <div class="card" style="display: grid; gap: 0.55rem; align-content: start;">
+          <span class="feat-pill" style="background: var(--indigo-soft); color: var(--indigo);">1. Progression</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Never Stuck on Day One</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+            See the simple starter idea first, learn why it slows down on big inputs, and smoothly level up to the best approach.
           </p>
+        </div>
 
-          <form
-            id="home-search-form"
-            class="home-search-bar"
-            onsubmit="event.preventDefault();"
-          >
-            <input
-              id="home-search-input"
-              type="search"
-              placeholder="🔍  Search problems (e.g. Two Sum, Palindrome...)"
-              aria-label="Search for a problem"
-              style="flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--font-sans); font-size: 0.94rem; color: var(--ink); outline: none; padding: 0.4rem 0.6rem;"
-            />
-            <button type="submit" class="btn active" style="border-radius: 999px; padding: 0.5rem 1.15rem;">
-              Search →
-            </button>
-          </form>
+        <div class="card" style="display: grid; gap: 0.55rem; align-content: start;">
+          <span class="feat-pill" style="background: var(--mint-soft); color: var(--mint);">2. Interactive</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Watch Loops Run Step by Step</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+            Our Interactive Dry-Run lets you test your own numbers, click forward or back, and read plain-English notes for every single step.
+          </p>
+        </div>
 
-          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted);">
-            <span>🔥 <strong>Trending:</strong></span>
-            <a href="/problems/two-sum" style="color: var(--ink); font-weight: 600;">Two Sum</a>
-            <span>·</span>
-            <a href="/problems/palindrome-number" style="color: var(--ink); font-weight: 600;">Palindrome Number</a>
-            <span>·</span>
-            <a href="/problems/longest-substring-without-repeating-characters" style="color: var(--ink); font-weight: 600;">
-              Longest Substring Without Repeating Characters
-            </a>
+        <div class="card" style="display: grid; gap: 0.55rem; align-content: start;">
+          <span class="feat-pill" style="background: var(--amber-soft); color: var(--amber);">3. Visual Video</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Video &amp; Code Side by Side</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+            Jump straight to the exact minute in the video explanation for any approach—right next to the code and dry-run.
+          </p>
+        </div>
+
+        <div class="card" style="display: grid; gap: 0.55rem; align-content: start;">
+          <span class="feat-pill" style="background: var(--coral-soft); color: var(--coral);">4. Multi-Language</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Learn in Your Favorite Language</h3>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+            Switch between Python, C, C++, and Java with one click—and your choice stays saved as you study.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The 3-Step Method -->
+    <section
+      id="three-step-method"
+      class="card"
+      style="background: linear-gradient(135deg, #fffaf0 0%, #f4f0ff 100%); display: grid; gap: 1rem;"
+    >
+      <div>
+        <h2 style="margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.75rem);">Every Problem, 3 Clear Methods</h2>
+        <p style="margin: 0.25rem 0 0; color: var(--muted);">
+          Real interviews aren't about magically knowing the trick—they're about showing how you improve a solution.
+        </p>
+      </div>
+
+      <div class="info-grid-3">
+        <div class="card" style="display: grid; gap: 0.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 1.02rem;">1. Brute Force</strong>
+            <span class="badge">Starter Idea</span>
+          </div>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+            The most natural, straightforward way to solve the problem. Great for making sure you understand the question before optimizing.
+          </p>
+        </div>
+
+        <div class="card" style="display: grid; gap: 0.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 1.02rem;">2. Better Approach</strong>
+            <span class="badge Medium">Faster</span>
+          </div>
+          <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+            We spot repeated work in the starter method and trim it down—teaching you how to recognize patterns that save time.
+          </p>
+        </div>
+
+        <div class="card" style="display: grid; gap: 0.5rem; background: linear-gradient(145deg, #f3fff8 0%, #dcfce7 100%);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 1.02rem;">3. Optimal Solution</strong>
+            <span class="badge Easy">★ Interview Ready</span>
+          </div>
+          <p style="margin: 0; color: var(--ink); font-size: 0.9rem;">
+            The cleanest, fastest solution with clear speed &amp; memory trade-offs explained in everyday language.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Who It's For & Quick Answers -->
+    <section id="who-its-for" class="workspace-grid">
+      <div class="card" style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.8rem; align-content: start;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <img src="/images/trophy.jpg" alt="" width="56" height="56" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; box-shadow: var(--clay-btn-shadow);" />
+          <div>
+            <h2 style="margin: 0; font-size: 1.2rem;">Who Is This For?</h2>
+            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">Built for clarity at every stage</p>
           </div>
         </div>
 
-        <div class="home-hero-art">
-          <div class="home-clay-scene">
-            <div class="scene-code-card">
-              <div style="display:flex;gap:5px;margin-bottom:6px;">
-                <span style="width:8px;height:8px;border-radius:999px;background:#ff5f56;"></span>
-                <span style="width:8px;height:8px;border-radius:999px;background:#ffbd2e;"></span>
-                <span style="width:8px;height:8px;border-radius:999px;background:#27c93f;"></span>
-              </div>
-              <div>def solve(nums):</div>
-              <div style="color:#a5b4fc;">  seen = &#123;&#125;</div>
-              <div style="color:#34d399;">  return [i, j]</div>
-            </div>
-
-            <img
-              src="/images/hero-coder.jpg"
-              alt="Developer learning LeetCode"
-              class="scene-coder-img"
-              width="210"
-              height="210"
-            />
-
-            <div class="scene-right-stack">
-              <div class="scene-checklist">
-                <div class="check-row"><span class="check-dot">✓</span> Understand</div>
-                <div class="check-row"><span class="check-dot">✓</span> Visualize</div>
-                <div class="check-row"><span class="check-dot">✓</span> Solve</div>
-              </div>
-              <img
-                src="/images/trophy.jpg"
-                alt=""
-                class="scene-trophy-img"
-                width="92"
-                height="92"
-              />
-            </div>
-          </div>
+        <div class="clay-well" style="background: rgba(255,255,255,0.82); display: grid; gap: 0.2rem;">
+          <strong>Beginners</strong>
+          <span style="font-size: 0.88rem; color: var(--muted);">No confusing math jargon—every step reads like a human explaining it beside you.</span>
         </div>
-      </section>
+        <div class="clay-well" style="background: rgba(255,255,255,0.82); display: grid; gap: 0.2rem;">
+          <strong>Visual Learners</strong>
+          <span style="font-size: 0.88rem; color: var(--muted);">See pointers, windows, and notebooks update live instead of tracing loops in your head.</span>
+        </div>
+        <div class="clay-well" style="background: rgba(255,255,255,0.82); display: grid; gap: 0.2rem;">
+          <strong>Interview Preppers</strong>
+          <span style="font-size: 0.88rem; color: var(--muted);">Practice explaining Brute Force → Better → Optimal clearly out loud.</span>
+        </div>
+      </div>
 
-      <section id="features" class="home-features">
-        <a href="/problems/two-sum" class="card home-feature-card">
-          <span class="feat-icon" style="background: linear-gradient(135deg, #7c6dff, #635bff); color: #fff;">▶</span>
-          <div>
-            <div class="feat-title">Video Explanations</div>
-            <div class="feat-sub">Step-by-step problem walkthroughs with clear visuals.</div>
-          </div>
-          <span style="color: var(--indigo); font-weight: 700;">→</span>
-        </a>
+      <div id="faq" class="card" style="display: grid; gap: 0.8rem; align-content: start;">
+        <h2 style="margin: 0; font-size: 1.2rem;">Quick Answers</h2>
 
-        <a href="/problems/two-sum" class="card home-feature-card">
-          <span class="feat-icon" style="background: var(--mint-soft); color: var(--mint);">&lt;/&gt;</span>
-          <div>
-            <div class="feat-title">Clean Solutions</div>
-            <div class="feat-sub">Optimized code in Python, C, C++, and Java.</div>
-          </div>
-          <span style="color: var(--indigo); font-weight: 700;">→</span>
-        </a>
-
-        <a href="/problems/two-sum#interactive-dry-run" class="card home-feature-card">
-          <span class="feat-icon" style="background: var(--amber-soft); color: var(--amber);">lll</span>
-          <div>
-            <div class="feat-title">Interactive Visualizer</div>
-            <div class="feat-sub">See how the solution works with step-by-step execution.</div>
-          </div>
-          <span style="color: var(--indigo); font-weight: 700;">→</span>
-        </a>
-
-        <a href="#popular-problems" class="card home-feature-card">
-          <span class="feat-icon" style="background: var(--coral-soft); color: var(--coral);">🏆</span>
-          <div>
-            <div class="feat-title">Multiple Approaches</div>
-            <div class="feat-sub">Compare Brute Force to Optimal side by side.</div>
-          </div>
-          <span style="color: var(--indigo); font-weight: 700;">→</span>
-        </a>
-      </section>
-
-      <section id="popular-problems" style="display: grid; gap: 1rem;">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
-          <div>
-            <h2 style="margin: 0; font-size: 1.45rem; display: flex; align-items: center; gap: 0.45rem;">
-              <span style="color: var(--indigo);">★</span> Popular Problems
-            </h2>
-            <p style="margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem;">
-              Start with these frequently asked LeetCode problems
-            </p>
-          </div>
-          <button id="show-all-btn" class="clay-pill" type="button" style="border: none; cursor: pointer;">
-            View All Problems →
-          </button>
+        <div class="clay-well" style="display: grid; gap: 0.25rem;">
+          <strong>Why show Brute Force if it's slower?</strong>
+          <span style="font-size: 0.88rem; color: var(--muted);">
+            Understanding the slow solution makes the fast trick click instantly—and interviewers love seeing how you improve your first idea.
+          </span>
         </div>
 
-        <div id="problem-list" class="home-problems-grid">
-          {problems.map((p) => (
-            <a
-              href={`/problems/${p.id}`}
-              class="card problem-row home-problem-card"
-              data-title={p.data.title.toLowerCase()}
-              data-topics={p.data.topics.join(' ').toLowerCase()}
-              data-difficulty={p.data.difficulty}
-            >
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
-                <span class={`badge ${p.data.difficulty}`}>{p.data.difficulty}</span>
-                <span class="badge accent">{p.data.optimalComplexity}</span>
-              </div>
-              <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink);">
-                {p.data.title}
-              </div>
-              <div style="font-size: 0.85rem; color: var(--muted); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
-                {p.data.summary}
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">
-                <span style="font-size: 0.78rem; font-weight: 600; color: var(--muted);">
-                  {p.data.approaches.length} approach{p.data.approaches.length === 1 ? '' : 'es'}
-                </span>
-                <span style="color: var(--indigo); font-weight: 700;">→</span>
-              </div>
-            </a>
-          ))}
+        <div class="clay-well" style="display: grid; gap: 0.25rem;">
+          <strong>Which programming languages are supported?</strong>
+          <span style="font-size: 0.88rem; color: var(--muted);">
+            Every problem includes clean, ready-to-read solutions in Python, C, C++, and Java.
+          </span>
         </div>
-      </section>
-    </div>
 
-    <style>
-      .home-shell {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 1rem clamp(0.85rem, 2.5vw, 2.25rem) 3.5rem;
-        display: grid;
-        gap: 1.65rem;
+        <div class="clay-well" style="display: grid; gap: 0.25rem;">
+          <strong>Do I need to install anything?</strong>
+          <span style="font-size: 0.88rem; color: var(--muted);">
+            Nope—videos, code, complexity breakdowns, and interactive dry-runs all run right here in your browser on desktop or phone.
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .hero-card {
+      background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 55%, #fff6e5 100%);
+      border-radius: 28px;
+      padding: clamp(1.25rem, 3vw, 2.25rem);
+      box-shadow: var(--clay-shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-card {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       }
+    }
 
-      .home-topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.85rem;
-        flex-wrap: wrap;
-      }
+    .hero-showcase {
+      background: linear-gradient(145deg, #ede7ff 0%, #fff2d6 100%);
+      border-radius: 24px;
+      padding: 1.25rem;
+      box-shadow: var(--clay-inset);
+    }
 
-      .home-nav-pill {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        background: var(--surface);
-        padding: 0.5rem 0.9rem;
-        border-radius: 999px;
-        box-shadow: var(--clay-shadow);
-        min-width: 0;
-        flex-wrap: wrap;
-      }
+    .hero-visual-inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
 
-      .home-nav-links {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        flex-wrap: wrap;
-      }
+    .hero-avatar {
+      width: 155px;
+      height: 155px;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--clay-shadow);
+    }
 
-      .home-link {
-        padding: 0.4rem 0.8rem;
-        border-radius: 999px;
-        color: var(--ink);
-        font-weight: 600;
-        font-size: 0.88rem;
-      }
+    .info-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1rem;
+    }
 
-      .home-link:hover {
-        background: var(--surface-tint);
-        text-decoration: none;
-      }
+    .info-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
 
-      .home-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.5rem;
-        align-items: center;
-      }
-
-      @media (min-width: 960px) {
-        .home-hero {
-          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        }
-      }
-
-      .home-hero-copy {
-        display: grid;
-        gap: 1rem;
-      }
-
-      .home-h1 {
-        margin: 0;
-        font-size: clamp(2rem, 4vw, 3.15rem);
-        line-height: 1.1;
-      }
-
-      .home-search-bar {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: var(--surface);
-        padding: 0.4rem 0.45rem 0.4rem 0.85rem;
-        border-radius: 999px;
-        box-shadow: var(--clay-shadow);
-        max-width: 560px;
-      }
-
-      .home-hero-art {
-        display: flex;
-        justify-content: center;
-      }
-
-      .home-clay-scene {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.9rem;
-        flex-wrap: wrap;
-        padding: 1.25rem;
-        border-radius: 30px;
-        background: linear-gradient(145deg, #ede7ff 0%, #fff4dc 100%);
-        box-shadow: var(--clay-shadow);
-      }
-
-      .scene-coder-img {
-        width: 190px;
-        height: 190px;
-        border-radius: 26px;
-        object-fit: cover;
-        box-shadow: var(--clay-shadow);
-      }
-
-      .scene-code-card {
-        background: #1b1e2e;
-        color: #eef2ff;
-        padding: 0.8rem 0.95rem;
-        border-radius: 18px;
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        line-height: 1.5;
-        box-shadow: var(--clay-shadow);
-        transform: rotate(-3deg);
-      }
-
-      .scene-right-stack {
-        display: grid;
-        gap: 0.75rem;
-        justify-items: center;
-      }
-
-      .scene-checklist {
-        background: #ffffff;
-        padding: 0.7rem 0.9rem;
-        border-radius: 18px;
-        box-shadow: var(--clay-shadow);
-        display: grid;
-        gap: 0.35rem;
-        font-size: 0.82rem;
-        font-weight: 700;
-        transform: rotate(2deg);
-      }
-
-      .check-row {
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-      }
-
-      .check-dot {
-        width: 20px;
-        height: 20px;
-        border-radius: 999px;
-        background: var(--mint-bright);
-        color: #fff;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.7rem;
-      }
-
-      .scene-trophy-img {
-        width: 86px;
-        height: 86px;
-        border-radius: 20px;
-        object-fit: cover;
-        box-shadow: var(--clay-shadow);
-      }
-
-      .home-features {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-        gap: 1rem;
-      }
-
-      .home-feature-card {
-        display: flex;
-        align-items: center;
-        gap: 0.85rem;
-        color: inherit;
-        text-decoration: none;
-        padding: 1rem 1.1rem;
-      }
-
-      .home-feature-card:hover {
-        text-decoration: none;
-        transform: translateY(-2px);
-      }
-
-      .feat-icon {
-        width: 44px;
-        height: 44px;
-        flex-shrink: 0;
-        border-radius: 14px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 0.95rem;
-        box-shadow: var(--clay-btn-shadow);
-      }
-
-      .feat-title {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 0.98rem;
-      }
-
-      .feat-sub {
-        font-size: 0.8rem;
-        color: var(--muted);
-      }
-
-      .home-problems-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-        gap: 1rem;
-      }
-
-      .home-problem-card {
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .home-problem-card:hover {
-        text-decoration: none;
-      }
-    </style>
-
-    <script>
-      const input = document.getElementById('home-search-input') as HTMLInputElement | null;
-      const showAllBtn = document.getElementById('show-all-btn');
-      const cards = Array.from(document.querySelectorAll<HTMLElement>('.home-problem-card'));
-
-      const params = new URLSearchParams(window.location.search);
-      const initialQ = params.get('q') ?? '';
-      const initialDiff = params.get('difficulty') ?? '';
-      if (input && initialQ) input.value = initialQ;
-
-      function applyFilter(diffFilter = initialDiff) {
-        const q = (input?.value ?? '').trim().toLowerCase();
-        for (const card of cards) {
-          const matchesQ =
-            !q ||
-            (card.dataset.title ?? '').includes(q) ||
-            (card.dataset.topics ?? '').includes(q);
-          const matchesD = !diffFilter || card.dataset.difficulty === diffFilter;
-          card.style.display = matchesQ && matchesD ? 'flex' : 'none';
-        }
-      }
-
-      applyFilter();
-      input?.addEventListener('input', () => applyFilter(''));
-      showAllBtn?.addEventListener('click', () => {
-        if (input) input.value = '';
-        applyFilter('');
-      });
-    </script>
+    .feat-pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--clay-btn-shadow);
+    }
+  </style>
 </BaseLayout>
