@@ -5,12 +5,14 @@ interface Props {
   title: string;
   description?: string;
   activeNav?: 'home' | 'problems' | 'solutions' | 'topics';
+  breadcrumb?: string[];
 }
 
 const {
   title,
   description = 'Multi-approach LeetCode explanations with video walkthroughs and interactive dry-runs.',
   activeNav = 'problems',
+  breadcrumb = [],
 } = Astro.props;
 ---
 
@@ -32,10 +34,17 @@ const {
     <div class="site-shell">
       <header class="home-topbar">
         <div class="home-nav-pill">
-          <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
-            <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
-            <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
-          </a>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/" class="brand" style="color: var(--ink); flex-direction: row;">
+              <span class="brand-dot" aria-hidden="true">&lt;/&gt;</span>
+              <span>LeetCode<span style="color: var(--indigo);">Learn</span></span>
+            </a>
+            {breadcrumb.length > 0 && (
+              <span style="font-size: 0.82rem; color: var(--muted); font-weight: 600;">
+                / {breadcrumb.join(' / ')}
+              </span>
+            )}
+          </div>
 
           <nav class="home-nav-links" aria-label="Primary">
             <a href="/" class={activeNav === 'home' ? 'clay-pill primary' : 'home-link'}>Home</a>
@@ -43,6 +52,19 @@ const {
             <a href="/problems/two-sum" class={activeNav === 'solutions' ? 'clay-pill primary' : 'home-link'}>Solutions</a>
             <a href="/#features" class={activeNav === 'topics' ? 'clay-pill primary' : 'home-link'}>Topics</a>
           </nav>
+
+          {activeNav !== 'home' && (
+            <form action="/" method="get" style="display: flex; align-items: center;">
+              <input
+                name="q"
+                type="search"
+                placeholder="🔍 Search problems..."
+                aria-label="Search problems"
+                class="clay-input"
+                style="min-height: 36px; padding: 0.3rem 0.8rem; font-size: 0.82rem; width: 185px;"
+              />
+            </form>
+          )}
         </div>
 
         <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">

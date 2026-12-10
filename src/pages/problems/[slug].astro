@@ -23,12 +23,15 @@ const chapters = data.approaches
     label: a.name,
     start: a.videoStart!,
   }));
+
+const optimal = data.approaches[data.approaches.length - 1];
 ---
 
 <BaseLayout
-  title={`${data.number}. ${data.title} — LeetCodeLearn`}
+  title={`#${data.number} · ${data.title} — LeetCodeLearn`}
   description={data.summary}
   activeNav="solutions"
+  breadcrumb={['Problems', data.topics[0] ?? 'Algorithms', `#${data.number}`]}
 >
   <a
     slot="topbar-actions"
@@ -41,26 +44,29 @@ const chapters = data.approaches
     LeetCode ↗
   </a>
 
-  <div style="display: grid; gap: 1rem;">
-    <!-- Compact Problem Header Bar -->
+  <div style="display: grid; gap: 1.15rem;">
+    <!-- Structured Clay Problem Header -->
     <header
       class="card"
-      style="padding: 0.95rem 1.25rem; background: linear-gradient(105deg, #fffaf0 0%, #fff4db 60%, #ebe6ff 100%); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;"
+      style="padding: 1rem 1.25rem; background: linear-gradient(105deg, #fffaf0 0%, #fff4db 60%, #ebe6ff 100%); display: grid; gap: 0.55rem;"
     >
-      <div style="display: grid; gap: 0.35rem; min-width: 0; flex: 1 1 320px;">
-        <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
-          <h1 style="margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.65rem);">
-            {data.number}. {data.title}
-          </h1>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+        <h1 style="margin: 0; font-size: clamp(1.3rem, 2.3vw, 1.7rem);">
+          #{data.number} · {data.title}
+        </h1>
+
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
           <span class={`badge ${data.difficulty}`}>{data.difficulty}</span>
-          <span class="badge accent">{data.optimalComplexity}</span>
+          <span class="badge accent">{data.optimalComplexity} Time</span>
+          {optimal && <span class="badge">{optimal.spaceComplexity} Space</span>}
         </div>
-        <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
-          {data.summary}
-        </p>
       </div>
 
-      <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+      <p style="margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 85ch;">
+        {data.summary}
+      </p>
+
+      <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.1rem;">
         {data.topics.map((t) => (
           <span class="badge">{t}</span>
         ))}
@@ -83,7 +89,7 @@ const chapters = data.approaches
       </div>
     </div>
 
-    <!-- Video Explanation + Key Takeaways Side by Side -->
+    <!-- Video Explanation + Key Takeaways & Approaches Side by Side -->
     <div class="workspace-grid">
       <div class="workspace-col">
         <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
@@ -92,34 +98,45 @@ const chapters = data.approaches
       <div class="workspace-col">
         <section
           class="card"
-          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.75rem;"
+          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
         >
-          <h2 style="margin: 0; font-size: 1.08rem;">Key Takeaways</h2>
-          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; color: var(--ink); font-size: 0.92rem;">
+          <h2 style="margin: 0; font-size: 1.05rem;">💡 Key Takeaways</h2>
+          <div style="display: grid; gap: 0.5rem;">
             {data.takeaways.map((item) => (
-              <li>{item}</li>
+              <div
+                class="clay-well"
+                style="background: rgba(255,255,255,0.78); font-size: 0.9rem; color: var(--ink);"
+              >
+                • {item}
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section
           class="card"
           style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.65rem;"
         >
-          <h2 style="margin: 0; font-size: 1.08rem;">Approaches at a Glance</h2>
+          <h2 style="margin: 0; font-size: 1.05rem;">⇄ Approaches at a Glance</h2>
           <div style="display: grid; gap: 0.5rem;">
-            {data.approaches.map((a, idx) => (
-              <div
-                class="clay-well"
-                style="background: rgba(255,255,255,0.75); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;"
-              >
-                <strong style="font-size: 0.88rem;">{idx + 1}. {a.name}</strong>
-                <div style="display: flex; gap: 0.35rem;">
-                  <span class="badge accent">Time: {a.timeComplexity}</span>
-                  <span class="badge">Space: {a.spaceComplexity}</span>
+            {data.approaches.map((a, idx) => {
+              const isOptimal = idx === data.approaches.length - 1;
+              return (
+                <div
+                  class="clay-well"
+                  style="background: rgba(255,255,255,0.78); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;"
+                >
+                  <strong style="font-size: 0.88rem;">{idx + 1}. {a.name}</strong>
+                  <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                    <span class="badge accent">Time: {a.timeComplexity}</span>
+                    <span class="badge">Space: {a.spaceComplexity}</span>
+                    <span class={`badge ${isOptimal ? 'Easy' : ''}`}>
+                      {isOptimal ? 'Optimal' : 'Baseline'}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>

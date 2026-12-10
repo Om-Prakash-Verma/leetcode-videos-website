@@ -28,7 +28,7 @@ export default function ApproachExplorer({
   approaches: Approach[];
   takeaways?: string[];
 }) {
-  const [tab, setTab] = useState<'solution' | 'complexity'>('solution');
+  const [tab, setTab] = useState<'solution' | 'complexity' | 'notes'>('solution');
   const [activeApproachId, setActiveApproachId] = useState(approaches[0]?.id ?? '');
   const [lang, setLang] = useState<Language>('python');
   const [copied, setCopied] = useState(false);
@@ -99,6 +99,12 @@ export default function ApproachExplorer({
           >
             📊 Complexity
           </button>
+          <button
+            className={`btn ${tab === 'notes' ? 'active' : ''}`}
+            onClick={() => setTab('notes')}
+          >
+            📝 Notes
+          </button>
         </div>
 
         <button className="btn" onClick={copyCode} style={{ fontSize: '0.82rem' }}>
@@ -107,49 +113,71 @@ export default function ApproachExplorer({
       </div>
 
       <div style={{ padding: '0.95rem 1rem 1.05rem', display: 'grid', gap: '0.8rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-            {approaches.map((a, idx) => (
-              <button
-                key={a.id}
-                className={`btn ${a.id === active.id ? 'active' : ''}`}
-                onClick={() => selectApproach(a.id)}
-                style={{ minHeight: '34px', padding: '0.3rem 0.75rem', fontSize: '0.8rem' }}
-              >
-                {idx + 1}. {a.name}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
-            {(Object.keys(LANG_LABELS) as Language[]).map((l) => (
-              <button
-                key={l}
-                className={`btn ${l === lang ? 'active' : ''}`}
-                onClick={() => selectLang(l)}
-                style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem' }}
-              >
-                {LANG_LABELS[l]}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {tab === 'solution' ? (
+        {tab === 'solution' && (
           <>
-            <pre className="code-shell">
-              <code>
-                {lines.map((line, i) => {
-                  const isActive = lang === 'python' && activeLine === i + 1;
-                  return (
-                    <span key={i} className={`code-line ${isActive ? 'active' : ''}`}>
-                      <span className="code-ln">{isActive ? '▶' : i + 1}</span>
-                      <span>{line || ' '}</span>
-                    </span>
-                  );
-                })}
-              </code>
-            </pre>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                {approaches.map((a, idx) => (
+                  <button
+                    key={a.id}
+                    className={`btn ${a.id === active.id ? 'active' : ''}`}
+                    onClick={() => selectApproach(a.id)}
+                    style={{ minHeight: '34px', padding: '0.3rem 0.75rem', fontSize: '0.8rem' }}
+                  >
+                    {idx + 1}. {a.name} ({a.timeComplexity})
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                {(Object.keys(LANG_LABELS) as Language[]).map((l) => (
+                  <button
+                    key={l}
+                    className={`btn ${l === lang ? 'active' : ''}`}
+                    onClick={() => selectLang(l)}
+                    style={{ minHeight: '34px', padding: '0.3rem 0.65rem', fontSize: '0.78rem' }}
+                  >
+                    {LANG_LABELS[l]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="code-shell" style={{ padding: 0, overflow: 'hidden' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '0.5rem 0.9rem',
+                  background: 'rgba(255,255,255,0.04)',
+                  borderBottom: '1px solid rgba(255,255,255,0.07)',
+                }}
+              >
+                <div style={{ display: 'flex', gap: '6px' }} aria-hidden="true">
+                  <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: '#ff5f56' }} />
+                  <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: '#ffbd2e' }} />
+                  <span style={{ width: '10px', height: '10px', borderRadius: '999px', background: '#27c93f' }} />
+                </div>
+                <span style={{ fontSize: '0.72rem', color: '#8f9bb3', fontWeight: 600 }}>
+                  {LANG_LABELS[lang]}
+                </span>
+              </div>
+
+              <pre style={{ margin: 0, padding: '0.85rem 1rem', overflowX: 'auto' }}>
+                <code>
+                  {lines.map((line, i) => {
+                    const isActive = lang === 'python' && activeLine === i + 1;
+                    return (
+                      <span key={i} className={`code-line ${isActive ? 'active' : ''}`}>
+                        <span className="code-ln">{isActive ? '▶' : i + 1}</span>
+                        <span>{line || ' '}</span>
+                      </span>
+                    );
+                  })}
+                </code>
+              </pre>
+            </div>
 
             <div
               className="clay-well"
@@ -172,38 +200,47 @@ export default function ApproachExplorer({
                     onClick={jumpVideo}
                     style={{ minHeight: '32px', padding: '0.25rem 0.65rem', fontSize: '0.78rem' }}
                   >
-                    Watch in Video
+                    ▶ Watch in Video
                   </button>
                 )}
               </div>
             </div>
           </>
-        ) : (
+        )}
+
+        {tab === 'complexity' && (
           <div style={{ display: 'grid', gap: '0.75rem' }}>
             {approaches.map((a, idx) => (
-              <div
-                key={a.id}
-                className="clay-well"
-                style={{ display: 'grid', gap: '0.35rem' }}
-              >
+              <div key={a.id} className="clay-well" style={{ display: 'grid', gap: '0.35rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <strong>{idx + 1}. {a.name}</strong>
+                  <strong>
+                    {idx + 1}. {a.name}
+                  </strong>
                   <div style={{ display: 'flex', gap: '0.4rem' }}>
                     <span className="badge accent">Time: {a.timeComplexity}</span>
                     <span className="badge">Space: {a.spaceComplexity}</span>
+                    <span className={`badge ${idx === approaches.length - 1 ? 'Easy' : ''}`}>
+                      {idx === approaches.length - 1 ? 'Optimal' : 'Baseline'}
+                    </span>
                   </div>
                 </div>
                 <div style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>{a.intuition}</div>
               </div>
             ))}
-            {takeaways.length > 0 && (
-              <div className="clay-well" style={{ background: 'var(--indigo-soft)' }}>
-                <strong style={{ fontSize: '0.9rem' }}>Key Takeaways</strong>
-                <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.15rem', fontSize: '0.86rem', display: 'grid', gap: '0.25rem' }}>
-                  {takeaways.map((t, i) => (
-                    <li key={i}>{t}</li>
-                  ))}
-                </ul>
+          </div>
+        )}
+
+        {tab === 'notes' && (
+          <div style={{ display: 'grid', gap: '0.6rem' }}>
+            {takeaways.length > 0 ? (
+              takeaways.map((t, i) => (
+                <div key={i} className="clay-well" style={{ fontSize: '0.9rem', color: 'var(--ink)' }}>
+                  • {t}
+                </div>
+              ))
+            ) : (
+              <div className="clay-well" style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>
+                No extra notes for this problem yet.
               </div>
             )}
           </div>
