@@ -4,7 +4,7 @@
   "difficulty": "Easy",
   "topics": ["Array", "Hash Table"],
   "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
-  "summary": "Given an integer array nums and an integer target, return the indices of the two numbers such that they add up to target. Exactly one valid answer exists, and you may not use the same element twice.",
+  "summary": "Find two numbers in a list that add up to a target number, and return their positions. There is always one exact answer, and you can't use the same item twice.",
   "youtubeId": "KLlXCFG5TnA",
   "optimalComplexity": "O(n)",
   "defaultInput": {
@@ -13,15 +13,15 @@
   },
   "exampleOutput": [0, 1],
   "takeaways": [
-    "Brute force checks all pairs in O(n²) time and O(1) space.",
-    "A Hash Map trades O(n) space to look up complements in O(1) time.",
-    "One-pass scan avoids using the same element twice."
+    "Checking every possible pair works, but gets slow on big lists.",
+    "Keeping a quick notebook (Hash Map) of numbers you've already seen lets you spot the missing partner in one quick pass.",
+    "You check the notebook before writing the current number down, so you never accidentally pair a number with itself."
   ],
   "approaches": [
     {
       "id": "brute-force",
-      "name": "Brute Force",
-      "intuition": "Check every pair (i, j) with j > i and return when nums[i] + nums[j] === target. Simple and uses zero extra space, but quadratic time.",
+      "name": "Try Every Pair",
+      "intuition": "Pick the first number and test it with every number after it until two of them add up to the target. Easy to understand and needs no extra memory, though it gets slow on large lists.",
       "timeComplexity": "O(n²)",
       "spaceComplexity": "O(1)",
       "videoStart": 0,
@@ -34,8 +34,8 @@
     },
     {
       "id": "hashmap",
-      "name": "One-Pass Hash Map",
-      "intuition": "As we scan left to right, we already know what complement (target - nums[i]) would complete the pair. Store each seen value's index in a hash map so complement lookup is O(1).",
+      "name": "Notebook (Hash Map)",
+      "intuition": "As you walk through the list, ask: 'What number do I need to reach the target?' If you've already written that missing number down in your notebook (Hash Map), you're done immediately!",
       "timeComplexity": "O(n)",
       "spaceComplexity": "O(n)",
       "videoStart": 120,

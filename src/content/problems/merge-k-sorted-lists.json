@@ -4,20 +4,20 @@
   "difficulty": "Medium",
   "topics": ["Linked List", "Heap", "Divide and Conquer"],
   "leetcodeUrl": "https://leetcode.com/problems/merge-k-sorted-lists/",
-  "summary": "Merge k sorted linked lists into one sorted linked list.",
+  "summary": "Combine several already-sorted lists into one single sorted list.",
   "youtubeId": "q5a5OiGbT6Q",
   "optimalComplexity": "O(n log k)",
   "defaultInput": { "nums": [1, 2, 3], "target": 3 },
   "exampleOutput": [1, 2, 3],
   "takeaways": [
-    "A min-heap of size k picks the next smallest node in O(log k).",
-    "Pairwise divide-and-conquer merging achieves O(n log k) time with O(1) extra heap space."
+    "Instead of merging lists one by one from the start, pair them up like a tournament bracket.",
+    "Each round cuts the number of remaining lists in half until only one sorted list is left."
   ],
   "approaches": [
     {
       "id": "divide-and-conquer",
-      "name": "Divide & Conquer",
-      "intuition": "Merge pairs of lists in log(k) rounds, doubling list size each round.",
+      "name": "Pair-Up Merge",
+      "intuition": "Merge lists two at a time in rounds—like a sports bracket—until all of them combine into one sorted list.",
       "timeComplexity": "O(n log k)",
       "spaceComplexity": "O(1)",
       "videoStart": 0,

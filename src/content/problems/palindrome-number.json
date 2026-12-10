@@ -4,20 +4,20 @@
   "difficulty": "Easy",
   "topics": ["Math"],
   "leetcodeUrl": "https://leetcode.com/problems/palindrome-number/",
-  "summary": "Check if an integer x reads the same backward as forward without converting it to a string.",
+  "summary": "Check if a number reads the exact same forwards and backwards (like 121) without turning it into text.",
   "youtubeId": "yubRKwixN-U",
   "optimalComplexity": "O(log n)",
   "defaultInput": { "nums": [1, 2, 1], "target": 121 },
   "exampleOutput": [1],
   "takeaways": [
-    "Negative numbers and multiples of 10 (except 0) are never palindromes.",
-    "Reversing only half the digits avoids integer overflow."
+    "Negative numbers (like -121) and numbers ending in 0 (except 0 itself) can never read the same backwards.",
+    "You only need to flip the second half of the digits and compare it with the first half."
   ],
   "approaches": [
     {
       "id": "reverse-half",
-      "name": "Reverse Half",
-      "intuition": "Reverse digits of the second half until reversed >= x, then compare x == reversed or x == reversed // 10.",
+      "name": "Flip Half the Digits",
+      "intuition": "Pull digits off the end one by one to build the flipped second half. Once the flipped half is at least as big as what's left, check if the two halves match.",
       "timeComplexity": "O(log10 n)",
       "spaceComplexity": "O(1)",
       "videoStart": 0,

@@ -4,20 +4,20 @@
   "difficulty": "Medium",
   "topics": ["String", "Sliding Window", "Hash Table"],
   "leetcodeUrl": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
-  "summary": "Find the length of the longest substring without duplicate characters.",
+  "summary": "Find the length of the longest stretch of letters in a word or text where no letter repeats.",
   "youtubeId": "wiGpQwVHdE0",
   "optimalComplexity": "O(n)",
   "defaultInput": { "nums": [1, 2, 3, 1], "target": 3 },
   "exampleOutput": [3],
   "takeaways": [
-    "Maintain a sliding window [left, right] with a set or last-seen index map.",
-    "Advance left past the previous occurrence whenever a duplicate appears."
+    "Think of a stretchy window moving across the text, remembering where each letter was last seen.",
+    "Whenever a letter repeats inside your window, slide the left side forward past the older copy."
   ],
   "approaches": [
     {
       "id": "sliding-window",
       "name": "Sliding Window",
-      "intuition": "Track the last index of each character; jump left to max(left, seen[ch] + 1) on repeats.",
+      "intuition": "Expand the window to the right one letter at a time. If you spot a repeat inside the window, jump the left edge just past the previous copy so every letter stays unique.",
       "timeComplexity": "O(n)",
       "spaceComplexity": "O(min(n, m))",
       "videoStart": 0,
