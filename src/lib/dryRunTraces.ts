@@ -62,9 +62,9 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
     frames.push({
       kind: 'array',
       items: nums,
-      vars: { target, n: nums.length },
+      vars: { target, count: nums.length },
       activeLine: 2,
-      note: `Initialize brute-force scan over ${nums.length} elements for target ${target}.`,
+      note: `Let's test pairs of numbers until two of them add up to ${target}.`,
     });
 
     for (let i = 0; i < nums.length; i++) {
@@ -79,15 +79,15 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
           activeLine: isMatch ? 6 : 5,
           status: isMatch ? 'match' : 'info',
           expression: {
-            label: 'Pair Sum Check',
+            label: 'Adding Pair',
             formula: `${nums[i]} + ${nums[j]} = ${sum}`,
-            outcome: isMatch ? `== ${target} ✓` : `!= ${target}`,
+            outcome: isMatch ? `Matches ${target} ✓` : `Not ${target}`,
             ok: isMatch,
           },
-          vars: { i, j, 'nums[i]': nums[i], 'nums[j]': nums[j], sum, target },
+          vars: { first: nums[i], second: nums[j], sum, target },
           note: isMatch
-            ? `Found it! nums[${i}] (${nums[i]}) + nums[${j}] (${nums[j]}) equals ${target}. Return [${i}, ${j}].`
-            : `Try pairing ${nums[i]} (at i=${i}) + ${nums[j]} (at j=${j}) = ${sum}. Not ${target}, so move j forward.`,
+            ? `Awesome! ${nums[i]} and ${nums[j]} add up to ${target}, so the answer is positions ${i} and ${j}.`
+            : `We added ${nums[i]} and ${nums[j]} to get ${sum}. That's not ${target}, so let's try the next number.`,
         });
         if (isMatch) return frames;
       }
@@ -98,7 +98,7 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
       activeLine: 7,
       status: 'warn',
       vars: { target },
-      note: 'No pair sums to target. Return [].',
+      note: `We checked every pair, and none of them added up to ${target}.`,
     });
     return frames;
   }
@@ -116,8 +116,8 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
     items: nums,
     mapEntries: [],
     activeLine: 2,
-    vars: { target, seen: '{}' },
-    note: `Initialize empty hash map seen = {} to store value → index.`,
+    vars: { target, saved: 0 },
+    note: `We'll keep a quick notebook of numbers we've seen so we can spot a match in one pass.`,
   });
 
   for (let i = 0; i < nums.length; i++) {
@@ -133,13 +133,13 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
         activeLine: 6,
         status: 'match',
         expression: {
-          label: 'Complement Lookup',
-          formula: `${target} - ${num} = ${comp}`,
-          outcome: `In seen[${comp}] = ${seen[comp]} ✓`,
+          label: 'Notebook Check',
+          formula: `Need ${comp} to make ${target}`,
+          outcome: `Found ${comp} at position ${seen[comp]} ✓`,
           ok: true,
         },
-        vars: { i, num, comp, 'seen[comp]': seen[comp], target },
-        note: `At i=${i} (${num}), we need ${comp}. It's already in seen at index ${seen[comp]}! Return [${seen[comp]}, ${i}].`,
+        vars: { current: num, needed: comp, foundAt: seen[comp], position: i },
+        note: `We're at ${num} (position ${i}) and need ${comp} to reach ${target} — and ${comp} is already in our notebook at position ${seen[comp]}! Answer: [${seen[comp]}, ${i}].`,
       });
       return frames;
     }
@@ -151,13 +151,13 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
       mapEntries: toEntries(),
       activeLine: 4,
       expression: {
-        label: 'Complement Lookup',
-        formula: `${target} - ${num} = ${comp}`,
-        outcome: `Not in seen → store ${num}:${i}`,
+        label: 'Notebook Check',
+        formula: `Need ${comp} to make ${target}`,
+        outcome: `Not saved yet → save ${num}`,
         ok: false,
       },
-      vars: { i, num, comp, target },
-      note: `At i=${i} (${num}), we need ${comp}, which isn't in seen yet. Save ${num} → ${i} and continue.`,
+      vars: { current: num, needed: comp, position: i, target },
+      note: `We're at ${num} (position ${i}) and need ${comp} to reach ${target}. We haven't seen ${comp} yet, so we save ${num} in our notebook.`,
     });
     seen[num] = i;
   }
@@ -169,7 +169,7 @@ function buildTwoSum(rawNums: string, rawTarget: string, mode: string): DryRunSt
     activeLine: 8,
     status: 'warn',
     vars: { target },
-    note: 'Scan complete — no valid pair found.',
+    note: `We reached the end and couldn't find two numbers that add up to ${target}.`,
   });
   return frames;
 }
@@ -188,8 +188,8 @@ function buildPalindrome(rawX: string): DryRunStep[] {
       vars: { x: xStart, rev: 0 },
       note:
         xStart < 0
-          ? `${xStart} < 0, so it cannot be a palindrome. Return False.`
-          : `${xStart} ends in 0 (and != 0), so it cannot be a palindrome. Return False.`,
+          ? `${xStart} is negative, so it can't read the same backwards.`
+          : `${xStart} ends in 0, so flipping it would start with 0 — not a palindrome.`,
     });
     return frames;
   }
@@ -201,8 +201,8 @@ function buildPalindrome(rawX: string): DryRunStep[] {
     xVal: x,
     revVal: rev,
     activeLine: 4,
-    vars: { x, rev },
-    note: `Start with x = ${x}, rev = 0. Reverse digits until rev >= x.`,
+    vars: { remaining: x, flipped: rev },
+    note: `Let's flip the second half of ${x} one digit at a time and see if both halves match.`,
   });
 
   while (x > rev) {
@@ -215,8 +215,8 @@ function buildPalindrome(rawX: string): DryRunStep[] {
       revVal: rev,
       poppedDigit: digit,
       activeLine: 6,
-      vars: { digit, x, rev },
-      note: `Pop last digit ${digit}: rev = ${rev}, remaining x = ${x}.`,
+      vars: { movedDigit: digit, remaining: x, flipped: rev },
+      note: `Moved the last digit (${digit}) into the flipped half. Remaining: ${x}, Flipped: ${rev}.`,
     });
   }
 
@@ -227,10 +227,10 @@ function buildPalindrome(rawX: string): DryRunStep[] {
     revVal: rev,
     activeLine: 8,
     status: ok ? 'match' : 'warn',
-    vars: { x, rev, 'rev//10': Math.trunc(rev / 10), result: String(ok) },
+    vars: { remaining: x, flipped: rev, isPalindrome: String(ok) },
     note: ok
-      ? `Compare halves: x (${x}) matches ${x === rev ? `rev (${rev})` : `rev // 10 (${Math.trunc(rev / 10)})`}. Return True!`
-      : `Compare halves: x (${x}) != rev (${rev}) and != rev // 10 (${Math.trunc(rev / 10)}). Return False.`,
+      ? `Both halves match! ${xStart} reads the same forwards and backwards.`
+      : `The two halves don't match, so ${xStart} is not a palindrome.`,
   });
   return frames;
 }
@@ -249,8 +249,8 @@ function buildSlidingWindow(rawStr: string): DryRunStep[] {
       windowRange: [0, -1],
       mapEntries: [],
       activeLine: 3,
-      vars: { left: 0, right: 0, best: 0 },
-      note: `Start sliding window on "${s}" with left = 0, best = 0.`,
+      vars: { bestLength: 0 },
+      note: `Let's slide a window across "${s}" and grow it as long as every letter inside is unique.`,
     },
   ];
 
@@ -289,10 +289,10 @@ function buildSlidingWindow(rawStr: string): DryRunStep[] {
         outcome: `best = ${best}`,
         ok: isNewBest,
       },
-      vars: { left, right, ch, window: s.slice(left, right + 1), len, best },
+      vars: { window: s.slice(left, right + 1), length: len, bestLength: best },
       note: jumped
-        ? `Duplicate '${ch}' inside window! Jump left → ${left}. Window "${s.slice(left, right + 1)}" (len=${len}).`
-        : `Add '${ch}' at right=${right}. Window "${s.slice(left, right + 1)}" (len=${len}${isNewBest ? ', new best!' : ''}).`,
+        ? `'${ch}' is already inside our window! Shrink from the left so every letter in "${s.slice(left, right + 1)}" stays unique.`
+        : `Added '${ch}' — all ${len} letters in "${s.slice(left, right + 1)}" are unique${isNewBest ? ' (new record!)' : '.'}`,
     });
   }
 
@@ -305,8 +305,8 @@ function buildSlidingWindow(rawStr: string): DryRunStep[] {
     foundIndices,
     activeLine: 9,
     status: 'match',
-    vars: { best, substring: s.slice(bestRange[0], bestRange[1] + 1) },
-    note: `Done! Longest unique substring "${s.slice(bestRange[0], bestRange[1] + 1)}" has length ${best}.`,
+    vars: { bestLength: best, longest: s.slice(bestRange[0], bestRange[1] + 1) },
+    note: `Finished! The longest stretch of unique letters is "${s.slice(bestRange[0], bestRange[1] + 1)}" (${best} letters).`,
   });
   return frames;
 }
@@ -337,7 +337,7 @@ function buildMergeKLists(rawLists: string): DryRunStep[] {
       lists: lists.map((l) => [...l]),
       activeLine: 4,
       vars: { k: lists.length, round: 0 },
-      note: `Start with ${lists.length} sorted linked lists. Merge them in pairs.`,
+      note: `We have ${lists.length} sorted lists. Let's combine them two at a time until only one sorted list remains.`,
     },
   ];
 
@@ -353,8 +353,8 @@ function buildMergeKLists(rawLists: string): DryRunStep[] {
           pairIndices: [i, i],
           merged: [...lists[i]],
           activeLine: 8,
-          vars: { round, carry: `[${lists[i].join('→')}]` },
-          note: `Round ${round}: list #${i + 1} has no pair, carry [${lists[i].join('→')}] forward.`,
+          vars: { round, carried: `[${lists[i].join(' → ')}]` },
+          note: `Round ${round}: List ${i + 1} has no partner yet, so we carry it straight to the next round.`,
         });
       } else {
         const merged = [...lists[i], ...lists[i + 1]].sort((a, b) => a - b);
@@ -366,8 +366,8 @@ function buildMergeKLists(rawLists: string): DryRunStep[] {
           merged,
           activeLine: 9,
           status: 'match',
-          vars: { round, pair: `#${i + 1} + #${i + 2}`, mergedLen: merged.length },
-          note: `Round ${round}: merge [${lists[i].join('→')}] & [${lists[i + 1].join('→')}] → [${merged.join('→')}].`,
+          vars: { round, combined: `List ${i + 1} + List ${i + 2}`, length: merged.length },
+          note: `Round ${round}: Combined List ${i + 1} and List ${i + 2} in sorted order → [${merged.join(' → ')}].`,
         });
       }
     }
@@ -381,8 +381,8 @@ function buildMergeKLists(rawLists: string): DryRunStep[] {
     merged: lists[0] ?? [],
     activeLine: 11,
     status: 'match',
-    vars: { totalNodes: (lists[0] ?? []).length },
-    note: `All lists merged into [${(lists[0] ?? []).join('→')}].`,
+    vars: { totalItems: (lists[0] ?? []).length },
+    note: `All done! Everything is merged into one sorted list: [${(lists[0] ?? []).join(' → ')}].`,
   });
   return frames;
 }

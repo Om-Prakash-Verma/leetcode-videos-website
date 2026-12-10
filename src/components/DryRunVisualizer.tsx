@@ -283,6 +283,7 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
                       {idx}
                     </span>
                     <div
+                      className={`dryrun-tile ${isFound ? 'is-match' : ''}`}
                       style={{
                         minWidth: '48px',
                         height: '48px',
@@ -297,13 +298,13 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
                         background: cellBg,
                         color: isFound || ptrs.length > 0 ? '#ffffff' : 'var(--ink)',
                         boxShadow: 'var(--clay-btn-shadow)',
-                        transform: isFound || ptrs.length > 0 ? 'translateY(-3px)' : 'none',
-                        transition: 'all 0.16s ease',
+                        transform: isFound || ptrs.length > 0 ? 'translateY(-4px) scale(1.05)' : 'none',
                       }}
                     >
                       {val}
                     </div>
                     <span
+                      className={ptrs.length > 0 ? 'dryrun-ptr' : ''}
                       style={{
                         fontSize: '0.74rem',
                         fontWeight: 800,
@@ -322,7 +323,8 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
 
           {frame.expression && (
             <div
-              className="card"
+              key={`expr-${step}`}
+              className="card dryrun-pop"
               style={{
                 padding: '0.7rem 0.95rem',
                 borderRadius: '18px',
@@ -465,14 +467,17 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
 
       {/* Step Explanation Banner */}
       <div
+        key={`note-${step}`}
+        className="dryrun-pop"
         style={{
           background: bannerBg,
           color: bannerColor,
-          padding: '0.7rem 1rem',
+          padding: '0.75rem 1.05rem',
           borderRadius: '16px',
           fontWeight: 600,
-          fontSize: '0.9rem',
+          fontSize: '0.92rem',
           boxShadow: 'var(--clay-btn-shadow)',
+          transition: 'background 0.25s ease, color 0.25s ease',
         }}
       >
         {frame.note}
