@@ -157,19 +157,41 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
   };
 
   return (
-    <div className="card" style={{ padding: '1rem', display: 'grid', gap: '0.85rem' }}>
+    <div className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
       <div
         style={{
-          position: 'relative',
-          aspectRatio: '16 / 9',
-          background: '#151821',
-          borderRadius: '18px',
-          overflow: 'hidden',
-          boxShadow: 'var(--clay-inset)',
+          background: 'linear-gradient(135deg, var(--indigo), var(--indigo-2))',
+          color: '#fff',
+          padding: '0.75rem 1.1rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.75rem',
         }}
       >
-        <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1rem' }}>
+          ▶ Watch the Explanation
+        </span>
+        {duration > 0 && (
+          <span style={{ fontSize: '0.82rem', fontWeight: 600, opacity: 0.92 }}>
+            {formatTime(duration)}
+          </span>
+        )}
       </div>
+
+      <div style={{ padding: '0.9rem', display: 'grid', gap: '0.8rem' }}>
+        <div
+          style={{
+            position: 'relative',
+            aspectRatio: '16 / 9',
+            background: '#151821',
+            borderRadius: '18px',
+            overflow: 'hidden',
+            boxShadow: 'var(--clay-inset)',
+          }}
+        >
+          <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
+        </div>
 
       <div className="clay-well" style={{ display: 'grid', gap: '0.65rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -227,6 +249,7 @@ export default function YouTubeCustomPlayer({ youtubeId, chapters }: Props) {
             ))}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

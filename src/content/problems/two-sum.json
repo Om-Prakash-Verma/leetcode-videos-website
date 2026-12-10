@@ -6,10 +6,17 @@
   "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
   "summary": "Given an integer array nums and an integer target, return the indices of the two numbers such that they add up to target. Exactly one valid answer exists, and you may not use the same element twice.",
   "youtubeId": "KLlXCFG5TnA",
+  "optimalComplexity": "O(n)",
   "defaultInput": {
     "nums": [2, 7, 11, 15],
     "target": 9
   },
+  "exampleOutput": [0, 1],
+  "takeaways": [
+    "Brute force checks all pairs in O(n²) time and O(1) space.",
+    "A Hash Map trades O(n) space to look up complements in O(1) time.",
+    "One-pass scan avoids using the same element twice."
+  ],
   "approaches": [
     {
       "id": "brute-force",

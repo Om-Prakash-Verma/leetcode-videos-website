@@ -91,6 +91,15 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
   }, [problemSlug, parsed, mode]);
 
   useEffect(() => {
+    const onApproachChange = (ev: Event) => {
+      const id = (ev as CustomEvent<{ id: string }>).detail?.id;
+      if (id === 'brute-force' || id === 'hashmap') setMode(id);
+    };
+    window.addEventListener('lc:approach-change', onApproachChange);
+    return () => window.removeEventListener('lc:approach-change', onApproachChange);
+  }, []);
+
+  useEffect(() => {
     setStep(0);
     setPlaying(false);
   }, [mode, numsInput, targetInput]);
@@ -108,9 +117,21 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
   const frame = frames[step] ?? frames[0];
 
   return (
-    <section className="card" style={{ display: 'grid', gap: '1rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.65rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Interactive Dry-Run</h2>
+    <section className="card" style={{ padding: 0, overflow: 'hidden', display: 'grid' }}>
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #e7fbf0 0%, #d4f5e4 100%)',
+          padding: '0.8rem 1.15rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '0.65rem',
+        }}
+      >
+        <h2 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--mint)' }}>
+          ⚡ Interactive Dry-Run
+        </h2>
         <div style={{ display: 'flex', gap: '0.45rem' }}>
           <button
             className={`btn ${mode === 'brute-force' ? 'active' : ''}`}
@@ -126,6 +147,8 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
           </button>
         </div>
       </div>
+
+      <div style={{ padding: '1.1rem', display: 'grid', gap: '0.95rem' }}>
 
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         <label style={{ display: 'grid', gap: '0.3rem', flex: '1 1 200px', minWidth: 0, fontSize: '0.82rem', fontWeight: 600, color: 'var(--muted)' }}>
@@ -222,6 +245,7 @@ export default function DryRunVisualizer({ problemSlug, defaultNums, defaultTarg
         <span style={{ marginLeft: 'auto', fontSize: '0.84rem', color: 'var(--muted)' }}>
           Step {step + 1} / {frames.length}
         </span>
+      </div>
       </div>
     </section>
   );

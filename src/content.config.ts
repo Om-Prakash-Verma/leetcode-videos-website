@@ -29,10 +29,13 @@ const problems = defineCollection({
     leetcodeUrl: z.string().url(),
     summary: z.string(),
     youtubeId: z.string(),
+    optimalComplexity: z.string(),
     defaultInput: z.object({
       nums: z.array(z.number()),
       target: z.number(),
     }),
+    exampleOutput: z.array(z.number()),
+    takeaways: z.array(z.string()),
     approaches: z.array(approachSchema).min(1),
   }),
 });

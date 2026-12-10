@@ -25,51 +25,118 @@ const chapters = data.approaches
   }));
 ---
 
-<BaseLayout title={`${data.number}. ${data.title} — LC Approaches`} description={data.summary}>
-  <div style="margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
-    <a href="/" class="clay-pill">← All Problems</a>
-    <a
-      href={data.leetcodeUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="clay-pill"
-      style="color: var(--blue);"
-    >
-      Open on LeetCode ↗
-    </a>
-  </div>
+<BaseLayout
+  title={`${data.number}. ${data.title} — LC Approaches`}
+  description={data.summary}
+  activeNav={data.difficulty}
+>
+  <a
+    slot="topbar-actions"
+    href={data.leetcodeUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="clay-pill"
+    style="color: var(--indigo);"
+  >
+    Open on LeetCode ↗
+  </a>
 
-  <header class="card" style="display: grid; gap: 0.65rem; margin-bottom: 1.35rem;">
-    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-      <h1 style="margin: 0; font-size: clamp(1.45rem, 2.5vw, 1.95rem);">
+  <section class="hero-banner" style="margin-bottom: 1.35rem;">
+    <div style="display: grid; gap: 0.65rem;">
+      <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+        <span class={`badge ${data.difficulty}`}>{data.difficulty}</span>
+        {data.topics.map((t) => (
+          <span class="badge" style="background: rgba(255,255,255,0.75);">{t}</span>
+        ))}
+        <span class="badge accent">{data.optimalComplexity}</span>
+      </div>
+
+      <h1 style="margin: 0; font-size: clamp(1.65rem, 2.8vw, 2.25rem);">
         {data.number}. {data.title}
       </h1>
-      <span class={`badge ${data.difficulty}`}>{data.difficulty}</span>
-      <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
-        {data.topics.map((t) => (
-          <span class="badge">{t}</span>
-        ))}
-      </div>
+
+      <p style="margin: 0; color: var(--muted); max-width: 62ch;">
+        {data.summary}
+      </p>
     </div>
 
-    <p style="margin: 0; color: var(--muted); max-width: 85ch;">
-      {data.summary}
-    </p>
-  </header>
+    <div class="hero-visual">
+      <img
+        src="/images/hero-coder.jpg"
+        alt=""
+        class="hero-mascot"
+        width="136"
+        height="136"
+      />
+      <div
+        class="card"
+        style="padding: 0.85rem 1.05rem; border-radius: 20px; font-family: var(--font-mono); font-size: 0.84rem; display: grid; gap: 0.4rem;"
+      >
+        <div>nums = [{data.defaultInput.nums.join(', ')}]</div>
+        <div>target = {data.defaultInput.target}</div>
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem;">
+          <span class="badge Easy" style="font-size: 0.82rem;">
+            [{data.exampleOutput.join(', ')}] ✓
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="workspace-grid">
     <div class="workspace-col">
       <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+
+      <section
+        class="card"
+        style="background: linear-gradient(155deg, #fffdf7 0%, #fff4dc 100%); display: grid; gap: 0.85rem;"
+      >
+        <h2 style="margin: 0; font-size: 1.08rem;">How It Works?</h2>
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.88rem;">
+          <div style="display: grid; gap: 0.25rem; text-align: center;">
+            <span class="badge" style="background: var(--blue-soft); color: var(--blue); padding: 0.4rem 0.75rem;">
+              [{data.defaultInput.nums.join(', ')}]
+            </span>
+            <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Input Array</span>
+          </div>
+          <span style="color: var(--muted); font-weight: 700;">+</span>
+          <div style="display: grid; gap: 0.25rem; text-align: center;">
+            <span class="badge" style="background: var(--coral-soft); color: var(--coral); padding: 0.4rem 0.75rem;">
+              {data.defaultInput.target}
+            </span>
+            <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Target</span>
+          </div>
+          <span style="color: var(--muted); font-weight: 700;">→</span>
+          <div style="display: grid; gap: 0.25rem; text-align: center;">
+            <span class="badge Easy" style="padding: 0.4rem 0.75rem;">
+              [{data.exampleOutput.join(', ')}]
+            </span>
+            <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Answer</span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="card"
+        style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
+      >
+        <h2 style="margin: 0; font-size: 1.08rem;">Key Takeaways</h2>
+        <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--ink); font-size: 0.92rem;">
+          {data.takeaways.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <div class="workspace-col">
+      <ApproachExplorer client:load approaches={data.approaches} />
       <DryRunVisualizer
         client:visible
         problemSlug={problem.id}
         defaultNums={data.defaultInput.nums}
         defaultTarget={data.defaultInput.target}
       />
-    </div>
-
-    <div class="workspace-col workspace-sticky">
-      <ApproachExplorer client:load approaches={data.approaches} />
     </div>
   </div>
 </BaseLayout>

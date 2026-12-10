@@ -36,8 +36,15 @@ export default function ApproachExplorer({ approaches }: { approaches: Approach[
     window.localStorage.setItem(STORAGE_KEY, next);
   };
 
+  const selectApproach = (id: string) => {
+    setActiveApproachId(id);
+    window.dispatchEvent(new CustomEvent('lc:approach-change', { detail: { id } }));
+  };
+
   const active = approaches.find((a) => a.id === activeApproachId) ?? approaches[0];
   if (!active) return null;
+
+  const lines = active.code[lang].split('\n');
 
   const copyCode = async () => {
     await navigator.clipboard.writeText(active.code[lang]);
@@ -58,7 +65,7 @@ export default function ApproachExplorer({ approaches }: { approaches: Approach[
             <button
               key={a.id}
               className={`btn ${a.id === active.id ? 'active' : ''}`}
-              onClick={() => setActiveApproachId(a.id)}
+              onClick={() => selectApproach(a.id)}
             >
               {idx + 1}. {a.name}
             </button>
@@ -112,8 +119,15 @@ export default function ApproachExplorer({ approaches }: { approaches: Approach[
 
       <p style={{ margin: 0, color: 'var(--ink)' }}>{active.intuition}</p>
 
-      <pre>
-        <code>{active.code[lang]}</code>
+      <pre className="code-shell">
+        <code>
+          {lines.map((line, i) => (
+            <span key={i} className="code-line">
+              <span className="code-ln">{i + 1}</span>
+              <span>{line || ' '}</span>
+            </span>
+          ))}
+        </code>
       </pre>
     </section>
   );
