@@ -19,6 +19,16 @@ const LANG_LABELS: Record<Language, string> = {
   java: 'Java',
 };
 
+function speedHint(t: string): string {
+  if (t.includes('²')) return 'Gets slow on big lists';
+  if (t.includes('log')) return 'Very fast even on large inputs';
+  return 'Fast — single pass';
+}
+
+function spaceHint(s: string): string {
+  return s === 'O(1)' ? 'No extra memory needed' : 'Uses extra memory to stay fast';
+}
+
 const STORAGE_KEY = 'lc-preferred-lang';
 
 export default function ApproachExplorer({
@@ -216,24 +226,70 @@ export default function ApproachExplorer({
         )}
 
         {tab === 'complexity' && (
-          <div style={{ display: 'grid', gap: '0.75rem' }}>
-            {approaches.map((a, idx) => (
-              <div key={a.id} className="clay-well" style={{ display: 'grid', gap: '0.35rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <strong>
-                    {idx + 1}. {a.name}
-                  </strong>
-                  <div style={{ display: 'flex', gap: '0.4rem' }}>
-                    <span className="badge accent">Time: {a.timeComplexity}</span>
-                    <span className="badge">Space: {a.spaceComplexity}</span>
-                    <span className={`badge ${idx === approaches.length - 1 ? 'Easy' : ''}`}>
-                      {idx === approaches.length - 1 ? 'Optimal' : 'Baseline'}
-                    </span>
+          <div style={{ display: 'grid', gap: '0.85rem' }}>
+            {approaches.map((a, idx) => {
+              const isOptimal = idx === approaches.length - 1;
+              const steps = a.intuition
+                .split(/(?<=[.!?])\s+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+              return (
+                <div
+                  key={a.id}
+                  className="clay-well"
+                  style={{ display: 'grid', gap: '0.65rem', padding: '0.9rem 1rem' }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <strong style={{ fontSize: '0.96rem' }}>
+                      {idx + 1}. {a.name}
+                    </strong>
+                    <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <span className={`badge ${isOptimal ? 'Easy' : ''}`}>
+                        {isOptimal ? '★ Best Choice' : 'Starter Method'}
+                      </span>
+                      <button
+                        className="btn"
+                        onClick={() => {
+                          selectApproach(a.id);
+                          setTab('solution');
+                        }}
+                        style={{ minHeight: '30px', padding: '0.2rem 0.6rem', fontSize: '0.76rem' }}
+                      >
+                        View Code →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gap: '0.3rem', fontSize: '0.86rem', color: 'var(--ink)' }}>
+                    {steps.map((line, si) => (
+                      <div key={si} style={{ display: 'flex', gap: '0.45rem', alignItems: 'flex-start' }}>
+                        <span style={{ color: 'var(--indigo)', fontWeight: 800 }}>•</span>
+                        <span>{line}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.5rem' }}>
+                    <div style={{ background: '#ffffff', padding: '0.5rem 0.7rem', borderRadius: '12px', boxShadow: 'var(--clay-btn-shadow)', display: 'grid', gap: '0.15rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--muted)' }}>⚡ Speed</span>
+                        <span className="badge accent">{a.timeComplexity}</span>
+                      </div>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--ink)' }}>{speedHint(a.timeComplexity)}</span>
+                    </div>
+
+                    <div style={{ background: '#ffffff', padding: '0.5rem 0.7rem', borderRadius: '12px', boxShadow: 'var(--clay-btn-shadow)', display: 'grid', gap: '0.15rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--muted)' }}>🧠 Memory</span>
+                        <span className="badge">{a.spaceComplexity}</span>
+                      </div>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--ink)' }}>{spaceHint(a.spaceComplexity)}</span>
+                    </div>
                   </div>
                 </div>
-                <div style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>{a.intuition}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
