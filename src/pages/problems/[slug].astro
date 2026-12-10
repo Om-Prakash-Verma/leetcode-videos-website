@@ -86,58 +86,79 @@ const chapters = data.approaches
     </div>
   </section>
 
-  <div class="workspace-grid">
-    <div class="workspace-col">
-      <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+  <div style="display: grid; gap: 1.25rem;">
+    <div class="workspace-grid">
+      <div class="workspace-col">
+        <YouTubeCustomPlayer client:visible youtubeId={data.youtubeId} chapters={chapters} />
+      </div>
 
-      <section
-        class="card"
-        style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.85rem;"
-      >
-        <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <span>💡</span>
-          <h2 style="margin: 0; font-size: 1.05rem;">How It Works?</h2>
-        </div>
-
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;">
-          <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.86rem;">
-            <div style="display: grid; gap: 0.25rem; text-align: center;">
-              <span class="badge" style="background: var(--blue-soft); color: var(--blue); padding: 0.4rem 0.75rem;">
-                [ {data.defaultInput.nums.join(', ')} ]
-              </span>
-              <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Input Array</span>
-            </div>
-            <span style="color: var(--muted); font-weight: 700;">+</span>
-            <div style="display: grid; gap: 0.25rem; text-align: center;">
-              <span class="badge" style="background: var(--coral-soft); color: var(--coral); padding: 0.4rem 0.75rem;">
-                {data.defaultInput.target}
-              </span>
-              <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Target</span>
-            </div>
-            <span style="color: var(--muted); font-weight: 700;">→</span>
-            <div style="display: grid; gap: 0.25rem; text-align: center;">
-              <span class="badge Easy" style="padding: 0.4rem 0.75rem;">
-                [ {data.exampleOutput.join(', ')} ]
-              </span>
-              <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Answer</span>
-            </div>
+      <div class="workspace-col">
+        <section
+          class="card"
+          style="background: linear-gradient(135deg, #fffaf0 0%, #fff0d4 100%); display: grid; gap: 0.85rem;"
+        >
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span>💡</span>
+            <h2 style="margin: 0; font-size: 1.05rem;">How It Works?</h2>
           </div>
 
-          <div class="sticky-note">
-            Find two numbers that add up to {data.defaultInput.target}!
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.86rem;">
+              <div style="display: grid; gap: 0.25rem; text-align: center;">
+                <span class="badge" style="background: var(--blue-soft); color: var(--blue); padding: 0.4rem 0.75rem;">
+                  [ {data.defaultInput.nums.join(', ')} ]
+                </span>
+                <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Input Array</span>
+              </div>
+              <span style="color: var(--muted); font-weight: 700;">+</span>
+              <div style="display: grid; gap: 0.25rem; text-align: center;">
+                <span class="badge" style="background: var(--coral-soft); color: var(--coral); padding: 0.4rem 0.75rem;">
+                  {data.defaultInput.target}
+                </span>
+                <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Target</span>
+              </div>
+              <span style="color: var(--muted); font-weight: 700;">→</span>
+              <div style="display: grid; gap: 0.25rem; text-align: center;">
+                <span class="badge Easy" style="padding: 0.4rem 0.75rem;">
+                  [ {data.exampleOutput.join(', ')} ]
+                </span>
+                <span style="font-size: 0.72rem; color: var(--muted); font-family: var(--font-sans);">Answer</span>
+              </div>
+            </div>
+
+            <div class="sticky-note">
+              Find two numbers that add up to {data.defaultInput.target}!
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section
+          class="card"
+          style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.65rem;"
+        >
+          <h2 style="margin: 0; font-size: 1.05rem;">Key Takeaways</h2>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--ink); font-size: 0.9rem;">
+            {data.takeaways.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </div>
 
-    <div class="workspace-col">
-      <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
-      <DryRunVisualizer
-        client:visible
-        problemSlug={problem.id}
-        defaultNums={data.defaultInput.nums}
-        defaultTarget={data.defaultInput.target}
-      />
+    <div class="workspace-grid">
+      <div class="workspace-col">
+        <ApproachExplorer client:load approaches={data.approaches} takeaways={data.takeaways} />
+      </div>
+
+      <div class="workspace-col">
+        <DryRunVisualizer
+          client:visible
+          problemSlug={problem.id}
+          defaultNums={data.defaultInput.nums}
+          defaultTarget={data.defaultInput.target}
+        />
+      </div>
     </div>
   </div>
 </BaseLayout>
