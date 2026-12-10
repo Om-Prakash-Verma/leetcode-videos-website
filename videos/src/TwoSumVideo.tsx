@@ -19,20 +19,8 @@ const SceneHeader: React.FC<{
   badgeBg?: string;
   badgeColor?: string;
 }> = ({ stepBadge, title, subtitle, badgeBg = COLORS.indigoSoft, badgeColor = COLORS.indigo }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 14 } });
-
   return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        transform: `translateY(${interpolate(enter, [0, 1], [-16, 0])}px)`,
-        opacity: enter,
-      }}
-    >
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <Badge text={stepBadge} bg={badgeBg} color={badgeColor} />
@@ -47,58 +35,17 @@ const SceneHeader: React.FC<{
   );
 };
 
-const ProgressFooter: React.FC<{ activeIndex: number }> = ({ activeIndex }) => {
-  const frame = useCurrentFrame();
-  const chapters = [
-    'Hook',
-    'Problem',
-    '1. Brute Force',
-    'Why Slow?',
-    '2. Sort + 2P',
-    '3. Hash Map',
-    'Tip & Recap',
-  ];
-  const seg = manifest.segments[activeIndex];
-  const pct = seg ? Math.min(100, Math.round((frame / seg.durationInFrames) * 100)) : 0;
-
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-        {chapters.map((label, idx) => (
-          <span
-            key={label}
-            style={{
-              padding: '7px 16px',
-              borderRadius: 999,
-              fontSize: 18,
-              fontWeight: 700,
-              background: idx === activeIndex ? COLORS.indigo : 'rgba(255,255,255,0.75)',
-              color: idx === activeIndex ? '#ffffff' : COLORS.muted,
-              boxShadow: '0 4px 10px rgba(49,41,102,0.08)',
-            }}
-          >
-            {label}
-          </span>
-        ))}
-      </div>
-      <div style={{ height: 6, background: 'rgba(99,91,255,0.16)', borderRadius: 999, overflow: 'hidden' }}>
-        <div style={{ width: `${pct}%`, height: '100%', background: COLORS.indigo, borderRadius: 999 }} />
-      </div>
-    </div>
-  );
-};
-
-const HookScene: React.FC = () => {
+const HookScene: React.FC<{ step: number }> = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const cardPop = spring({ frame: frame - 15, fps, config: { damping: 14 } });
+  const cardPop = spring({ frame, fps, config: { damping: 14 } });
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="LeetCode #1 · Interview Classic"
         title="Stop Memorizing Two Sum"
-        subtitle="Let's understand all 3 approaches step by step—like a teacher sitting beside you."
+        subtitle="Let's understand all 3 approaches step by step, in simple words."
       />
 
       <div
@@ -109,7 +56,8 @@ const HookScene: React.FC = () => {
           flexDirection: 'column',
           alignItems: 'center',
           gap: 36,
-          transform: `scale(${interpolate(cardPop, [0, 1], [0.92, 1])})`,
+          margin: 'auto 0',
+          transform: `scale(${interpolate(cardPop, [0, 1], [0.94, 1])})`,
           opacity: cardPop,
         }}
       >
@@ -123,27 +71,24 @@ const HookScene: React.FC = () => {
         </div>
       </div>
 
-      <ProgressFooter activeIndex={0} />
+      <div />
     </AbsoluteFill>
   );
 };
 
-const ProblemScene: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const showMatch = frame > 310;
-  const showRule = frame > 480;
-  const rulePop = spring({ frame: frame - 480, fps, config: { damping: 13 } });
+const ProblemScene: React.FC<{ step: number }> = ({ step }) => {
+  const showMatch = step >= 1;
+  const showRule = step >= 2;
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="The Problem"
         title="Two Sum in Plain English"
         subtitle="Find the two positions whose numbers add up to the target."
       />
 
-      <div style={{ ...CLAY_CARD, padding: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 36 }}>
+      <div style={{ ...CLAY_CARD, padding: 52, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 38, margin: 'auto 0' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
           <span style={{ fontSize: 28, fontWeight: 700, color: COLORS.muted }}>List:</span>
           {[2, 7, 11, 15].map((n, idx) => (
@@ -151,7 +96,6 @@ const ProblemScene: React.FC = () => {
               key={idx}
               value={n}
               index={idx}
-              delay={20 + idx * 10}
               variant={showMatch && idx < 2 ? 'match' : 'default'}
               pointer={showMatch && idx < 2 ? '✓' : undefined}
             />
@@ -160,7 +104,7 @@ const ProblemScene: React.FC = () => {
           <Badge text="9" bg={COLORS.amberSoft} color={COLORS.amber} style={{ fontSize: 36, padding: '12px 28px' }} />
         </div>
 
-        <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center', minHeight: 68 }}>
           {showMatch && (
             <Badge
               text="2 + 7 = 9  →  Return positions [0, 1]"
@@ -170,34 +114,30 @@ const ProblemScene: React.FC = () => {
             />
           )}
           {showRule && (
-            <div style={{ opacity: rulePop, transform: `scale(${interpolate(rulePop, [0, 1], [0.85, 1])})` }}>
-              <Badge
-                text="⚠ Rule: You cannot use the same position twice"
-                bg="#ffe4e4"
-                color="#dc2626"
-                style={{ fontSize: 28, padding: '14px 28px' }}
-              />
-            </div>
+            <Badge
+              text="⚠ Rule: You cannot use the same position twice"
+              bg="#ffe4e4"
+              color="#dc2626"
+              style={{ fontSize: 28, padding: '14px 28px' }}
+            />
           )}
         </div>
       </div>
 
-      <ProgressFooter activeIndex={1} />
+      <div />
     </AbsoluteFill>
   );
 };
 
-const BruteForceScene: React.FC = () => {
-  const frame = useCurrentFrame();
+const BruteForceScene: React.FC<{ step: number }> = ({ step }) => {
   const nums = [3, 2, 4];
-  const target = 6;
-  const stepIdx = frame < 240 ? 0 : frame < 480 ? 1 : 2;
   const steps = [
-    { i: 0, j: 1, line: 5, ok: false, msg: 'Check 3 + 2 = 5. Not 6 → move j forward.' },
-    { i: 0, j: 2, line: 5, ok: false, msg: 'Check 3 + 4 = 7. Not 6 → move i to next number.' },
-    { i: 1, j: 2, line: 6, ok: true, msg: '2 + 4 = 6! Found at positions [1, 2] ✓' },
+    { i: -1, j: -1, line: 1, ok: false, msg: 'Test every pair on [3, 2, 4] for target 6.' },
+    { i: 0, j: 1, line: 5, ok: false, msg: 'i at 3, j at 2 → 3 + 2 = 5 (Not 6, move j)' },
+    { i: 0, j: 2, line: 5, ok: false, msg: 'i at 3, j at 4 → 3 + 4 = 7 (Not 6, move i)' },
+    { i: 1, j: 2, line: 6, ok: true, msg: 'i at 2, j at 4 → 2 + 4 = 6! Return [1, 2] ✓' },
   ];
-  const cur = steps[stepIdx];
+  const cur = steps[step] ?? steps[0];
 
   const codeLines = [
     'def twoSum(nums, target):',
@@ -209,14 +149,14 @@ const BruteForceScene: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="Method 1 · Brute Force"
         title="Try Every Pair"
-        subtitle={`Test pairs on [3, 2, 4] for target = ${target}.`}
+        subtitle="Test pairs on [3, 2, 4] for target = 6."
       />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center', margin: 'auto 0' }}>
         <div style={{ ...CLAY_CARD, display: 'flex', flexDirection: 'column', gap: 32, alignItems: 'center' }}>
           <div style={{ display: 'flex', gap: 28 }}>
             {nums.map((n, idx) => {
@@ -243,17 +183,20 @@ const BruteForceScene: React.FC = () => {
         <CodeCard title="Python · Try Every Pair" lines={codeLines} activeLine={cur.line} />
       </div>
 
-      <ProgressFooter activeIndex={2} />
+      <div style={{ display: 'flex', gap: 18 }}>
+        <Badge text="Speed: O(n²)" bg={COLORS.amberSoft} color={COLORS.amber} />
+        <Badge text="Extra Memory: O(1)" />
+      </div>
     </AbsoluteFill>
   );
 };
 
-const BruteWhySlowScene: React.FC = () => {
+const BruteWhySlowScene: React.FC<{ step: number }> = () => {
   const frame = useCurrentFrame();
-  const checks = Math.round(interpolate(frame, [40, 260], [100, 50_000_000], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
+  const checks = Math.round(interpolate(frame, [20, 200], [100, 50_000_000], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="Why It Slows Down"
         title="The Problem With Nested Loops"
@@ -262,14 +205,14 @@ const BruteWhySlowScene: React.FC = () => {
         badgeColor={COLORS.amber}
       />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 36 }}>
-        <div style={{ ...CLAY_CARD, display: 'flex', flexDirection: 'column', gap: 20, justifyContent: 'center', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 36, margin: 'auto 0' }}>
+        <div style={{ ...CLAY_CARD, display: 'flex', flexDirection: 'column', gap: 20, justifyContent: 'center', alignItems: 'center', padding: 56 }}>
           <span style={{ fontSize: 26, fontWeight: 700, color: COLORS.muted }}>List Size</span>
           <span style={{ fontSize: 78, fontWeight: 900, color: COLORS.indigo, fontFamily: 'monospace' }}>10,000</span>
           <span style={{ fontSize: 24, color: COLORS.muted }}>numbers in the input</span>
         </div>
 
-        <div style={{ ...CLAY_CARD, background: COLORS.amberSoft, display: 'flex', flexDirection: 'column', gap: 20, justifyContent: 'center', alignItems: 'center' }}>
+        <div style={{ ...CLAY_CARD, background: COLORS.amberSoft, display: 'flex', flexDirection: 'column', gap: 20, justifyContent: 'center', alignItems: 'center', padding: 56 }}>
           <span style={{ fontSize: 26, fontWeight: 700, color: COLORS.amber }}>Pair Checks Needed</span>
           <span style={{ fontSize: 72, fontWeight: 900, color: '#b45309', fontFamily: 'monospace' }}>
             {checks.toLocaleString()}
@@ -278,26 +221,25 @@ const BruteWhySlowScene: React.FC = () => {
         </div>
       </div>
 
-      <ProgressFooter activeIndex={3} />
+      <div />
     </AbsoluteFill>
   );
 };
 
-const BetterSortScene: React.FC = () => {
-  const frame = useCurrentFrame();
+const BetterSortScene: React.FC<{ step: number }> = ({ step }) => {
   const sorted = [
     { val: 2, orig: 0 },
     { val: 7, orig: 1 },
     { val: 11, orig: 2 },
     { val: 15, orig: 3 },
   ];
-  const stepIdx = frame < 260 ? 0 : frame < 470 ? 1 : 2;
   const steps = [
+    { l: -1, r: -1, line: 2, ok: false, msg: 'Save original positions, then sort smallest to largest.' },
     { l: 0, r: 3, line: 5, ok: false, msg: '2 + 15 = 17 (too big!) → move R left' },
     { l: 0, r: 2, line: 10, ok: false, msg: '2 + 11 = 13 (still too big!) → move R left' },
     { l: 0, r: 1, line: 7, ok: true, msg: '2 + 7 = 9! Return saved positions [0, 1] ✓' },
   ];
-  const cur = steps[stepIdx];
+  const cur = steps[step] ?? steps[0];
 
   const codeLines = [
     'def twoSum(nums, target):',
@@ -313,7 +255,7 @@ const BetterSortScene: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="Method 2 · Better"
         title="Sort + Two Pointers"
@@ -322,7 +264,7 @@ const BetterSortScene: React.FC = () => {
         badgeColor={COLORS.amber}
       />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center', margin: 'auto 0' }}>
         <div style={{ ...CLAY_CARD, display: 'flex', flexDirection: 'column', gap: 32, alignItems: 'center' }}>
           <div style={{ display: 'flex', gap: 20 }}>
             {sorted.map((item, idx) => {
@@ -358,29 +300,37 @@ const BetterSortScene: React.FC = () => {
         <CodeCard title="Python · Sort + Two Pointers" lines={codeLines} activeLine={cur.line} />
       </div>
 
-      <ProgressFooter activeIndex={4} />
+      <div style={{ display: 'flex', gap: 18 }}>
+        <Badge text="Speed: O(n log n)" bg={COLORS.amberSoft} color={COLORS.amber} />
+        <Badge text="Extra Memory: O(n)" />
+      </div>
     </AbsoluteFill>
   );
 };
 
-const OptimalHashMapScene: React.FC = () => {
-  const frame = useCurrentFrame();
+const OptimalHashMapScene: React.FC<{ step: number }> = ({ step }) => {
   const nums = [3, 2, 4];
-  const stepIdx = frame < 230 ? 0 : frame < 470 ? 1 : 2;
   const steps = [
+    {
+      i: -1,
+      line: 2,
+      ok: false,
+      seen: [] as Array<{ k: number; v: number }>,
+      msg: 'Walk through [3, 2, 4] once, carrying an empty notebook.',
+    },
     {
       i: 0,
       line: 7,
       ok: false,
       seen: [{ k: 3, v: 0 }],
-      msg: 'At 3: need 3 to reach 6. Not in notebook → save 3 → pos 0.',
+      msg: 'At 3: need 3 to reach 6. Not saved → write 3 → pos 0.',
     },
     {
       i: 1,
       line: 7,
       ok: false,
       seen: [{ k: 3, v: 0 }, { k: 2, v: 1 }],
-      msg: 'At 2: need 4 to reach 6. Not in notebook → save 2 → pos 1.',
+      msg: 'At 2: need 4 to reach 6. Not saved → write 2 → pos 1.',
     },
     {
       i: 2,
@@ -391,7 +341,7 @@ const OptimalHashMapScene: React.FC = () => {
       msg: 'At 4: need 2 to reach 6 — 2 is in notebook at pos 1! [1, 2] ✓',
     },
   ];
-  const cur = steps[stepIdx];
+  const cur = steps[step] ?? steps[0];
 
   const codeLines = [
     'def twoSum(nums, target):',
@@ -404,7 +354,7 @@ const OptimalHashMapScene: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="Method 3 · Optimal ★"
         title="Notebook (Hash Map)"
@@ -413,7 +363,7 @@ const OptimalHashMapScene: React.FC = () => {
         badgeColor={COLORS.mint}
       />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40, alignItems: 'center', margin: 'auto 0' }}>
         <div style={{ ...CLAY_CARD, display: 'flex', flexDirection: 'column', gap: 26, alignItems: 'center' }}>
           <div style={{ display: 'flex', gap: 28 }}>
             {nums.map((n, idx) => {
@@ -437,14 +387,18 @@ const OptimalHashMapScene: React.FC = () => {
             }}
           >
             <span style={{ fontSize: 22, fontWeight: 800, color: COLORS.muted }}>Notebook:</span>
-            {cur.seen.map((entry) => (
-              <Badge
-                key={entry.k}
-                text={`${entry.k} → pos ${entry.v}`}
-                bg={cur.ok && entry.k === 2 ? COLORS.mintSoft : '#ffffff'}
-                color={cur.ok && entry.k === 2 ? COLORS.mint : COLORS.ink}
-              />
-            ))}
+            {cur.seen.length === 0 ? (
+              <Badge text="empty {}" bg="#ffffff" color={COLORS.muted} />
+            ) : (
+              cur.seen.map((entry) => (
+                <Badge
+                  key={entry.k}
+                  text={`${entry.k} → pos ${entry.v}`}
+                  bg={cur.ok && entry.k === 2 ? COLORS.mintSoft : '#ffffff'}
+                  color={cur.ok && entry.k === 2 ? COLORS.mint : COLORS.ink}
+                />
+              ))
+            )}
           </div>
 
           <Badge
@@ -458,12 +412,15 @@ const OptimalHashMapScene: React.FC = () => {
         <CodeCard title="Python · Hash Map (Optimal)" lines={codeLines} activeLine={cur.line} />
       </div>
 
-      <ProgressFooter activeIndex={5} />
+      <div style={{ display: 'flex', gap: 18 }}>
+        <Badge text="Speed: O(n) — One fast pass!" bg={COLORS.mintSoft} color={COLORS.mint} />
+        <Badge text="Extra Memory: O(n)" />
+      </div>
     </AbsoluteFill>
   );
 };
 
-const TrapAndRecapScene: React.FC = () => {
+const TrapAndRecapScene: React.FC<{ step: number }> = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -495,16 +452,16 @@ const TrapAndRecapScene: React.FC = () => {
   ];
 
   return (
-    <AbsoluteFill style={{ background: COLORS.bg, padding: 64, justifyContent: 'space-between' }}>
+    <AbsoluteFill style={{ background: COLORS.bg, padding: '64px 72px', justifyContent: 'space-between' }}>
       <SceneHeader
         stepBadge="Interview Tip & Recap"
         title="Always Check Before Saving!"
         subtitle="That way you never accidentally pair a number with itself."
       />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 30 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 30, margin: 'auto 0' }}>
         {cards.map((c, idx) => {
-          const pop = spring({ frame: frame - idx * 14, fps, config: { damping: 14 } });
+          const pop = spring({ frame: frame - idx * 12, fps, config: { damping: 14 } });
           return (
             <div
               key={c.title}
@@ -532,30 +489,32 @@ const TrapAndRecapScene: React.FC = () => {
         })}
       </div>
 
-      <ProgressFooter activeIndex={6} />
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Badge text="Try the interactive dry-run yourself on LeetCodeLearn!" style={{ fontSize: 26, padding: '14px 32px' }} />
+      </div>
     </AbsoluteFill>
   );
 };
 
-const SCENES = [
-  HookScene,
-  ProblemScene,
-  BruteForceScene,
-  BruteWhySlowScene,
-  BetterSortScene,
-  OptimalHashMapScene,
-  TrapAndRecapScene,
-];
+const SCENE_MAP: Record<string, React.FC<{ step: number }>> = {
+  hook: HookScene,
+  problem: ProblemScene,
+  brute: BruteForceScene,
+  'why-slow': BruteWhySlowScene,
+  sort: BetterSortScene,
+  hash: OptimalHashMapScene,
+  recap: TrapAndRecapScene,
+};
 
 export const TwoSumVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif' }}>
-      {manifest.segments.map((seg, idx) => {
-        const SceneComp = SCENES[idx];
+      {manifest.segments.map((seg) => {
+        const SceneComp = SCENE_MAP[seg.scene];
         return (
           <Sequence key={seg.id} from={seg.from} durationInFrames={seg.durationInFrames}>
             <Audio src={staticFile(seg.file)} />
-            <SceneComp />
+            <SceneComp step={seg.step} />
           </Sequence>
         );
       })}
