@@ -1,0 +1,78 @@
+# Problem Page Setup Guide (Agent Instructions)
+
+Follow these exact steps whenever adding or updating a LeetCode problem page in this repo.
+
+## 1. Create the Problem JSON
+
+Add `src/content/problems/<slug>.json` (e.g., `two-sum.json`). The filename `<slug>` becomes the route `/problems/<slug>`.
+
+Required schema (enforced by `src/content.config.ts`):
+
+```json
+{
+  "number": 1,
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "topics": ["Array", "Hash Table"],
+  "leetcodeUrl": "https://leetcode.com/problems/two-sum/",
+  "summary": "Plain-English 1-2 sentence explanation of the goal.",
+  "youtubeId": "KLlXCFG5TnA",
+  "optimalComplexity": "O(n)",
+  "defaultInput": { "nums": [2, 7, 11, 15], "target": 9 },
+  "exampleOutput": [0, 1],
+  "takeaways": [
+    "Beginner-friendly takeaway 1.",
+    "Beginner-friendly takeaway 2."
+  ],
+  "approaches": [
+    {
+      "id": "brute-force",
+      "name": "Try Every Pair",
+      "intuition": "Sentence 1 explaining the idea. Sentence 2 explaining the trade-off.",
+      "timeComplexity": "O(n²)",
+      "spaceComplexity": "O(1)",
+      "videoStart": 0,
+      "code": {
+        "python": "...",
+        "c": "...",
+        "cpp": "...",
+        "java": "..."
+      }
+    }
+  ]
+}
+```
+
+### Copy & Formatting Rules
+- **Beginner-friendly English**: Avoid raw code/CS jargon (`j > i`, `===`, `quadratic time`, `complement lookup is O(1)`) in `summary`, `intuition`, and `takeaways`. Keep Big-O notation in `timeComplexity`, `spaceComplexity`, and `optimalComplexity` badges.
+- **Order `approaches` from slowest to optimal**: The last item is automatically labeled `★ Best Choice` / `Optimal`.
+- **Keep `intuition` to 2–3 crisp sentences**: The Complexity tab splits `intuition` by sentence into bullet points.
+- **Provide all 4 languages**: `python`, `c`, `cpp`, and `java` are all required.
+- **`videoStart`**: Seconds into the YouTube video where that approach starts (powers the chapter buttons and `▶ Watch in Video`).
+
+## 2. Add the Interactive Dry-Run Trace
+
+Register `<slug>` in `PROBLEM_TRACES` inside `src/lib/dryRunTraces.ts`:
+
+1. Match each `modes[].id` to the corresponding `approaches[].id` in `<slug>.json` so switching approaches in `ApproachExplorer` automatically switches the dry-run mode.
+2. Provide 2–4 `presets` (with `label`, `primary`, and optional `secondary`).
+3. Return `DryRunStep[]` using one of the supported `kind` renderers:
+   - `array` (array tiles + pointer badges + optional `mapEntries`)
+   - `string-window` (character tiles + `windowRange: [L, R]` + `L`/`R` pointers + `mapEntries`)
+   - `number-split` (`xVal`, `revVal`, optional `poppedDigit`)
+   - `lists` (`lists`, `pairIndices`, `merged`)
+4. On each step, include:
+   - `note`: Plain-English explanation of what just happened and why (no variable/syntax dump).
+   - `activeLine`: 1-based line number in the **Python** solution to highlight in `ApproachExplorer`.
+   - `expression` (optional): `{ label, formula, outcome, ok }` for the visual comparison card.
+   - `vars`: Short, readable key/value pairs for the watch strip.
+
+## 3. Verify & Commit
+
+Run typecheck and static build before committing:
+
+```powershell
+npm run check; if ($?) { npm run build }
+```
+
+Confirm `/problems/<slug>/index.html` appears in the build output with 0 errors, then commit the changes.
