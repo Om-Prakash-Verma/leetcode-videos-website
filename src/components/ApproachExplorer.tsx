@@ -129,7 +129,7 @@ export default function ApproachExplorer({
         </button>
       </div>
 
-      <div style={{ padding: '0.95rem 1rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', flex: 1 }}>
+      <div style={{ padding: '0.95rem 1rem 1.05rem', display: 'flex', flexDirection: 'column', gap: '0.8rem', flex: 1, minWidth: 0 }}>
         {tab === 'solution' && (
           <>
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
