@@ -567,7 +567,240 @@ function buildAddTwoNumbers(rawLists: string, mode: string): DryRunStep[] {
   return frames;
 }
 
+function buildMedianTwoSorted(rawLists: string, mode: string): DryRunStep[] {
+  const parseList = (s: string) =>
+    s
+      .split(',')
+      .map((v) => Number(v.trim()))
+      .filter((v) => Number.isFinite(v))
+      .slice(0, 6)
+      .sort((a, b) => a - b);
+
+  const [aRaw = '1, 3', bRaw = '2'] = rawLists.split('|');
+  const nums1 = parseList(aRaw);
+  const nums2 = parseList(bRaw);
+  if (nums1.length + nums2.length === 0) {
+    return [
+      {
+        kind: 'lists',
+        lists: [[1, 3], [2]],
+        vars: { tip: 'Enter two sorted lists separated by |' },
+        note: 'Enter at least one number in either list, like "1, 3 | 2".',
+        status: 'warn',
+      },
+    ];
+  }
+
+  const total = nums1.length + nums2.length;
+  const frames: DryRunStep[] = [];
+
+  if (mode === 'brute-force') {
+    const merged: number[] = [];
+    let i = 0;
+    let j = 0;
+    frames.push({
+      kind: 'lists',
+      lists: [nums1, nums2],
+      merged: [],
+      activeLine: 2,
+      status: 'info',
+      vars: { list1: `[${nums1.join(', ')}]`, list2: `[${nums2.join(', ')}]`, total },
+      note: 'Start with two sorted lists. We will merge them into one sorted list, then pick the middle.',
+    });
+
+    while (i < nums1.length && j < nums2.length) {
+      const takeFirst = nums1[i] <= nums2[j];
+      const picked = takeFirst ? nums1[i++] : nums2[j++];
+      merged.push(picked);
+      frames.push({
+        kind: 'lists',
+        lists: [nums1, nums2],
+        merged: [...merged],
+        activeLine: takeFirst ? 5 : 7,
+        status: 'info',
+        expression: {
+          label: 'Pick smaller front number',
+          formula: `${nums1[i - (takeFirst ? 1 : 0)] ?? 'done'} vs ${nums2[j - (takeFirst ? 0 : 1)] ?? 'done'}`,
+          outcome: `append ${picked}`,
+          ok: true,
+        },
+        vars: { picked, mergedCount: merged.length },
+        note: `Compare the front numbers and append the smaller one (${picked}) to the merged list.`,
+      });
+    }
+    while (i < nums1.length) merged.push(nums1[i++]);
+    while (j < nums2.length) merged.push(nums2[j++]);
+
+    const mid = Math.floor(total / 2);
+    const median = total % 2 === 1 ? merged[mid] : (merged[mid - 1] + merged[mid]) / 2;
+    frames.push({
+      kind: 'lists',
+      lists: [nums1, nums2],
+      merged: [...merged],
+      activeLine: total % 2 === 1 ? 13 : 14,
+      status: 'match',
+      expression: {
+        label: total % 2 === 1 ? 'Odd total → middle item' : 'Even total → average two middles',
+        formula: total % 2 === 1 ? `merged[${mid}]` : `(${merged[mid - 1]} + ${merged[mid]}) / 2`,
+        outcome: String(median),
+        ok: true,
+      },
+      vars: { merged: `[${merged.join(', ')}]`, median },
+      note: `Merged list is [${merged.join(', ')}]. The median is ${median}!`,
+    });
+    return frames;
+  }
+
+  if (mode === 'better-pointers') {
+    let i = 0;
+    let j = 0;
+    let prev = 0;
+    let curr = 0;
+    const targetSteps = Math.floor(total / 2) + 1;
+
+    frames.push({
+      kind: 'lists',
+      lists: [nums1, nums2],
+      merged: [],
+      activeLine: 3,
+      status: 'info',
+      vars: { total, stopAfter: `${targetSteps} steps` },
+      note: `No extra list needed! Just walk ${targetSteps} steps from smallest to largest and remember the last two numbers.`,
+    });
+
+    const seen: number[] = [];
+    for (let step = 0; step < targetSteps; step++) {
+      prev = curr;
+      const takeFirst = j >= nums2.length || (i < nums1.length && nums1[i] <= nums2[j]);
+      curr = takeFirst ? nums1[i++] : nums2[j++];
+      seen.push(curr);
+      frames.push({
+        kind: 'lists',
+        lists: [nums1, nums2],
+        merged: [...seen],
+        activeLine: 6,
+        status: 'info',
+        vars: { step: step + 1, prev, curr },
+        note: `Step ${step + 1} of ${targetSteps}: next smallest number is ${curr} (previous was ${prev}).`,
+      });
+    }
+
+    const median = total % 2 === 1 ? curr : (prev + curr) / 2;
+    frames.push({
+      kind: 'lists',
+      lists: [nums1, nums2],
+      merged: [...seen],
+      activeLine: total % 2 === 1 ? 13 : 14,
+      status: 'match',
+      expression: {
+        label: total % 2 === 1 ? 'Odd total → last number' : 'Even total → average last two',
+        formula: total % 2 === 1 ? `${curr}` : `(${prev} + ${curr}) / 2`,
+        outcome: String(median),
+        ok: true,
+      },
+      vars: { prev, curr, median },
+      note: `Reached the middle without building a full merged array! Median is ${median}.`,
+    });
+    return frames;
+  }
+
+  // optimal-binary-search
+  let a = nums1;
+  let b = nums2;
+  if (a.length > b.length) [a, b] = [b, a];
+  const m = a.length;
+  const n = b.length;
+  const half = Math.floor((m + n + 1) / 2);
+  let low = 0;
+  let high = m;
+
+  frames.push({
+    kind: 'lists',
+    lists: [a, b],
+    merged: [],
+    activeLine: 3,
+    status: 'info',
+    vars: { smallerList: `[${a.join(', ')}]`, largerList: `[${b.join(', ')}]`, leftHalfSize: half },
+    note: `Binary search only on the smaller list (${m} items). Together, the left half must hold ${half} numbers.`,
+  });
+
+  while (low <= high) {
+    const i = Math.floor((low + high) / 2);
+    const j = half - i;
+    const aLeft = i > 0 ? a[i - 1] : -Infinity;
+    const aRight = i < m ? a[i] : Infinity;
+    const bLeft = j > 0 ? b[j - 1] : -Infinity;
+    const bRight = j < n ? b[j] : Infinity;
+
+    const valid = aLeft <= bRight && bLeft <= aRight;
+    const fmt = (v: number) => (v === -Infinity ? '-∞' : v === Infinity ? '+∞' : String(v));
+
+    if (valid) {
+      const maxLeft = Math.max(aLeft, bLeft);
+      const minRight = Math.min(aRight, bRight);
+      const median = total % 2 === 1 ? maxLeft : (maxLeft + minRight) / 2;
+      frames.push({
+        kind: 'lists',
+        lists: [a, b],
+        merged: [...a.slice(0, i), ...b.slice(0, j)].sort((x, y) => x - y),
+        activeLine: 11,
+        status: 'match',
+        expression: {
+          label: 'Valid split! Left max ≤ Right min',
+          formula: `${fmt(aLeft)} ≤ ${fmt(bRight)} and ${fmt(bLeft)} ≤ ${fmt(aRight)}`,
+          outcome: `median = ${median}`,
+          ok: true,
+        },
+        vars: { takeFromSmall: i, takeFromLarge: j, median },
+        note: `Perfect cut! Taking ${i} from the smaller list and ${j} from the larger list gives median ${median}.`,
+      });
+      break;
+    }
+
+    const moveLeft = aLeft > bRight;
+    frames.push({
+      kind: 'lists',
+      lists: [a, b],
+      merged: [...a.slice(0, i), ...b.slice(0, j)].sort((x, y) => x - y),
+      activeLine: moveLeft ? 15 : 17,
+      status: 'warn',
+      expression: {
+        label: moveLeft ? 'Cut too far right in smaller list' : 'Cut too far left in smaller list',
+        formula: moveLeft ? `${fmt(aLeft)} > ${fmt(bRight)}` : `${fmt(bLeft)} > ${fmt(aRight)}`,
+        outcome: moveLeft ? 'shift cut left' : 'shift cut right',
+        ok: false,
+      },
+      vars: { takeFromSmall: i, takeFromLarge: j, low, high },
+      note: moveLeft
+        ? `${fmt(aLeft)} is bigger than ${fmt(bRight)}, so we took too many from the smaller list. Move left.`
+        : `${fmt(bLeft)} is bigger than ${fmt(aRight)}, so we need more from the smaller list. Move right.`,
+    });
+
+    if (moveLeft) {
+      high = i - 1;
+    } else {
+      low = i + 1;
+    }
+  }
+
+  return frames;
+}
+
 export const PROBLEM_TRACES: Record<string, ProblemTraceConfig> = {
+  'median-of-two-sorted-arrays': {
+    modes: [
+      { id: 'brute-force', label: 'Merge & Pick Middle' },
+      { id: 'better-pointers', label: 'Count to Middle' },
+      { id: 'optimal-binary-search', label: 'Binary Search Split' },
+    ],
+    primaryLabel: 'two sorted lists (separate with |)',
+    presets: [
+      { label: 'Example 1 (Odd)', primary: '1, 3 | 2' },
+      { label: 'Example 2 (Even)', primary: '1, 2 | 3, 4' },
+      { label: 'Uneven Sizes', primary: '1, 4, 7 | 2, 3, 8, 9' },
+    ],
+    build: (p, _s, mode) => buildMedianTwoSorted(p, mode),
+  },
   'add-two-numbers': {
     modes: [
       { id: 'brute-force', label: 'Convert & Add' },

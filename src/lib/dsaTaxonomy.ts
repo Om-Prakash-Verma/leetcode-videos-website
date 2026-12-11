@@ -124,6 +124,38 @@ export const TOPICS_META: Record<string, TopicMeta> = {
       { title: 'Space Complexity Guide', path: '/guides/space-complexity/' },
     ],
   },
+  'binary-search': {
+    slug: 'binary-search',
+    name: 'Binary Search',
+    summary:
+      'Binary search cuts a sorted search space in half at every step, finding a target or split point in logarithmic time instead of scanning item by item.',
+    whenToUse:
+      'Reach for binary search whenever data is sorted, or when you can test a guess (like a partition size or answer value) and know whether to move left or right.',
+    keyPatterns: [
+      'Maintain a clear search range [low, high] and shrink it every iteration',
+      'Check boundary conditions carefully (empty sides, out-of-range neighbors)',
+    ],
+    relatedGuides: [
+      { title: 'Time Complexity Guide', path: '/guides/time-complexity/' },
+      { title: 'Space Complexity Guide', path: '/guides/space-complexity/' },
+    ],
+  },
+  'divide-and-conquer': {
+    slug: 'divide-and-conquer',
+    name: 'Divide and Conquer',
+    summary:
+      'Divide and conquer splits a big problem into smaller pieces, discards or solves the pieces independently, and combines the result.',
+    whenToUse:
+      'Great for sorted arrays, merge sort, quick sort, and problems where halving the input size repeatedly leads to fast O(log n) or O(n log n) solutions.',
+    keyPatterns: [
+      'Split the input around a midpoint or pivot',
+      'Discard the half that cannot contain the answer, or merge two sorted halves',
+    ],
+    relatedGuides: [
+      { title: 'Time Complexity Guide', path: '/guides/time-complexity/' },
+      { title: 'Space Complexity Guide', path: '/guides/space-complexity/' },
+    ],
+  },
 };
 
 export const LANGUAGES_META: Record<LanguageMeta['slug'], LanguageMeta> = {
