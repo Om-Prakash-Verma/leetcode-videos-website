@@ -41,25 +41,29 @@ Follow these exact rules and steps whenever creating a new LeetCode explanation 
 
 ---
 
-## 3. High-Retention Video Storyboard (All 3 Approaches)
+## 3. Long-Form Video Storyboard (6–10 Minutes, Deep Teacher Walkthrough)
 
-Structure every problem video in this 7-part arc so viewers stay engaged through the entire video:
+Do **not** rush straight into code. Every video must feel like a patient 1-on-1 tutoring session (~6–10 minutes) that teaches **how to think**, **where each method breaks**, and **which edge cases trip people up**. Structure every problem in this 9-part arc:
 
-1. **Hook (`hook`)**: Relatable interview scenario + why memorizing fails + quick preview of the 3 methods.
-2. **Problem Setup (`problem`)**:
-   - Step 0: Show the input & target visually in plain English.
-   - Step 1: Highlight the answer on the example.
-   - Step 2: Pop the key rule or edge case (e.g., *"You cannot use the same position twice"*).
-3. **Method 1 — Brute Force (`brute`)**:
-   - Intro micro-segment + 1 micro-segment per dry-run step with moving pointers & active Python code line.
-4. **Why It Slows Down (`why-slow`)**:
-   - Visual scale-shock card (e.g., animated counter ramping from `100` to `50,000,000` checks for `10,000` items).
-5. **Method 2 — Better (`better`)**:
-   - Bridge question (*"How do we stop checking every pair?"*) + step-by-step dry-run micro-segments + speed improvement callout.
+1. **Hook (`hook`)**: Relatable interview scenario + why memorizing fails + quick roadmap of what we will cover.
+2. **Deep Problem Breakdown (`problem`)** *(Never rush this)*:
+   - **Plain-English Translation**: Restate what is given and what must be returned without LeetCode jargon.
+   - **Constraints Unpacked**: Explain what every constraint actually tells us (e.g., max size `10^4` → `O(n²)` will TLE; negative numbers allowed; 100-node list → overflows 64-bit integers).
+   - **Multiple Examples**: Walk through Example 1 (normal) and Example 2 (tricky/unexpected) by hand *before* mentioning any algorithm.
+3. **Edge Cases That Break Naive Code (`edge-cases`)**:
+   - Show 3–4 sneaky test cases upfront (e.g., empty/minimum size, duplicates, negatives, zeros, uneven lengths, extra final carry) so viewers know what their solution must survive.
+4. **Method 1 — Brute Force (`brute`) + Its Limits (`why-slow`)**:
+   - *"What's the first thing a human does?"* → dry-run step by step → **Approach Limits card**: show exact breaking point (e.g., TLE at `n = 10,000`, integer overflow, or extra memory).
+5. **Method 2 — Better (`better`) + Its Limits**:
+   - Bridge question (*"What repeated work can we cut?"*) → step-by-step dry-run → **Approach Limits card**: what improved and what *still* limits it (e.g., `O(n log n)` sort cost, extra `O(n)` recursion stack, or mutating the input).
 6. **Method 3 — Optimal (`optimal`)**:
-   - Bridge question (*"Can we do this in one single pass?"*) + step-by-step dry-run micro-segments + live code-line highlight.
-7. **Interview Tip & Recap (`recap`)**:
-   - Highlight the #1 interview trap to avoid + 3-card side-by-side comparison (`Brute Force` vs `Better` vs `Optimal ★ Best Choice`) + `"Try the interactive dry-run yourself on LeetCodeLearn!"`.
+   - Bridge question (*"Can we remove that remaining bottleneck?"*) → intuition first → step-by-step dry-run micro-segments with live code-line highlight.
+7. **Line-by-Line Code & Tricky Lines (`code-deep-dive`)**:
+   - Highlight the 2–3 lines beginners usually get wrong (e.g., `while l1 or l2 or carry:`, `low <= high`, dummy node) and explain *why* each condition is written that way.
+8. **Stress-Testing Edge Cases on Optimal (`verify-edges`)**:
+   - Run the sneaky edge cases from Part 3 through the optimal code to prove it doesn't crash or return the wrong answer.
+9. **Interview Tip & Recap (`recap`)**:
+   - #1 interview trap + 3-card side-by-side comparison (`Brute Force` vs `Better` vs `Optimal ★ Best Choice`) + `"Try the interactive dry-run yourself on LeetCodeLearn!"`.
 
 ---
 
