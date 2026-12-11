@@ -1,271 +1,146 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { KokoroTTS } from 'kokoro-js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const VIDEOS_DIR = path.resolve(__dirname, '..');
+const SLUG = 'two-sum';
+const OUT_AUDIO_DIR = path.join(VIDEOS_DIR, 'public', 'audio', SLUG);
+const MANIFEST_PATH = path.join(VIDEOS_DIR, 'src', 'twoSumManifest.json');
+
+const FPS = 30;
+const PAD_SEC = 0.35;
+const VOICE = 'af_heart';
+const SPEED = 0.88;
 
 const SEGMENTS = [
   // 1. Hook
-  {
-    id: '01a-hook',
-    scene: 'hook',
-    step: 0,
-    text: 'If an interviewer asks you Two Sum today, most beginners jump straight into two nested loops, and then freeze when asked why it fails on large inputs or tricky edge cases.',
-  },
-  {
-    id: '01b-roadmap',
-    scene: 'hook',
-    step: 1,
-    text: 'Instead of memorizing code, let us take our time and understand the problem, the sneaky test cases that break naive solutions, all three approaches with their limits, and the exact optimal code line by line.',
-  },
+  { id: '01a-hook-1', scene: 'hook', step: 0, text: 'Imagine you are in a coding interview, and the interviewer drops the most famous LeetCode question of all time: Two Sum.' },
+  { id: '01b-hook-2', scene: 'hook', step: 1, text: 'Most people either freeze, or they blurt out a memorized Hash Map answer without understanding why it actually works.' },
+  { id: '01c-hook-3', scene: 'hook', step: 2, text: 'When the interviewer tweaks one constraint, memorized code falls apart.' },
+  { id: '01d-hook-4', scene: 'hook', step: 3, text: 'Today, we are going to build this from scratch like a patient one-on-one tutoring session: first the brute force, then sorting with two pointers, and finally the optimal Hash Map.' },
+  { id: '01e-hook-5', scene: 'hook', step: 4, text: 'By the end, you will see the exact mental trick that solves Two Sum in a single pass.' },
 
   // 2. Deep Problem Breakdown
-  {
-    id: '02a-problem-plain',
-    scene: 'problem',
-    step: 0,
-    text: 'First, let us read the problem in plain English. You are given a list of numbers, like 2, 7, 11, and 15, and a target number, 9. Your job is to return the two positions whose numbers add up to 9. Notice: return the positions, not the numbers themselves.',
-  },
-  {
-    id: '02b-problem-ex1',
-    scene: 'problem',
-    step: 1,
-    text: 'In this first example, 2 at position 0 plus 7 at position 1 equals 9. So we return 0 and 1.',
-  },
-  {
-    id: '02c-problem-ex2',
-    scene: 'problem',
-    step: 2,
-    text: 'Now look at a second example: 3, 2, 4 with a target of 6. Why is the answer not position 0 and position 0? Because 3 plus 3 is 6, right? No! The rule says you cannot use the same position twice. So the only valid pair is 2 at position 1 and 4 at position 2.',
-  },
-  {
-    id: '02d-constraints',
-    scene: 'problem',
-    step: 3,
-    text: 'Now let us unpack the hidden clues inside the constraints. First, the list can have up to 10,000 numbers, which means a slow nested loop will do 50 million checks and time out. Second, numbers can be negative, zero, or repeated. And third, the list is not sorted, and there is always exactly one valid answer.',
-  },
+  { id: '02a-prob-1', scene: 'problem', step: 0, text: 'Let us translate the problem into plain English. You are given a list of numbers and a target number.' },
+  { id: '02b-prob-2', scene: 'problem', step: 1, text: 'Your job is to find the positions, or indices, of two numbers in that list that add up to the target.' },
+  { id: '02c-prob-3', scene: 'problem', step: 2, text: 'There are two important rules: you cannot use the same item twice, and there is always exactly one valid answer.' },
+  { id: '02d-prob-4', scene: 'problem', step: 3, text: 'Now let us unpack the constraints, because constraints are secret hints from the interviewer.' },
+  { id: '02e-prob-5', scene: 'problem', step: 4, text: 'The list can have up to ten thousand numbers, which tells us an O of n squared solution will time out.' },
+  { id: '02f-prob-6', scene: 'problem', step: 5, text: 'Also, numbers can be negative, zero, or huge, up to one billion, so we cannot assume everything is positive or sorted.' },
+  { id: '02g-prob-7', scene: 'problem', step: 6, text: 'Let us trace Example 1 by hand: nums is 2, 7, 11, 15, and target is 9. Since 2 plus 7 equals 9, we return positions 0 and 1.' },
+  { id: '02h-prob-8', scene: 'problem', step: 7, text: 'Now Example 2, a sneakier one: nums is 3, 2, 4, and target is 6. We cannot reuse position 0, so the answer is positions 1 and 2, because 2 plus 4 equals 6.' },
 
-  // 3. Edge Cases That Break Naive Code
-  {
-    id: '03a-edge-intro',
-    scene: 'edge-cases',
-    step: 0,
-    text: 'Before writing any code, let us look at four sneaky test cases that break beginner solutions.',
-  },
-  {
-    id: '03b-edge-dups',
-    scene: 'edge-cases',
-    step: 1,
-    text: 'Case 1: duplicate numbers, like 3 and 3 with target 6. If your code saves values into a lookup table before checking, or overwrites duplicates carelessly, it might pair position 0 with itself or miss the first 3.',
-  },
-  {
-    id: '03c-edge-neg',
-    scene: 'edge-cases',
-    step: 2,
-    text: 'Case 2: negative numbers and zero, like minus 3, 4, 3, and 90 with target 0. Beginners often write an if-check to skip numbers larger than the target. That fails here because 3 is bigger than 0, yet minus 3 plus 3 equals 0!',
-  },
-  {
-    id: '03d-edge-unsorted',
-    scene: 'edge-cases',
-    step: 3,
-    text: 'Case 3: unsorted lists, like 3, 2, 4. If you sort the list in place to use two pointers, 2 moves to position 0 and 4 moves to position 2, so you return the wrong positions unless you saved the original indices first.',
-  },
+  // 3. Edge Cases
+  { id: '03a-edge-1', scene: 'edge-cases', step: 0, text: 'Before writing a single line of code, let us look at four sneaky edge cases that break naive solutions.' },
+  { id: '03b-edge-2', scene: 'edge-cases', step: 1, text: 'Edge case one: duplicate values, like 3 and 3 with target 6. Your code must distinguish position 0 from position 1 without colliding.' },
+  { id: '03c-edge-3', scene: 'edge-cases', step: 2, text: 'Edge case two: negative numbers, like minus 3, 4, 3, 90 with target 0. Subtracting a negative can trip up folks who assume sums only grow.' },
+  { id: '03d-edge-4', scene: 'edge-cases', step: 3, text: 'Edge case three: zeros, like 0, 4, 3, 0 with target 0. Two separate zeros work, one zero alone does not.' },
+  { id: '03e-edge-5', scene: 'edge-cases', step: 4, text: 'Edge case four: minimum size list of just two elements, like 5 and 5 with target 10, where the answer is immediately positions 0 and 1.' },
 
-  // 4. Method 1: Brute Force + Limits
-  {
-    id: '04a-brute-intro',
-    scene: 'brute',
-    step: 0,
-    text: 'Now let us start with Method 1: Try Every Pair, also called Brute Force. What is the first thing a human does? Pick one number and test it against every number after it. Let us trace 3, 2, 4 with target 6.',
-  },
-  {
-    id: '04b-brute-s1',
-    scene: 'brute',
-    step: 1,
-    text: 'Start with pointer i at position 0, which is 3, and pointer j at position 1, which is 2. 3 plus 2 equals 5. Not 6, so move j forward.',
-  },
-  {
-    id: '04c-brute-s2',
-    scene: 'brute',
-    step: 2,
-    text: 'Now j is at position 2, which is 4. 3 plus 4 equals 7. Still not 6, and j reached the end. So we move i forward to 2, and start j right after it.',
-  },
-  {
-    id: '04d-brute-s3',
-    scene: 'brute',
-    step: 3,
-    text: 'Now i is at 2 and j is at 4. 2 plus 4 equals 6! We found our match and return positions 1 and 2.',
-  },
-  {
-    id: '04e-why-slow',
-    scene: 'why-slow',
-    step: 0,
-    text: 'So what is the limit of Brute Force? It uses zero extra memory, which is great. However, for every new item, you re-scan the rest of the list. At 10,000 items, that is nearly 50 million comparisons—O of n squared time, which triggers Time Limit Exceeded in interviews.',
-  },
+  // 4. Method 1 — Brute Force + Limits
+  { id: '04a-brute-1', scene: 'brute', step: 0, text: 'What is the very first thing a human does? Try every possible pair.' },
+  { id: '04b-brute-2', scene: 'brute', step: 1, text: 'Let us dry-run this on 3, 2, 4 with target 6. We place pointer i at position 0, which holds 3.' },
+  { id: '04c-brute-3', scene: 'brute', step: 2, text: 'Pointer j starts one step ahead at position 1, holding 2. Does 3 plus 2 equal 6? No, that is 5.' },
+  { id: '04d-brute-4', scene: 'brute', step: 3, text: 'So j moves to position 2, holding 4. Does 3 plus 4 equal 6? No, that is 7.' },
+  { id: '04e-brute-5', scene: 'brute', step: 4, text: 'Now i advances to position 1, holding 2, and j starts at position 2, holding 4.' },
+  { id: '04f-brute-6', scene: 'brute', step: 5, text: '2 plus 4 equals 6! Match found, so we return positions 1 and 2.' },
+  { id: '04g-brute-7', scene: 'brute', step: 6, text: 'Notice we used zero extra memory, which is O of 1 space. So why does this struggle?' },
+  { id: '04h-brute-8', scene: 'brute', step: 7, text: 'For 10,000 items, checking every pair does roughly 50 million comparisons, which is O of n squared time.' },
+  { id: '04i-brute-9', scene: 'brute', step: 8, text: 'On LeetCode, 50 million checks per test case hits Time Limit Exceeded. We must cut down that repeated work.' },
 
-  // 5. Method 2: Better (Sort + Two Pointers) + Limits
-  {
-    id: '05a-sort-intro',
-    scene: 'sort',
-    step: 0,
-    text: 'Method 2: Sort plus Two Pointers. How do we stop checking every pair? If the numbers are sorted from smallest to largest, we can put one pointer at the start and one at the end, and squeeze inward.',
-  },
-  {
-    id: '05b-sort-s1',
-    scene: 'sort',
-    step: 1,
-    text: 'Remember our edge case: first save each number paired with its original position, then sort by value. On 2, 7, 11, 15 with target 9, put L at 2 and R at 15. 2 plus 15 is 17, which is too big, so move R left to shrink the sum.',
-  },
-  {
-    id: '05c-sort-s2',
-    scene: 'sort',
-    step: 2,
-    text: 'Now R is at 11. 2 plus 11 is 13, still too big, so move R left again.',
-  },
-  {
-    id: '05d-sort-s3',
-    scene: 'sort',
-    step: 3,
-    text: 'Now R is at 7. 2 plus 7 equals 9! We return their saved original positions, 0 and 1.',
-  },
-  {
-    id: '05e-sort-limits',
-    scene: 'sort-limits',
-    step: 0,
-    text: 'What is the limit of Method 2? It cuts 50 million checks down to about 130,000, which easily passes. But sorting still costs O of n log n time, and saving original positions still costs O of n extra memory. Can we skip sorting completely and solve it in one single pass?',
-  },
+  // 5. Method 2 — Better (Sort + Two Pointers) + Limits
+  { id: '05a-better-1', scene: 'better', step: 0, text: 'Here is the bridge question: why are we checking every pair blindly? If the numbers were sorted, we could search smartly from both ends.' },
+  { id: '05b-better-2', scene: 'better', step: 1, text: 'Careful though! If we sort the array directly, we lose the original positions.' },
+  { id: '05c-better-3', scene: 'better', step: 2, text: 'So first, we pair each number with its original position, like value 3 at pos 0, 2 at pos 1, and 4 at pos 2.' },
+  { id: '05d-better-4', scene: 'better', step: 3, text: 'Next, we sort those pairs by value: 2 at pos 1, then 3 at pos 0, then 4 at pos 2.' },
+  { id: '05e-better-5', scene: 'better', step: 4, text: 'Now put a left pointer at the start and a right pointer at the end. 2 plus 4 equals 6, which hits the target right away!' },
+  { id: '05f-better-6', scene: 'better', step: 5, text: 'What if the sum had been too small? We would move left forward to get a bigger number.' },
+  { id: '05g-better-7', scene: 'better', step: 6, text: 'What if the sum had been too big? We would move right backward to get a smaller number.' },
+  { id: '05h-better-8', scene: 'better', step: 7, text: 'Finally, we return the saved original positions: 1 and 2.' },
+  { id: '05i-better-9', scene: 'better', step: 8, text: 'That drops our time from O of n squared down to O of n log n, which passes 10,000 items easily.' },
+  { id: '05j-better-10', scene: 'better', step: 9, text: 'Still, sorting itself costs O of n log n time and O of n extra space for the pairs. Can we remove that sorting bottleneck completely?' },
 
-  // 6. Method 3: Optimal (Hash Map Notebook)
-  {
-    id: '06a-hash-intro',
-    scene: 'hash',
-    step: 0,
-    text: 'Method 3: The Notebook, or Hash Map. Instead of asking which two numbers add up to 6, flip the question: when I stand at a number, what exact partner do I need to reach 6? Carry an empty notebook as you walk through 3, 2, 4 once.',
-  },
-  {
-    id: '06b-hash-s1',
-    scene: 'hash',
-    step: 1,
-    text: 'At position 0, the number is 3. To reach 6, we need 3. Check our notebook: is 3 in there? No, it is empty. So we write down 3 is at position 0, and move on.',
-  },
-  {
-    id: '06c-hash-s2',
-    scene: 'hash',
-    step: 2,
-    text: 'At position 1, the number is 2. To reach 6, we need 4. Check our notebook: is 4 in there? No, only 3 is there. So we write down 2 is at position 1.',
-  },
-  {
-    id: '06d-hash-s3',
-    scene: 'hash',
-    step: 3,
-    text: 'At position 2, the number is 4. To reach 6, we need 2. Check our notebook: 2 is right there at position 1! We return positions 1 and 2 immediately in just one pass.',
-  },
+  // 6. Method 3 — Optimal (Hash Map)
+  { id: '06a-opt-1', scene: 'optimal', step: 0, text: 'Yes! Instead of searching for a partner by sorting, flip the question around: as we walk through the list, what exact number do we need?' },
+  { id: '06b-opt-2', scene: 'optimal', step: 1, text: 'Think of a Hash Map as a quick notebook. Whenever we see a number, we can look up its missing partner in O of 1 instant time.' },
+  { id: '06c-opt-3', scene: 'optimal', step: 2, text: 'Let us trace 2, 7, 11, 15 with target 9, alongside our live Python code. First, we create an empty notebook called seen.' },
+  { id: '06d-opt-4', scene: 'optimal', step: 3, text: 'At position 0, num is 2. The complement we need is 9 minus 2, which is 7.' },
+  { id: '06e-opt-5', scene: 'optimal', step: 4, text: 'Is 7 in our notebook? No, the notebook is empty.' },
+  { id: '06f-opt-6', scene: 'optimal', step: 5, text: 'So we write 2 maps to position 0 in our notebook, and move on.' },
+  { id: '06g-opt-7', scene: 'optimal', step: 6, text: 'Now we are at position 1, where num is 7. The complement we need is 9 minus 7, which is 2.' },
+  { id: '06h-opt-8', scene: 'optimal', step: 7, text: 'Check the notebook: is 2 in seen? Yes, at position 0!' },
+  { id: '06i-opt-9', scene: 'optimal', step: 8, text: 'We immediately return position 0 and position 1, in a single pass.' },
+  { id: '06j-opt-10', scene: 'optimal', step: 9, text: 'Every lookup and insert takes O of 1 average time, giving us O of n time and O of n space.' },
 
-  // 7. Line-by-Line Code Deep-Dive
-  {
-    id: '07a-code-need',
-    scene: 'code-deep-dive',
-    step: 0,
-    text: 'Let us inspect the three most important lines of the optimal Python code so nothing feels like magic. Line 3 computes need equals target minus num. That single subtraction turns a slow two-number search into an instant one-number lookup.',
-  },
-  {
-    id: '07b-code-order',
-    scene: 'code-deep-dive',
-    step: 1,
-    text: 'Lines 4 and 6 are where beginners make the biggest mistake: always check if need is in seen BEFORE writing seen of num equals i. If you save first and check second, a number like 3 with target 6 will falsely match with itself!',
-  },
-  {
-    id: '07c-code-return',
-    scene: 'code-deep-dive',
-    step: 2,
-    text: 'Finally, Line 5 returns seen of need and i. Because a hash map lookup takes O of 1 average time, the entire loop finishes in O of n time and O of n space.',
-  },
+  // 7. Line-by-Line Code & Tricky Lines
+  { id: '07a-code-1', scene: 'code-deep-dive', step: 0, text: 'Let us zoom in on the three lines beginners most often get wrong in the Hash Map solution.' },
+  { id: '07b-code-2', scene: 'code-deep-dive', step: 1, text: 'Line 4: comp equals target minus num. Never do num minus target, or you will look for the wrong sign on negative numbers.' },
+  { id: '07c-code-3', scene: 'code-deep-dive', step: 2, text: 'Line 5: we check if comp is in seen before we save num into seen.' },
+  { id: '07d-code-4', scene: 'code-deep-dive', step: 3, text: 'Why does order matter? If target is 6 and num is 3, saving 3 first would make 3 match with itself!' },
+  { id: '07e-code-5', scene: 'code-deep-dive', step: 4, text: 'Line 6: return seen of comp first, then i, so the earlier index comes first cleanly.' },
 
   // 8. Stress-Testing Edge Cases on Optimal
-  {
-    id: '08a-verify-dups',
-    scene: 'verify-edges',
-    step: 0,
-    text: 'Now let us stress-test our optimal code against the tricky edge cases from earlier. First, 3 and 3 with target 6: at position 0, 3 is not in the notebook yet, so we save 3 at 0. At position 1, we need 3, find it at 0, and return 0 and 1. No self-matching bug!',
-  },
-  {
-    id: '08b-verify-neg',
-    scene: 'verify-edges',
-    step: 1,
-    text: 'Second, minus 3, 4, 3, 90 with target 0: we never skip numbers bigger than target. When we reach 3 at position 2, need is 0 minus 3, which is minus 3. Minus 3 is sitting in the notebook at position 0, so we return 0 and 2!',
-  },
-  {
-    id: '08c-verify-scale',
-    scene: 'verify-edges',
-    step: 2,
-    text: 'And for 10,000 items, the notebook approach does at most 10,000 steps instead of 50 million—running in milliseconds.',
-  },
+  { id: '08a-ver-1', scene: 'verify-edges', step: 0, text: 'Now let us stress-test our Hash Map code against the sneaky edge cases from earlier.' },
+  { id: '08b-ver-2', scene: 'verify-edges', step: 1, text: 'Duplicate 3, 3 with target 6: at position 0 we save 3 to pos 0. At position 1, comp is 3, which finds pos 0, returning 0 and 1!' },
+  { id: '08c-ver-3', scene: 'verify-edges', step: 2, text: 'Negatives minus 3, 4, 3, 90 with target 0: at position 0 we save minus 3. At position 2, comp is 0 minus 3 equals minus 3, which hits pos 0!' },
+  { id: '08d-ver-4', scene: 'verify-edges', step: 3, text: 'Zeros 0, 4, 3, 0 with target 0: position 0 saves 0, positions 1 and 2 miss, and position 3 finds 0 at pos 0.' },
+  { id: '08e-ver-5', scene: 'verify-edges', step: 4, text: 'Every single edge case passes in one clean pass without special-case if statements.' },
 
   // 9. Interview Tip & Recap
-  {
-    id: '09a-recap-compare',
-    scene: 'recap',
-    step: 0,
-    text: 'To wrap up: Brute Force is O of n squared time and O of 1 space. Sort plus Two Pointers improves time to O of n log n, but still needs O of n space to preserve indices. The Hash Map Notebook gives us O of n time in a single pass.',
-  },
-  {
-    id: '09b-recap-cta',
-    scene: 'recap',
-    step: 1,
-    text: 'In your next interview, explain Brute Force first, mention why it hits a wall at 10,000 items, and then smoothly upgrade to the Hash Map. Try the interactive dry-run with your own test cases on LeetCodeLearn!',
-  },
+  { id: '09a-recap-1', scene: 'recap', step: 0, text: 'Here is the number one interview trap: if the interviewer says the input array is already sorted, switch to Two Pointers for O of 1 space!' },
+  { id: '09b-recap-2', scene: 'recap', step: 1, text: 'Let us compare all three methods side by side.' },
+  { id: '09c-recap-3', scene: 'recap', step: 2, text: 'Brute Force is O of n squared time and O of 1 space, great for explaining first, too slow for 10,000 items.' },
+  { id: '09d-recap-4', scene: 'recap', step: 3, text: 'Sort plus Two Pointers is O of n log n time and O of n space when you must keep original indices.' },
+  { id: '09e-recap-5', scene: 'recap', step: 4, text: 'And the Hash Map notebook is the gold-standard O of n time and O of n space solution. Try the interactive dry-run yourself on DryRun DSA!' },
 ];
 
-function getWavDurationSeconds(filePath) {
-  const buf = fs.readFileSync(filePath);
-  const sampleRate = buf.readUInt32LE(24);
-  const byteRate = buf.readUInt32LE(28);
-  const dataSize = buf.readUInt32LE(40);
-  if (byteRate > 0) return dataSize / byteRate;
-  return buf.length / (sampleRate * 2);
-}
-
 async function main() {
-  const outDir = path.resolve('public/audio');
-  fs.rmSync(outDir, { recursive: true, force: true });
-  fs.mkdirSync(outDir, { recursive: true });
-
-  console.log('Loading Kokoro-82M TTS model (q4)...');
+  fs.mkdirSync(OUT_AUDIO_DIR, { recursive: true });
+  console.log('Loading Kokoro-82M TTS...');
   const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', {
     dtype: 'q4',
     device: 'cpu',
   });
 
-  const manifest = [];
-  const FPS = 30;
+  const manifestSegments = [];
   let currentFrame = 0;
 
-  for (const seg of SEGMENTS) {
-    const outFile = path.join(outDir, `${seg.id}.wav`);
-    console.log(`Generating ${seg.id}.wav...`);
-    const audio = await tts.generate(seg.text, {
-      voice: 'af_heart',
-      speed: 0.88,
-    });
-    await audio.save(outFile);
-    const durationSec = getWavDurationSeconds(outFile);
-    const durationInFrames = Math.ceil((durationSec + 0.35) * FPS);
-    manifest.push({
+  for (let i = 0; i < SEGMENTS.length; i++) {
+    const seg = SEGMENTS[i];
+    const wavPath = path.join(OUT_AUDIO_DIR, `${seg.id}.wav`);
+    console.log(`[${i + 1}/${SEGMENTS.length}] Generating ${seg.id}...`);
+    const audio = await tts.generate(seg.text, { voice: VOICE, speed: SPEED });
+    await audio.save(wavPath);
+
+    const durationSec = Number((audio.audio.length / audio.sampling_rate).toFixed(3));
+    const durationInFrames = Math.ceil((durationSec + PAD_SEC) * FPS);
+
+    manifestSegments.push({
       id: seg.id,
       scene: seg.scene,
       step: seg.step,
-      file: `audio/${seg.id}.wav`,
       text: seg.text,
-      durationSec: Number(durationSec.toFixed(2)),
+      file: `audio/${SLUG}/${seg.id}.wav`,
+      durationSec,
       from: currentFrame,
       durationInFrames,
     });
+
     currentFrame += durationInFrames;
   }
 
-  fs.writeFileSync(
-    path.resolve('src/audioManifest.json'),
-    JSON.stringify({ fps: FPS, totalFrames: currentFrame, segments: manifest }, null, 2),
-  );
-  console.log(`Done! Total video duration: ${(currentFrame / FPS).toFixed(1)}s (${currentFrame} frames)`);
+  const manifest = {
+    slug: SLUG,
+    fps: FPS,
+    totalFrames: currentFrame,
+    totalDurationSec: Number((currentFrame / FPS).toFixed(2)),
+    segments: manifestSegments,
+  };
+
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2), 'utf8');
+  console.log(`Done! Total: ${manifest.totalDurationSec}s (${manifest.totalFrames} frames) -> ${MANIFEST_PATH}`);
 }
 
 main().catch((err) => {

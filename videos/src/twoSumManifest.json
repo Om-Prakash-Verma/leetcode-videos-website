@@ -1,0 +1,628 @@
+{
+  "slug": "two-sum",
+  "fps": 30,
+  "totalFrames": 15878,
+  "totalDurationSec": 529.27,
+  "segments": [
+    {
+      "id": "01a-hook-1",
+      "scene": "hook",
+      "step": 0,
+      "text": "Imagine you are in a coding interview, and the interviewer drops the most famous LeetCode question of all time: Two Sum.",
+      "file": "audio/two-sum/01a-hook-1.wav",
+      "durationSec": 8.575,
+      "from": 0,
+      "durationInFrames": 268
+    },
+    {
+      "id": "01b-hook-2",
+      "scene": "hook",
+      "step": 1,
+      "text": "Most people either freeze, or they blurt out a memorized Hash Map answer without understanding why it actually works.",
+      "file": "audio/two-sum/01b-hook-2.wav",
+      "durationSec": 8.425,
+      "from": 268,
+      "durationInFrames": 264
+    },
+    {
+      "id": "01c-hook-3",
+      "scene": "hook",
+      "step": 2,
+      "text": "When the interviewer tweaks one constraint, memorized code falls apart.",
+      "file": "audio/two-sum/01c-hook-3.wav",
+      "durationSec": 4.9,
+      "from": 532,
+      "durationInFrames": 158
+    },
+    {
+      "id": "01d-hook-4",
+      "scene": "hook",
+      "step": 3,
+      "text": "Today, we are going to build this from scratch like a patient one-on-one tutoring session: first the brute force, then sorting with two pointers, and finally the optimal Hash Map.",
+      "file": "audio/two-sum/01d-hook-4.wav",
+      "durationSec": 12.25,
+      "from": 690,
+      "durationInFrames": 378
+    },
+    {
+      "id": "01e-hook-5",
+      "scene": "hook",
+      "step": 4,
+      "text": "By the end, you will see the exact mental trick that solves Two Sum in a single pass.",
+      "file": "audio/two-sum/01e-hook-5.wav",
+      "durationSec": 6.05,
+      "from": 1068,
+      "durationInFrames": 192
+    },
+    {
+      "id": "02a-prob-1",
+      "scene": "problem",
+      "step": 0,
+      "text": "Let us translate the problem into plain English. You are given a list of numbers and a target number.",
+      "file": "audio/two-sum/02a-prob-1.wav",
+      "durationSec": 6.875,
+      "from": 1260,
+      "durationInFrames": 217
+    },
+    {
+      "id": "02b-prob-2",
+      "scene": "problem",
+      "step": 1,
+      "text": "Your job is to find the positions, or indices, of two numbers in that list that add up to the target.",
+      "file": "audio/two-sum/02b-prob-2.wav",
+      "durationSec": 7.6,
+      "from": 1477,
+      "durationInFrames": 239
+    },
+    {
+      "id": "02c-prob-3",
+      "scene": "problem",
+      "step": 2,
+      "text": "There are two important rules: you cannot use the same item twice, and there is always exactly one valid answer.",
+      "file": "audio/two-sum/02c-prob-3.wav",
+      "durationSec": 8.125,
+      "from": 1716,
+      "durationInFrames": 255
+    },
+    {
+      "id": "02d-prob-4",
+      "scene": "problem",
+      "step": 3,
+      "text": "Now let us unpack the constraints, because constraints are secret hints from the interviewer.",
+      "file": "audio/two-sum/02d-prob-4.wav",
+      "durationSec": 6.175,
+      "from": 1971,
+      "durationInFrames": 196
+    },
+    {
+      "id": "02e-prob-5",
+      "scene": "problem",
+      "step": 4,
+      "text": "The list can have up to ten thousand numbers, which tells us an O of n squared solution will time out.",
+      "file": "audio/two-sum/02e-prob-5.wav",
+      "durationSec": 7.1,
+      "from": 2167,
+      "durationInFrames": 224
+    },
+    {
+      "id": "02f-prob-6",
+      "scene": "problem",
+      "step": 5,
+      "text": "Also, numbers can be negative, zero, or huge, up to one billion, so we cannot assume everything is positive or sorted.",
+      "file": "audio/two-sum/02f-prob-6.wav",
+      "durationSec": 9.65,
+      "from": 2391,
+      "durationInFrames": 300
+    },
+    {
+      "id": "02g-prob-7",
+      "scene": "problem",
+      "step": 6,
+      "text": "Let us trace Example 1 by hand: nums is 2, 7, 11, 15, and target is 9. Since 2 plus 7 equals 9, we return positions 0 and 1.",
+      "file": "audio/two-sum/02g-prob-7.wav",
+      "durationSec": 13.15,
+      "from": 2691,
+      "durationInFrames": 405
+    },
+    {
+      "id": "02h-prob-8",
+      "scene": "problem",
+      "step": 7,
+      "text": "Now Example 2, a sneakier one: nums is 3, 2, 4, and target is 6. We cannot reuse position 0, so the answer is positions 1 and 2, because 2 plus 4 equals 6.",
+      "file": "audio/two-sum/02h-prob-8.wav",
+      "durationSec": 14.45,
+      "from": 3096,
+      "durationInFrames": 444
+    },
+    {
+      "id": "03a-edge-1",
+      "scene": "edge-cases",
+      "step": 0,
+      "text": "Before writing a single line of code, let us look at four sneaky edge cases that break naive solutions.",
+      "file": "audio/two-sum/03a-edge-1.wav",
+      "durationSec": 7.55,
+      "from": 3540,
+      "durationInFrames": 237
+    },
+    {
+      "id": "03b-edge-2",
+      "scene": "edge-cases",
+      "step": 1,
+      "text": "Edge case one: duplicate values, like 3 and 3 with target 6. Your code must distinguish position 0 from position 1 without colliding.",
+      "file": "audio/two-sum/03b-edge-2.wav",
+      "durationSec": 11.1,
+      "from": 3777,
+      "durationInFrames": 344
+    },
+    {
+      "id": "03c-edge-3",
+      "scene": "edge-cases",
+      "step": 2,
+      "text": "Edge case two: negative numbers, like minus 3, 4, 3, 90 with target 0. Subtracting a negative can trip up folks who assume sums only grow.",
+      "file": "audio/two-sum/03c-edge-3.wav",
+      "durationSec": 12.225,
+      "from": 4121,
+      "durationInFrames": 378
+    },
+    {
+      "id": "03d-edge-4",
+      "scene": "edge-cases",
+      "step": 3,
+      "text": "Edge case three: zeros, like 0, 4, 3, 0 with target 0. Two separate zeros work, one zero alone does not.",
+      "file": "audio/two-sum/03d-edge-4.wav",
+      "durationSec": 9.9,
+      "from": 4499,
+      "durationInFrames": 308
+    },
+    {
+      "id": "03e-edge-5",
+      "scene": "edge-cases",
+      "step": 4,
+      "text": "Edge case four: minimum size list of just two elements, like 5 and 5 with target 10, where the answer is immediately positions 0 and 1.",
+      "file": "audio/two-sum/03e-edge-5.wav",
+      "durationSec": 11.35,
+      "from": 4807,
+      "durationInFrames": 351
+    },
+    {
+      "id": "04a-brute-1",
+      "scene": "brute",
+      "step": 0,
+      "text": "What is the very first thing a human does? Try every possible pair.",
+      "file": "audio/two-sum/04a-brute-1.wav",
+      "durationSec": 4.925,
+      "from": 5158,
+      "durationInFrames": 159
+    },
+    {
+      "id": "04b-brute-2",
+      "scene": "brute",
+      "step": 1,
+      "text": "Let us dry-run this on 3, 2, 4 with target 6. We place pointer i at position 0, which holds 3.",
+      "file": "audio/two-sum/04b-brute-2.wav",
+      "durationSec": 8.55,
+      "from": 5317,
+      "durationInFrames": 267
+    },
+    {
+      "id": "04c-brute-3",
+      "scene": "brute",
+      "step": 2,
+      "text": "Pointer j starts one step ahead at position 1, holding 2. Does 3 plus 2 equal 6? No, that is 5.",
+      "file": "audio/two-sum/04c-brute-3.wav",
+      "durationSec": 8.475,
+      "from": 5584,
+      "durationInFrames": 265
+    },
+    {
+      "id": "04d-brute-4",
+      "scene": "brute",
+      "step": 3,
+      "text": "So j moves to position 2, holding 4. Does 3 plus 4 equal 6? No, that is 7.",
+      "file": "audio/two-sum/04d-brute-4.wav",
+      "durationSec": 7.3,
+      "from": 5849,
+      "durationInFrames": 230
+    },
+    {
+      "id": "04e-brute-5",
+      "scene": "brute",
+      "step": 4,
+      "text": "Now i advances to position 1, holding 2, and j starts at position 2, holding 4.",
+      "file": "audio/two-sum/04e-brute-5.wav",
+      "durationSec": 7.35,
+      "from": 6079,
+      "durationInFrames": 231
+    },
+    {
+      "id": "04f-brute-6",
+      "scene": "brute",
+      "step": 5,
+      "text": "2 plus 4 equals 6! Match found, so we return positions 1 and 2.",
+      "file": "audio/two-sum/04f-brute-6.wav",
+      "durationSec": 5.875,
+      "from": 6310,
+      "durationInFrames": 187
+    },
+    {
+      "id": "04g-brute-7",
+      "scene": "brute",
+      "step": 6,
+      "text": "Notice we used zero extra memory, which is O of 1 space. So why does this struggle?",
+      "file": "audio/two-sum/04g-brute-7.wav",
+      "durationSec": 6.775,
+      "from": 6497,
+      "durationInFrames": 214
+    },
+    {
+      "id": "04h-brute-8",
+      "scene": "brute",
+      "step": 7,
+      "text": "For 10,000 items, checking every pair does roughly 50 million comparisons, which is O of n squared time.",
+      "file": "audio/two-sum/04h-brute-8.wav",
+      "durationSec": 8.475,
+      "from": 6711,
+      "durationInFrames": 265
+    },
+    {
+      "id": "04i-brute-9",
+      "scene": "brute",
+      "step": 8,
+      "text": "On LeetCode, 50 million checks per test case hits Time Limit Exceeded. We must cut down that repeated work.",
+      "file": "audio/two-sum/04i-brute-9.wav",
+      "durationSec": 8.25,
+      "from": 6976,
+      "durationInFrames": 258
+    },
+    {
+      "id": "05a-better-1",
+      "scene": "better",
+      "step": 0,
+      "text": "Here is the bridge question: why are we checking every pair blindly? If the numbers were sorted, we could search smartly from both ends.",
+      "file": "audio/two-sum/05a-better-1.wav",
+      "durationSec": 9.05,
+      "from": 7234,
+      "durationInFrames": 282
+    },
+    {
+      "id": "05b-better-2",
+      "scene": "better",
+      "step": 1,
+      "text": "Careful though! If we sort the array directly, we lose the original positions.",
+      "file": "audio/two-sum/05b-better-2.wav",
+      "durationSec": 5.625,
+      "from": 7516,
+      "durationInFrames": 180
+    },
+    {
+      "id": "05c-better-3",
+      "scene": "better",
+      "step": 2,
+      "text": "So first, we pair each number with its original position, like value 3 at pos 0, 2 at pos 1, and 4 at pos 2.",
+      "file": "audio/two-sum/05c-better-3.wav",
+      "durationSec": 9.5,
+      "from": 7696,
+      "durationInFrames": 296
+    },
+    {
+      "id": "05d-better-4",
+      "scene": "better",
+      "step": 3,
+      "text": "Next, we sort those pairs by value: 2 at pos 1, then 3 at pos 0, then 4 at pos 2.",
+      "file": "audio/two-sum/05d-better-4.wav",
+      "durationSec": 7.7,
+      "from": 7992,
+      "durationInFrames": 242
+    },
+    {
+      "id": "05e-better-5",
+      "scene": "better",
+      "step": 4,
+      "text": "Now put a left pointer at the start and a right pointer at the end. 2 plus 4 equals 6, which hits the target right away!",
+      "file": "audio/two-sum/05e-better-5.wav",
+      "durationSec": 9.025,
+      "from": 8234,
+      "durationInFrames": 282
+    },
+    {
+      "id": "05f-better-6",
+      "scene": "better",
+      "step": 5,
+      "text": "What if the sum had been too small? We would move left forward to get a bigger number.",
+      "file": "audio/two-sum/05f-better-6.wav",
+      "durationSec": 5.35,
+      "from": 8516,
+      "durationInFrames": 171
+    },
+    {
+      "id": "05g-better-7",
+      "scene": "better",
+      "step": 6,
+      "text": "What if the sum had been too big? We would move right backward to get a smaller number.",
+      "file": "audio/two-sum/05g-better-7.wav",
+      "durationSec": 5.45,
+      "from": 8687,
+      "durationInFrames": 174
+    },
+    {
+      "id": "05h-better-8",
+      "scene": "better",
+      "step": 7,
+      "text": "Finally, we return the saved original positions: 1 and 2.",
+      "file": "audio/two-sum/05h-better-8.wav",
+      "durationSec": 4.775,
+      "from": 8861,
+      "durationInFrames": 154
+    },
+    {
+      "id": "05i-better-9",
+      "scene": "better",
+      "step": 8,
+      "text": "That drops our time from O of n squared down to O of n log n, which passes 10,000 items easily.",
+      "file": "audio/two-sum/05i-better-9.wav",
+      "durationSec": 8.675,
+      "from": 9015,
+      "durationInFrames": 271
+    },
+    {
+      "id": "05j-better-10",
+      "scene": "better",
+      "step": 9,
+      "text": "Still, sorting itself costs O of n log n time and O of n extra space for the pairs. Can we remove that sorting bottleneck completely?",
+      "file": "audio/two-sum/05j-better-10.wav",
+      "durationSec": 10.475,
+      "from": 9286,
+      "durationInFrames": 325
+    },
+    {
+      "id": "06a-opt-1",
+      "scene": "optimal",
+      "step": 0,
+      "text": "Yes! Instead of searching for a partner by sorting, flip the question around: as we walk through the list, what exact number do we need?",
+      "file": "audio/two-sum/06a-opt-1.wav",
+      "durationSec": 9.375,
+      "from": 9611,
+      "durationInFrames": 292
+    },
+    {
+      "id": "06b-opt-2",
+      "scene": "optimal",
+      "step": 1,
+      "text": "Think of a Hash Map as a quick notebook. Whenever we see a number, we can look up its missing partner in O of 1 instant time.",
+      "file": "audio/two-sum/06b-opt-2.wav",
+      "durationSec": 8.725,
+      "from": 9903,
+      "durationInFrames": 273
+    },
+    {
+      "id": "06c-opt-3",
+      "scene": "optimal",
+      "step": 2,
+      "text": "Let us trace 2, 7, 11, 15 with target 9, alongside our live Python code. First, we create an empty notebook called seen.",
+      "file": "audio/two-sum/06c-opt-3.wav",
+      "durationSec": 11,
+      "from": 10176,
+      "durationInFrames": 341
+    },
+    {
+      "id": "06d-opt-4",
+      "scene": "optimal",
+      "step": 3,
+      "text": "At position 0, num is 2. The complement we need is 9 minus 2, which is 7.",
+      "file": "audio/two-sum/06d-opt-4.wav",
+      "durationSec": 6.625,
+      "from": 10517,
+      "durationInFrames": 210
+    },
+    {
+      "id": "06e-opt-5",
+      "scene": "optimal",
+      "step": 4,
+      "text": "Is 7 in our notebook? No, the notebook is empty.",
+      "file": "audio/two-sum/06e-opt-5.wav",
+      "durationSec": 4.175,
+      "from": 10727,
+      "durationInFrames": 136
+    },
+    {
+      "id": "06f-opt-6",
+      "scene": "optimal",
+      "step": 5,
+      "text": "So we write 2 maps to position 0 in our notebook, and move on.",
+      "file": "audio/two-sum/06f-opt-6.wav",
+      "durationSec": 4.75,
+      "from": 10863,
+      "durationInFrames": 153
+    },
+    {
+      "id": "06g-opt-7",
+      "scene": "optimal",
+      "step": 6,
+      "text": "Now we are at position 1, where num is 7. The complement we need is 9 minus 7, which is 2.",
+      "file": "audio/two-sum/06g-opt-7.wav",
+      "durationSec": 7.7,
+      "from": 11016,
+      "durationInFrames": 242
+    },
+    {
+      "id": "06h-opt-8",
+      "scene": "optimal",
+      "step": 7,
+      "text": "Check the notebook: is 2 in seen? Yes, at position 0!",
+      "file": "audio/two-sum/06h-opt-8.wav",
+      "durationSec": 4.8,
+      "from": 11258,
+      "durationInFrames": 155
+    },
+    {
+      "id": "06i-opt-9",
+      "scene": "optimal",
+      "step": 8,
+      "text": "We immediately return position 0 and position 1, in a single pass.",
+      "file": "audio/two-sum/06i-opt-9.wav",
+      "durationSec": 5.75,
+      "from": 11413,
+      "durationInFrames": 183
+    },
+    {
+      "id": "06j-opt-10",
+      "scene": "optimal",
+      "step": 9,
+      "text": "Every lookup and insert takes O of 1 average time, giving us O of n time and O of n space.",
+      "file": "audio/two-sum/06j-opt-10.wav",
+      "durationSec": 7.575,
+      "from": 11596,
+      "durationInFrames": 238
+    },
+    {
+      "id": "07a-code-1",
+      "scene": "code-deep-dive",
+      "step": 0,
+      "text": "Let us zoom in on the three lines beginners most often get wrong in the Hash Map solution.",
+      "file": "audio/two-sum/07a-code-1.wav",
+      "durationSec": 6.525,
+      "from": 11834,
+      "durationInFrames": 207
+    },
+    {
+      "id": "07b-code-2",
+      "scene": "code-deep-dive",
+      "step": 1,
+      "text": "Line 4: comp equals target minus num. Never do num minus target, or you will look for the wrong sign on negative numbers.",
+      "file": "audio/two-sum/07b-code-2.wav",
+      "durationSec": 9.575,
+      "from": 12041,
+      "durationInFrames": 298
+    },
+    {
+      "id": "07c-code-3",
+      "scene": "code-deep-dive",
+      "step": 2,
+      "text": "Line 5: we check if comp is in seen before we save num into seen.",
+      "file": "audio/two-sum/07c-code-3.wav",
+      "durationSec": 5.175,
+      "from": 12339,
+      "durationInFrames": 166
+    },
+    {
+      "id": "07d-code-4",
+      "scene": "code-deep-dive",
+      "step": 3,
+      "text": "Why does order matter? If target is 6 and num is 3, saving 3 first would make 3 match with itself!",
+      "file": "audio/two-sum/07d-code-4.wav",
+      "durationSec": 7.6,
+      "from": 12505,
+      "durationInFrames": 239
+    },
+    {
+      "id": "07e-code-5",
+      "scene": "code-deep-dive",
+      "step": 4,
+      "text": "Line 6: return seen of comp first, then i, so the earlier index comes first cleanly.",
+      "file": "audio/two-sum/07e-code-5.wav",
+      "durationSec": 6.775,
+      "from": 12744,
+      "durationInFrames": 214
+    },
+    {
+      "id": "08a-ver-1",
+      "scene": "verify-edges",
+      "step": 0,
+      "text": "Now let us stress-test our Hash Map code against the sneaky edge cases from earlier.",
+      "file": "audio/two-sum/08a-ver-1.wav",
+      "durationSec": 6.15,
+      "from": 12958,
+      "durationInFrames": 195
+    },
+    {
+      "id": "08b-ver-2",
+      "scene": "verify-edges",
+      "step": 1,
+      "text": "Duplicate 3, 3 with target 6: at position 0 we save 3 to pos 0. At position 1, comp is 3, which finds pos 0, returning 0 and 1!",
+      "file": "audio/two-sum/08b-ver-2.wav",
+      "durationSec": 12.875,
+      "from": 13153,
+      "durationInFrames": 397
+    },
+    {
+      "id": "08c-ver-3",
+      "scene": "verify-edges",
+      "step": 2,
+      "text": "Negatives minus 3, 4, 3, 90 with target 0: at position 0 we save minus 3. At position 2, comp is 0 minus 3 equals minus 3, which hits pos 0!",
+      "file": "audio/two-sum/08c-ver-3.wav",
+      "durationSec": 14.3,
+      "from": 13550,
+      "durationInFrames": 440
+    },
+    {
+      "id": "08d-ver-4",
+      "scene": "verify-edges",
+      "step": 3,
+      "text": "Zeros 0, 4, 3, 0 with target 0: position 0 saves 0, positions 1 and 2 miss, and position 3 finds 0 at pos 0.",
+      "file": "audio/two-sum/08d-ver-4.wav",
+      "durationSec": 12.225,
+      "from": 13990,
+      "durationInFrames": 378
+    },
+    {
+      "id": "08e-ver-5",
+      "scene": "verify-edges",
+      "step": 4,
+      "text": "Every single edge case passes in one clean pass without special-case if statements.",
+      "file": "audio/two-sum/08e-ver-5.wav",
+      "durationSec": 6.125,
+      "from": 14368,
+      "durationInFrames": 195
+    },
+    {
+      "id": "09a-recap-1",
+      "scene": "recap",
+      "step": 0,
+      "text": "Here is the number one interview trap: if the interviewer says the input array is already sorted, switch to Two Pointers for O of 1 space!",
+      "file": "audio/two-sum/09a-recap-1.wav",
+      "durationSec": 9.7,
+      "from": 14563,
+      "durationInFrames": 302
+    },
+    {
+      "id": "09b-recap-2",
+      "scene": "recap",
+      "step": 1,
+      "text": "Let us compare all three methods side by side.",
+      "file": "audio/two-sum/09b-recap-2.wav",
+      "durationSec": 3.6,
+      "from": 14865,
+      "durationInFrames": 119
+    },
+    {
+      "id": "09c-recap-3",
+      "scene": "recap",
+      "step": 2,
+      "text": "Brute Force is O of n squared time and O of 1 space, great for explaining first, too slow for 10,000 items.",
+      "file": "audio/two-sum/09c-recap-3.wav",
+      "durationSec": 9.05,
+      "from": 14984,
+      "durationInFrames": 282
+    },
+    {
+      "id": "09d-recap-4",
+      "scene": "recap",
+      "step": 3,
+      "text": "Sort plus Two Pointers is O of n log n time and O of n space when you must keep original indices.",
+      "file": "audio/two-sum/09d-recap-4.wav",
+      "durationSec": 7.875,
+      "from": 15266,
+      "durationInFrames": 247
+    },
+    {
+      "id": "09e-recap-5",
+      "scene": "recap",
+      "step": 4,
+      "text": "And the Hash Map notebook is the gold-standard O of n time and O of n space solution. Try the interactive dry-run yourself on DryRun DSA!",
+      "file": "audio/two-sum/09e-recap-5.wav",
+      "durationSec": 11.8,
+      "from": 15513,
+      "durationInFrames": 365
+    }
+  ]
+}
