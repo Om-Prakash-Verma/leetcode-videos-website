@@ -1,0 +1,176 @@
+{
+  "fps": 30,
+  "totalFrames": 5387,
+  "segments": [
+    {
+      "id": "01-hook",
+      "scene": "hook",
+      "step": 0,
+      "file": "audio/add-two-numbers/01-hook.wav",
+      "text": "In LeetCode number 2, Add Two Numbers, the digits are stored backwards in two linked lists. That sounds weird at first, until you realize it actually matches how you add numbers on paper!",
+      "durationSec": 13.13,
+      "from": 0,
+      "durationInFrames": 405
+    },
+    {
+      "id": "02a-problem-setup",
+      "scene": "problem",
+      "step": 0,
+      "file": "audio/add-two-numbers/02a-problem-setup.wav",
+      "text": "Here is how it works. List 1 has 2, 4, 3, which represents 342 backwards. List 2 has 5, 6, 4, which represents 465 backwards.",
+      "durationSec": 13.43,
+      "from": 405,
+      "durationInFrames": 414
+    },
+    {
+      "id": "02b-problem-match",
+      "scene": "problem",
+      "step": 1,
+      "file": "audio/add-two-numbers/02b-problem-match.wav",
+      "text": "342 plus 465 equals 807. So we return 7, 0, 8, also stored backwards.",
+      "durationSec": 10.3,
+      "from": 819,
+      "durationInFrames": 320
+    },
+    {
+      "id": "02c-problem-rule",
+      "scene": "problem",
+      "step": 2,
+      "file": "audio/add-two-numbers/02c-problem-rule.wav",
+      "text": "Watch out for two tricky cases: lists can have different lengths, and a carry at the very end can add an extra digit.",
+      "durationSec": 8.43,
+      "from": 1139,
+      "durationInFrames": 264
+    },
+    {
+      "id": "03a-brute-intro",
+      "scene": "brute",
+      "step": 0,
+      "file": "audio/add-two-numbers/03a-brute-intro.wav",
+      "text": "Method 1: Convert and Add. The simplest idea is to turn each backwards list back into a normal whole number.",
+      "durationSec": 8.5,
+      "from": 1403,
+      "durationInFrames": 266
+    },
+    {
+      "id": "03b-brute-s1",
+      "scene": "brute",
+      "step": 1,
+      "file": "audio/add-two-numbers/03b-brute-s1.wav",
+      "text": "2, 4, 3 becomes 342, and 5, 6, 4 becomes 465.",
+      "durationSec": 7.47,
+      "from": 1669,
+      "durationInFrames": 235
+    },
+    {
+      "id": "03c-brute-s2",
+      "scene": "brute",
+      "step": 2,
+      "file": "audio/add-two-numbers/03c-brute-s2.wav",
+      "text": "Now we add 342 plus 465 to get 807, and split 807 backwards into 7, 0, 8.",
+      "durationSec": 10.93,
+      "from": 1904,
+      "durationInFrames": 339
+    },
+    {
+      "id": "04-why-slow",
+      "scene": "why-slow",
+      "step": 0,
+      "file": "audio/add-two-numbers/04-why-slow.wav",
+      "text": "Why can this break? On LeetCode, a list can have 100 digits! A 100 digit number is way too huge for standard integers in C, C++, or Java, and causes overflow.",
+      "durationSec": 14.3,
+      "from": 2243,
+      "durationInFrames": 440
+    },
+    {
+      "id": "05a-better-intro",
+      "scene": "better",
+      "step": 0,
+      "file": "audio/add-two-numbers/05a-better-intro.wav",
+      "text": "Method 2: Add Digit by Digit using Recursion. Instead of converting the whole number, add just the front two digits plus any carry, and let recursion handle the rest.",
+      "durationSec": 12.15,
+      "from": 2683,
+      "durationInFrames": 375
+    },
+    {
+      "id": "05b-better-s1",
+      "scene": "better",
+      "step": 1,
+      "file": "audio/add-two-numbers/05b-better-s1.wav",
+      "text": "First, 2 plus 5 plus carry 0 equals 7. Write 7, carry 0.",
+      "durationSec": 6.13,
+      "from": 3058,
+      "durationInFrames": 195
+    },
+    {
+      "id": "05c-better-s2",
+      "scene": "better",
+      "step": 2,
+      "file": "audio/add-two-numbers/05c-better-s2.wav",
+      "text": "Next, 4 plus 6 equals 10. Write 0, and carry 1 to the next step.",
+      "durationSec": 5.88,
+      "from": 3253,
+      "durationInFrames": 187
+    },
+    {
+      "id": "05d-better-s3",
+      "scene": "better",
+      "step": 3,
+      "file": "audio/add-two-numbers/05d-better-s3.wav",
+      "text": "Finally, 3 plus 4 plus carry 1 equals 8. Write 8! This works for any length, though recursion uses extra call stack memory.",
+      "durationSec": 10,
+      "from": 3440,
+      "durationInFrames": 311
+    },
+    {
+      "id": "06a-opt-intro",
+      "scene": "optimal",
+      "step": 0,
+      "file": "audio/add-two-numbers/06a-opt-intro.wav",
+      "text": "Method 3: Add Digit by Digit with a Simple Loop. We can do the exact same paper addition without recursion, using a dummy starter node and a carry variable.",
+      "durationSec": 11.78,
+      "from": 3751,
+      "durationInFrames": 364
+    },
+    {
+      "id": "06b-opt-s1",
+      "scene": "optimal",
+      "step": 1,
+      "file": "audio/add-two-numbers/06b-opt-s1.wav",
+      "text": "Let us test a tricky carry chain: 9, 9 plus 1. First, 9 plus 1 is 10. Write 0, carry 1.",
+      "durationSec": 8.8,
+      "from": 4115,
+      "durationInFrames": 275
+    },
+    {
+      "id": "06c-opt-s2",
+      "scene": "optimal",
+      "step": 2,
+      "file": "audio/add-two-numbers/06c-opt-s2.wav",
+      "text": "Next, the second list ran out, so we use 0. 9 plus 0 plus carry 1 is 10. Write 0, carry 1.",
+      "durationSec": 8.5,
+      "from": 4390,
+      "durationInFrames": 266
+    },
+    {
+      "id": "06d-opt-s3",
+      "scene": "optimal",
+      "step": 3,
+      "file": "audio/add-two-numbers/06d-opt-s3.wav",
+      "text": "Both lists are finished, but carry is still 1! Because our loop checks for leftover carry, it adds one final 1 node. Answer: 0, 0, 1, which is 100!",
+      "durationSec": 12.2,
+      "from": 4656,
+      "durationInFrames": 377
+    },
+    {
+      "id": "07-recap",
+      "scene": "recap",
+      "step": 0,
+      "file": "audio/add-two-numbers/07-recap.wav",
+      "text": "Remember the golden rule: always keep looping while list 1, list 2, or carry is still left. Practice the interactive dry-run yourself on LeetCodeLearn!",
+      "durationSec": 11.43,
+      "from": 5033,
+      "durationInFrames": 354
+    }
+  ]
+}

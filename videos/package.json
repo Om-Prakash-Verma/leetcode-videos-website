@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render:two-sum": "remotion render TwoSum out/two-sum.mp4"
+    "render:two-sum": "remotion render TwoSum out/two-sum.mp4",
+    "render:add-two-numbers": "remotion render AddTwoNumbers out/add-two-numbers.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
