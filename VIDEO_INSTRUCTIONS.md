@@ -65,7 +65,7 @@ Do **not** rush straight into code. Every video must feel like a patient 1-on-1 
 8. **Stress-Testing Edge Cases on Optimal (`verify-edges`)**:
    - Run the sneaky edge cases from Part 3 through the optimal code to prove it doesn't crash or return the wrong answer.
 9. **Interview Tip & Recap (`recap`)**:
-   - #1 interview trap + 3-card side-by-side comparison (`Brute Force` vs `Better` vs `Optimal ★ Best Choice`) + `"Try the interactive dry-run yourself on LeetCodeLearn!"`.
+   - #1 interview trap + 3-card side-by-side comparison (`Brute Force` vs `Better` vs `Optimal ★ Best Choice`) + `"Try the interactive dry-run yourself on DryRun DSA!"`.
 
 ---
 

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
-const siteUrl = process.env.PUBLIC_SITE_URL || 'https://leetcodelearn.example';
+const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dryrundsa.com';
 
 export default defineConfig({
   site: siteUrl,

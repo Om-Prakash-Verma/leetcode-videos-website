@@ -13,7 +13,7 @@ const schemas = [
     { name: 'Languages', path: '/languages/' },
   ]),
   collectionPageSchema({
-    name: 'Programming Languages — LeetCodeLearn',
+    name: 'Programming Languages — DryRun DSA',
     description: 'Browse LeetCode solutions in Python, C, C++, and Java with plain-English explanations.',
     path: '/languages/',
     items: languages.map((l) => ({ name: l.name, path: `/languages/${l.slug}/` })),
@@ -22,7 +22,7 @@ const schemas = [
 ---
 
 <BaseLayout
-  title="Programming Languages (Python, C, C++, Java) — LeetCodeLearn"
+  title="Programming Languages (Python, C, C++, Java) — DryRun DSA"
   description="Study LeetCode solutions in Python, C, C++, and Java with Brute Force, Better, and Optimal approaches."
   canonicalPath="/languages/"
   schemas={schemas}
@@ -31,7 +31,7 @@ const schemas = [
     <section class="card" style="background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 60%, #fff6e5 100%); display: grid; gap: 0.4rem;">
       <h1 style="margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem);">Solutions by Language</h1>
       <p style="margin: 0; color: var(--muted); max-width: 70ch;">
-        Every problem on LeetCodeLearn includes clean, readable code in Python, C, C++, and Java ({problems.length} problems currently available).
+        Every problem on DryRun DSA includes clean, readable code in Python, C, C++, and Java ({problems.length} problems currently available).
       </p>
     </section>
 

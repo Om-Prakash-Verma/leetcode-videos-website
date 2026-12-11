@@ -28,7 +28,7 @@ const schemas = [
     { name: 'Topics', path: '/topics/' },
   ]),
   collectionPageSchema({
-    name: 'DSA Topics & Patterns — LeetCodeLearn',
+    name: 'DSA Topics & Patterns — DryRun DSA',
     description: 'Browse Data Structures and Algorithms topics with plain-English explanations and multi-approach solutions.',
     path: '/topics/',
     items: activeTopics.map((t) => ({ name: t.name, path: `/topics/${t.slug}/` })),
@@ -37,7 +37,7 @@ const schemas = [
 ---
 
 <BaseLayout
-  title="DSA Topics & Algorithm Patterns — LeetCodeLearn"
+  title="DSA Topics & Algorithm Patterns — DryRun DSA"
   description="Explore Data Structures and Algorithms topics—Arrays, Hash Tables, Two Pointers, Linked Lists, Math, and Recursion—in plain English."
   canonicalPath="/topics/"
   schemas={schemas}

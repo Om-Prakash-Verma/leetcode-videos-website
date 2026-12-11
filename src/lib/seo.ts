@@ -1,11 +1,11 @@
 export const SITE = {
-  name: 'LeetCodeLearn',
+  name: 'DryRun DSA',
   tagline: 'Understand Coding Problems Step by Step',
-  url: (import.meta.env.PUBLIC_SITE_URL || 'https://leetcodelearn.example').replace(/\/+$/, ''),
+  url: (import.meta.env.PUBLIC_SITE_URL || 'https://dryrundsa.com').replace(/\/+$/, ''),
   description:
     'Understand LeetCode problems in simple English—step from a basic starter idea to the fastest solution with interactive dry-runs, videos, and 4-language code.',
   defaultKeywords: [
-    'LeetCodeLearn',
+    'DryRun DSA',
     'LeetCode solutions explained',
     'DSA step by step',
     'brute force to optimal',

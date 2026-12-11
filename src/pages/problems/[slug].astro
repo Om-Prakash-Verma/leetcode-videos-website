@@ -36,7 +36,7 @@ const pagePath = `/problems/${problem.id}/`;
 const primaryTopic = data.topics[0] ?? 'Algorithms';
 
 const seoTitle =
-  data.seoTitle ?? `${data.title} LeetCode Solution — Brute Force, Better & Optimal | LeetCodeLearn`;
+  data.seoTitle ?? `${data.title} LeetCode Solution — Brute Force, Better & Optimal | DryRun DSA`;
 const seoDescription =
   data.seoDescription ??
   `${data.summary} Compare Brute Force, Better, and Optimal approaches in Python, C, C++, and Java with interactive dry-runs.`;
@@ -284,7 +284,7 @@ if (data.youtubeId) {
 
         {data.updatedAt && (
           <p style="margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--muted);">
-            Published by <a href="/about/">LeetCodeLearn</a> · Last reviewed: {data.updatedAt}
+            Published by <a href="/about/">DryRun DSA</a> · Last reviewed: {data.updatedAt}
           </p>
         )}
       </section>

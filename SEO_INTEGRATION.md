@@ -1,6 +1,6 @@
 # Search Engine Integration & Monitoring Guide
 
-LeetCodeLearn ships with dynamic sitemaps, `robots.txt`, canonical tags, Open Graph/Twitter metadata, and JSON-LD structured data driven by environment variables.
+DryRun DSA ships with dynamic sitemaps, `robots.txt`, canonical tags, Open Graph/Twitter metadata, and JSON-LD structured data driven by environment variables.
 
 ## 1. Environment Variables
 
