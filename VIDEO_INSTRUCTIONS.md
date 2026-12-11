@@ -35,9 +35,11 @@ Follow these exact rules and steps whenever creating a new LeetCode explanation 
    - Use everyday analogies (e.g., Hash Map = *"a quick notebook"*, Carry = *"carrying 1 to the next column on paper"*).
    - Always explain **why** a slower approach struggles (with a concrete scale example like `10,000 items → 50 million checks`) before introducing the faster approach.
 
-4. **Clean Frame Layout (Zero Bottom Clutter)**
-   - **Do NOT** render chapter pills, progress bars, or captions along the bottom edge—YouTube's and desktop media players' scrub bars sit there and overlap them.
-   - Use `padding: '64px 72px'` on `<AbsoluteFill>` and `margin: 'auto 0'` on the main visual stage so nothing clips at the top or bottom.
+4. **Claymorphism, Live Data Structures & Karaoke Subtitles (MANDATORY)**
+   - **Never** mention a data structure (`Hash Map`, `Stack`, `Queue`, `Linked List`, `Array`, `Binary Search window`) in the narration without rendering its live container and contents on screen using the shared primitives in `videos/src/components/ClayPrimitives.tsx` (`HashMapCard`, `StackCard`, `QueueCard`, `LinkedListRow`, `RangeBracket`, `ArrayTile`).
+   - **Heavily apply Claymorphism & Animations**: Wrap stage panels in `<ClayCard>` (spring entrance + optional `float`), use tactile 3D shadows/highlights, and animate active tiles/pointers on every step.
+   - **Claymorphic Word-by-Word Subtitles**: Render `<ClaySubtitle text={seg.text} durationSec={seg.durationSec} />` inside every `<Sequence>` (positioned at `bottom: 52px`, clear of YouTube's bottom scrub bar) so each spoken word highlights in sync with Kokoro's voice.
+   - **Do NOT** render chapter pills or progress bars along the bottom edge—YouTube's scrub bar overlaps them. Use `padding: '56px 72px 150px'` on `<AbsoluteFill>` so main cards stay comfortably above `<ClaySubtitle>`.
 
 ---
 
