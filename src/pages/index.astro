@@ -1,7 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { organizationSchema, websiteSchema } from '../lib/seo';
 
+const problems = (await getCollection('problems')).sort((a, b) => a.data.number - b.data.number);
 const schemas = [organizationSchema(), websiteSchema()];
 ---
 
@@ -11,38 +13,31 @@ const schemas = [organizationSchema(), websiteSchema()];
   canonicalPath="/"
   schemas={schemas}
 >
-  <div style="display: grid; gap: 1.35rem;">
-    <!-- 1. Hero Card -->
-    <section id="what-it-is" class="hero-card">
-      <div style="display: grid; gap: 0.9rem;">
+  <div style="display: grid; gap: 1.25rem;">
+    <!-- Hero -->
+    <section class="hero-card">
+      <div style="display: grid; gap: 0.85rem;">
         <div>
-          <span class="badge accent">⚡ Plain-English Coding Prep</span>
+          <span class="badge accent">⚡ Plain-English DSA Prep</span>
         </div>
 
-        <h1 style="margin: 0; font-size: clamp(1.95rem, 3.8vw, 3.05rem); line-height: 1.12;">
-          Understand <span style="color: var(--indigo);">LeetCode</span>,<br />
-          Don't Just Memorize It
+        <h1 style="margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12;">
+          Understand <span style="color: var(--indigo);">Algorithms</span>,<br />
+          Don't Just Memorize Them
         </h1>
 
-        <p style="margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 58ch;">
-          Most coding sites throw a single complex solution at you with zero explanation.
-          <strong>DryRun DSA</strong> walks you through every problem in simple English—showing how to go from a
-          basic first idea to the fastest answer, with video walkthroughs and step-by-step visual dry-runs.
+        <p style="margin: 0; color: var(--muted); font-size: 1rem; max-width: 54ch;">
+          <strong>DryRun DSA</strong> walks you from your first Brute Force idea to the Optimal solution with
+          interactive step-by-step dry-runs, video explanations, and Python, C, C++, and Java code.
         </p>
 
         <div style="display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; margin-top: 0.15rem;">
-          <a href="/problems/two-sum/" class="btn active" style="display: inline-flex; align-items: center; text-decoration: none;">
-            Try #1 Two Sum →
+          <a href="/problems/" class="btn active" style="display: inline-flex; align-items: center; text-decoration: none;">
+            Browse Problems →
           </a>
-          <a href="#how-it-helps" class="clay-pill" style="text-decoration: none;">
-            See How It Helps ▶
+          <a href="/problems/two-sum/" class="clay-pill" style="text-decoration: none;">
+            Try #1 Two Sum
           </a>
-        </div>
-
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.15rem;">
-          <span class="badge Easy">✓ Beginner-Friendly English</span>
-          <span class="badge">&lt;/&gt; Python · C · C++ · Java</span>
-          <span class="badge Medium">★ Brute Force → Better → Optimal</span>
         </div>
       </div>
 
@@ -52,401 +47,173 @@ const schemas = [organizationSchema(), websiteSchema()];
             src="/images/hero-coder.jpg"
             alt="Friendly 3D coding guide character"
             class="hero-avatar"
-            width="168"
-            height="168"
+            width="160"
+            height="160"
             fetchpriority="high"
             decoding="async"
           />
-          <div style="display: grid; gap: 0.65rem; flex: 1; min-width: 215px;">
+          <div style="display: grid; gap: 0.6rem; flex: 1; min-width: 210px;">
             <div class="hero-step-pill">
               <span class="badge accent">1</span>
               <span>Plain-English Idea First</span>
             </div>
             <div class="hero-step-pill">
               <span class="badge Medium">2</span>
-              <span>Watch Every Step Visually</span>
+              <span>Interactive Visual Dry-Run</span>
             </div>
             <div class="hero-step-pill">
               <span class="badge Easy">3</span>
-              <span>Clean Code in 4 Languages</span>
+              <span>Python · C · C++ · Java</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. How This Website Helps You -->
-    <section id="how-it-helps" style="display: grid; gap: 0.9rem;">
-      <div class="section-heading">
-        <span class="icon-circle" style="background: var(--amber-soft); color: var(--amber);">💡</span>
-        <div>
-          <h2 style="margin: 0; font-size: clamp(1.3rem, 2.1vw, 1.65rem);">How This Website Helps You</h2>
-          <p style="margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem;">
-            Everything on one screen—designed so you actually understand what the code is doing and why.
-          </p>
-        </div>
+    <!-- Problems -->
+    <section style="display: grid; gap: 0.85rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+        <h2 style="margin: 0; font-size: clamp(1.25rem, 2vw, 1.55rem);">Start Practicing</h2>
+        <a href="/problems/" class="clay-pill" style="text-decoration: none; font-size: 0.85rem;">
+          All {problems.length} Problems →
+        </a>
       </div>
 
-      <div class="info-grid-4">
-        <div class="card help-card">
-          <span class="icon-circle" style="background: var(--indigo-soft); color: var(--indigo);">📈</span>
-          <div style="display: grid; gap: 0.35rem;">
-            <span class="feat-pill" style="background: var(--indigo-soft); color: var(--indigo);">1. Progression</span>
-            <h3 style="margin: 0; font-size: 1rem;">Never Stuck on Day One</h3>
-            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">
-              See the simple starter idea first, learn why it slows down on big inputs, and smoothly level up to the best approach.
+      <div class="home-problems-grid">
+        {problems.slice(0, 6).map((entry) => (
+          <a href={`/problems/${entry.id}/`} class="card home-problem-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span style="font-weight: 800; color: var(--indigo);">#{entry.data.number}</span>
+              <span class={`badge ${entry.data.difficulty}`}>{entry.data.difficulty}</span>
+            </div>
+            <h3 style="margin: 0; font-size: 1.05rem; color: var(--ink);">{entry.data.title}</h3>
+            <p style="margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; flex: 1;">
+              {entry.data.summary}
             </p>
-          </div>
-        </div>
-
-        <div class="card help-card">
-          <span class="icon-circle" style="background: var(--mint-soft); color: var(--mint);">▶</span>
-          <div style="display: grid; gap: 0.35rem;">
-            <span class="feat-pill" style="background: var(--mint-soft); color: var(--mint);">2. Interactive</span>
-            <h3 style="margin: 0; font-size: 1rem;">Watch Loops Run Step by Step</h3>
-            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">
-              Test your own numbers, click forward or back, and read plain-English notes for every single step.
-            </p>
-          </div>
-        </div>
-
-        <div class="card help-card">
-          <span class="icon-circle" style="background: var(--amber-soft); color: var(--amber);">🎥</span>
-          <div style="display: grid; gap: 0.35rem;">
-            <span class="feat-pill" style="background: var(--amber-soft); color: var(--amber);">3. Visual Video</span>
-            <h3 style="margin: 0; font-size: 1rem;">Video &amp; Code Side by Side</h3>
-            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">
-              Jump straight to the exact minute in the video explanation for any approach—right next to the code and dry-run.
-            </p>
-          </div>
-        </div>
-
-        <div class="card help-card">
-          <span class="icon-circle" style="background: var(--coral-soft); color: var(--coral);">🌐</span>
-          <div style="display: grid; gap: 0.35rem;">
-            <span class="feat-pill" style="background: var(--coral-soft); color: var(--coral);">4. Multi-Language</span>
-            <h3 style="margin: 0; font-size: 1rem;">Learn in Your Favorite Language</h3>
-            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">
-              Switch between Python, C, C++, and Java with one click—and your choice stays saved as you study.
-            </p>
-          </div>
-        </div>
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--indigo);">
+              {entry.data.approaches.length} Approaches · Interactive Dry-Run →
+            </span>
+          </a>
+        ))}
       </div>
     </section>
 
-    <!-- 3. Every Problem, 3 Clear Methods + Interview Ready Side Card -->
-    <section id="three-step-method" class="methods-row">
-      <div class="card" style="background: linear-gradient(135deg, #fffaf0 0%, #f4f0ff 100%); display: grid; gap: 0.95rem;">
-        <div class="section-heading">
-          <span class="icon-circle" style="background: var(--indigo-soft); color: var(--indigo);">🎯</span>
-          <div>
-            <h2 style="margin: 0; font-size: clamp(1.25rem, 2vw, 1.55rem);">Every Problem, 3 Clear Methods</h2>
-            <p style="margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem;">
-              Real interviews aren't about magically knowing the trick—they're about showing how you improve a solution.
-            </p>
-          </div>
-        </div>
-
-        <div class="info-grid-3">
-          <div class="card method-subcard">
-            <div style="display: flex; align-items: center; gap: 0.55rem;">
-              <span class="icon-circle sm" style="background: var(--surface-tint);">🎲</span>
-              <strong style="font-size: 0.98rem;">1. Brute Force</strong>
-            </div>
-            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">
-              The most natural, straightforward way to solve the problem. Great for making sure you understand the question before optimizing.
-            </p>
-          </div>
-
-          <div class="card method-subcard">
-            <div style="display: flex; align-items: center; gap: 0.55rem;">
-              <span class="icon-circle sm" style="background: var(--amber-soft); color: var(--amber);">⚡</span>
-              <strong style="font-size: 0.98rem;">2. Better Approach</strong>
-            </div>
-            <p style="margin: 0; color: var(--muted); font-size: 0.86rem;">
-              We spot repeated work in the starter method and trim it down—teaching you how to recognize patterns that save time.
-            </p>
-          </div>
-
-          <div class="card method-subcard" style="background: linear-gradient(145deg, #f3fff8 0%, #dcfce7 100%);">
-            <div style="display: flex; align-items: center; gap: 0.55rem;">
-              <span class="icon-circle sm" style="background: var(--mint); color: #fff;">🏆</span>
-              <strong style="font-size: 0.98rem;">3. Optimal Solution</strong>
-            </div>
-            <p style="margin: 0; color: var(--ink); font-size: 0.86rem;">
-              The cleanest, fastest solution with clear speed &amp; memory trade-offs explained in everyday language.
-            </p>
-          </div>
-        </div>
+    <!-- 3 Compact Pillars -->
+    <section class="home-pillars-grid">
+      <div class="card home-pillar">
+        <span class="badge accent">Brute → Better → Optimal</span>
+        <p style="margin: 0; color: var(--muted); font-size: 0.88rem;">
+          See the natural starter idea first, where it hits its limit, and how to optimize it.
+        </p>
       </div>
-
-      <a
-        href="/problems/"
-        class="card interview-ready-card"
-        style="text-decoration: none; color: inherit;"
-      >
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span class="icon-circle" style="background: var(--mint); color: #fff; font-size: 1.05rem;">✓</span>
-          <div>
-            <div style="font-family: var(--font-display); font-weight: 700; font-size: 1.08rem;">Interview Ready</div>
-            <div style="font-size: 0.84rem; color: var(--muted);">Be fully prepared for your next interview.</div>
-          </div>
-        </div>
-        <span class="icon-circle sm" style="background: var(--indigo); color: #fff; margin-left: auto;">→</span>
-      </a>
-    </section>
-
-    <!-- 4. Who Is This For? + Quick Answers -->
-    <section id="who-its-for" class="workspace-grid">
-      <div class="card" style="background: linear-gradient(155deg, #f6f4ff 0%, #ebe6ff 100%); display: grid; gap: 0.75rem; align-content: start;">
-        <div class="section-heading">
-          <span class="icon-circle" style="background: #ffffff; color: var(--indigo);">👥</span>
-          <div>
-            <h2 style="margin: 0; font-size: 1.2rem;">Who Is This For?</h2>
-            <p style="margin: 0.1rem 0 0; color: var(--muted); font-size: 0.85rem;">Built for clarity at every stage</p>
-          </div>
-        </div>
-
-        <div class="clay-well list-row">
-          <span class="icon-circle sm" style="background: var(--amber-soft); color: var(--amber);">🏆</span>
-          <div style="flex: 1; min-width: 0;">
-            <strong>Beginners</strong>
-            <span style="color: var(--muted); font-size: 0.86rem; margin-left: 0.45rem;">
-              No confusing math jargon—every step reads like a human explaining it beside you.
-            </span>
-          </div>
-          <span style="color: var(--muted); font-weight: 700;">›</span>
-        </div>
-
-        <div class="clay-well list-row">
-          <span class="icon-circle sm" style="background: var(--indigo-soft); color: var(--indigo);">★</span>
-          <div style="flex: 1; min-width: 0;">
-            <strong>Visual Learners</strong>
-            <span style="color: var(--muted); font-size: 0.86rem; margin-left: 0.45rem;">
-              See pointers, windows, and notebooks update live instead of tracing loops in your head.
-            </span>
-          </div>
-          <span style="color: var(--muted); font-weight: 700;">›</span>
-        </div>
-
-        <div class="clay-well list-row">
-          <span class="icon-circle sm" style="background: var(--mint-soft); color: var(--mint);">💼</span>
-          <div style="flex: 1; min-width: 0;">
-            <strong>Interview Preppers</strong>
-            <span style="color: var(--muted); font-size: 0.86rem; margin-left: 0.45rem;">
-              Practice explaining Brute Force → Better → Optimal clearly out loud.
-            </span>
-          </div>
-          <span style="color: var(--muted); font-weight: 700;">›</span>
-        </div>
+      <div class="card home-pillar">
+        <span class="badge Medium">Live Step-by-Step Dry-Run</span>
+        <p style="margin: 0; color: var(--muted); font-size: 0.88rem;">
+          Test your own inputs and step through pointers, hash maps, and lists in plain English.
+        </p>
       </div>
-
-      <div id="faq" class="card" style="display: grid; gap: 0.75rem; align-content: start;">
-        <div class="section-heading">
-          <span class="icon-circle" style="background: var(--indigo-soft); color: var(--indigo);">⚡</span>
-          <h2 style="margin: 0; font-size: 1.2rem;">Quick Answers</h2>
-        </div>
-
-        <details class="clay-well faq-item" open>
-          <summary class="faq-summary">
-            <span>Why show Brute Force if it's slower?</span>
-            <span style="color: var(--muted);">⌄</span>
-          </summary>
-          <p style="margin: 0.4rem 0 0; font-size: 0.86rem; color: var(--muted);">
-            Understanding the slow solution makes the fast trick click instantly—and interviewers love seeing how you improve your first idea.
-          </p>
-        </details>
-
-        <details class="clay-well faq-item" open>
-          <summary class="faq-summary">
-            <span>Which programming languages are supported?</span>
-            <span style="color: var(--muted);">⌄</span>
-          </summary>
-          <p style="margin: 0.4rem 0 0; font-size: 0.86rem; color: var(--muted);">
-            Every problem includes clean, ready-to-read solutions in Python, C, C++, and Java.
-          </p>
-        </details>
-
-        <details class="clay-well faq-item" open>
-          <summary class="faq-summary">
-            <span>Do I need to install anything?</span>
-            <span style="color: var(--muted);">⌄</span>
-          </summary>
-          <p style="margin: 0.4rem 0 0; font-size: 0.86rem; color: var(--muted);">
-            Nope—videos, code, complexity breakdowns, and interactive dry-runs all run right here in your browser on desktop or phone.
-          </p>
-        </details>
+      <div class="card home-pillar">
+        <span class="badge Easy">Explore by Topic & Language</span>
+        <p style="margin: 0; color: var(--muted); font-size: 0.88rem;">
+          Browse <a href="/topics/">DSA Topics</a>, <a href="/languages/">4 Languages</a>, or{' '}
+          <a href="/guides/time-complexity/">Complexity Guides</a>.
+        </p>
       </div>
     </section>
   </div>
-
-  <style>
-    .hero-card {
-      background: linear-gradient(120deg, #ffffff 0%, #f5f1ff 55%, #fff6e5 100%);
-      border-radius: 28px;
-      padding: clamp(1.25rem, 2.8vw, 2.1rem);
-      box-shadow: var(--clay-shadow);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    @media (min-width: 960px) {
-      .hero-card {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      }
-    }
-
-    .hero-showcase {
-      background: linear-gradient(145deg, #efeafc 0%, #fff2d6 100%);
-      border-radius: 24px;
-      padding: 1.15rem;
-      box-shadow: var(--clay-inset);
-    }
-
-    .hero-visual-inner {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .hero-avatar {
-      width: 162px;
-      height: 162px;
-      border-radius: 24px;
-      object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.92);
-      box-shadow: var(--clay-shadow);
-    }
-
-    .hero-step-pill {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 0.65rem 0.85rem;
-      box-shadow: var(--clay-btn-shadow);
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .icon-circle {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 800;
-      box-shadow: var(--clay-btn-shadow);
-    }
-
-    .icon-circle.sm {
-      width: 34px;
-      height: 34px;
-      font-size: 0.9rem;
-    }
-
-    .info-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-      gap: 1rem;
-    }
-
-    .help-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.8rem;
-      padding: 1.1rem;
-    }
-
-    .methods-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1rem;
-      align-items: stretch;
-    }
-
-    @media (min-width: 1024px) {
-      .methods-row {
-        grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr);
-      }
-    }
-
-    .info-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-      gap: 0.85rem;
-    }
-
-    .method-subcard {
-      display: grid;
-      gap: 0.45rem;
-      padding: 1rem;
-      border-radius: 20px;
-    }
-
-    .interview-ready-card {
-      background: linear-gradient(150deg, #f3fff8 0%, #dcfce7 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-      transition: transform 0.16s ease;
-    }
-
-    .interview-ready-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .list-row {
-      background: rgba(255, 255, 255, 0.85);
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.65rem 0.85rem;
-    }
-
-    .faq-item {
-      background: rgba(246, 245, 252, 0.9);
-      padding: 0.75rem 0.95rem;
-    }
-
-    .faq-summary {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-weight: 700;
-      font-size: 0.92rem;
-      list-style: none;
-    }
-
-    .faq-summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .feat-pill {
-      display: inline-flex;
-      width: fit-content;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      box-shadow: var(--clay-btn-shadow);
-    }
-  </style>
 </BaseLayout>
+
+<style>
+  .hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f2ff 60%, #fef6ec 100%);
+    border-radius: 30px;
+    padding: clamp(1.35rem, 3vw, 2.2rem);
+    box-shadow: var(--clay-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .hero-showcase {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(242, 239, 255, 0.88));
+    border-radius: 24px;
+    padding: 1.1rem;
+    box-shadow: var(--clay-inset), var(--clay-shadow-sm);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+  }
+
+  .hero-visual-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-avatar {
+    width: clamp(118px, 14vw, 158px);
+    height: auto;
+    border-radius: 22px;
+    box-shadow: var(--clay-shadow-sm);
+    flex-shrink: 0;
+  }
+
+  .hero-step-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.62rem 0.85rem;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: var(--clay-shadow-sm);
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .home-problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .home-problem-card {
+    text-decoration: none;
+    color: inherit;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: transform 0.16s ease;
+  }
+
+  .home-problem-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .home-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .home-pillar {
+    padding: 1.05rem 1.2rem;
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+  }
+
+  @media (max-width: 860px) {
+    .hero-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-visual-inner {
+      flex-direction: column;
+    }
+  }
+</style>
